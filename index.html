@@ -37,6 +37,71 @@
     }
   </script>
   <style>
+    <!-- 呢度係你嘅門禁頁面 HTML（輸入框、提示文字） -->
+<div id="authGate">
+  <input id="tokenInput" />
+  <div id="authMsg"></div>
+  <button onclick="checkToken()">確認</button>
+</div>
+
+<div id="mainGameWrap" style="display:none">
+  <!-- 你原本遊戲內容 -->
+</div>
+
+<!-- ========== 貼呢段 JS 係呢度！========== -->
+<script>
+const VALID_TOKENS = ["aqua-001", "aqua-002", "aqua-003"];
+const STORAGE_KEY = "aquabark_auth_token";
+
+function getUrlToken() {
+  const params = new URLSearchParams(location.search);
+  return params.get("token");
+}
+function checkToken() {
+  const inputVal = document.getElementById("tokenInput").value.trim();
+  const msgEl = document.getElementById("authMsg");
+  const token = inputVal || getUrlToken();
+  if (!token) {
+    msgEl.textContent = "請輸入 Token 或使用 NFC 連結";
+    return;
+  }
+  if (VALID_TOKENS.includes(token)) {
+    localStorage.setItem(STORAGE_KEY, token);
+    enterGame();
+  } else {
+    msgEl.textContent = "❌ Token 無效，無法進入";
+  }
+}
+function enterGame() {
+  document.getElementById("authGate").style.display = "none";
+  document.getElementById("mainGameWrap").style.display = "block";
+  initApp();
+}
+(function autoCheckOnLoad(){
+  const urlToken = getUrlToken();
+  const savedToken = localStorage.getItem(STORAGE_KEY);
+  if(urlToken && VALID_TOKENS.includes(urlToken)){
+    localStorage.setItem(STORAGE_KEY, urlToken);
+    enterGame();
+    return;
+  }
+  if(savedToken && VALID_TOKENS.includes(savedToken)){
+    enterGame();
+  }
+})();
+</script>
+<!-- ====================================== -->
+
+<!-- 跟住先放你原本遊戲其他 script -->
+<script>
+// 你原本遊戲嘅代碼、initApp() 呢啲
+function initApp(){
+  // 遊戲初始化
+}
+</script>
+
+</body>
+</html>
     body {
       background-color: #040D1A;
       color: #F8FAFC;
