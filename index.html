@@ -377,6 +377,33 @@ function getUrlParam(name) {
   return params.get(name);
 }
 
+function clearTokenRecord(showGate = false) {
+  try {
+    sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  } catch (e) {}
+
+  const inputDom = document.getElementById("tokenInput");
+  if (inputDom) inputDom.value = "";
+
+  if (showGate) {
+    const gate = document.getElementById("authGate");
+    if (gate) gate.classList.remove("hidden");
+  }
+}
+
+function stripTokenFromUrl() {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("token")) {
+      url.searchParams.delete("token");
+      const nextSearch = url.searchParams.toString();
+      const nextUrl = url.pathname + (nextSearch ? "?" + nextSearch : "") + url.hash;
+      window.history.replaceState({}, document.title, nextUrl);
+    }
+  } catch (e) {}
+}
+
 function unlockAuthGate(tokenValue) {
   const gate = document.getElementById("authGate");
   const errDom = document.getElementById("authError");
@@ -384,9 +411,10 @@ function unlockAuthGate(tokenValue) {
   if (errDom) errDom.classList.add("hidden");
   if (tokenValue) {
     try {
-      localStorage.setItem(AUTH_STORAGE_KEY, tokenValue);
+      sessionStorage.setItem(AUTH_STORAGE_KEY, tokenValue);
     } catch (e) {}
   }
+  stripTokenFromUrl();
 }
 
 function checkToken() {
@@ -395,7 +423,6 @@ function checkToken() {
   const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
   const urlToken = (getUrlParam("token") || "").trim();
 
-  // 手動輸入時優先比對輸入框內容；若輸入框為空才退回檢查網址參數
   const candidateToken = typedToken || urlToken;
 
   if (VALID_TOKENS.includes(candidateToken)) {
@@ -406,27 +433,43 @@ function checkToken() {
 }
 
 (function initAuth() {
-  const urlTk = (getUrlParam("token") || "").trim();
-  let localTk = "";
+  // 確保先前遺留的 localStorage 舊紀錄不會繞過離開清除機制
   try {
-    localTk = (localStorage.getItem(AUTH_STORAGE_KEY) || "").trim();
+    localStorage.removeItem(AUTH_STORAGE_KEY);
   } catch (e) {}
 
-  // NFC 拍卡開啟帶有 ?token=xxx 的網址時，優先使用網址上的 token 自動驗證登入
+  const urlTk = (getUrlParam("token") || "").trim();
+  let sessionTk = "";
+  try {
+    sessionTk = (sessionStorage.getItem(AUTH_STORAGE_KEY) || "").trim();
+  } catch (e) {}
+
   if (urlTk) {
     if (VALID_TOKENS.includes(urlTk)) {
       unlockAuthGate(urlTk);
     } else {
+      clearTokenRecord(true);
       const errDom = document.getElementById("authError");
       if (errDom) errDom.classList.remove("hidden");
     }
     return;
   }
 
-  if (VALID_TOKENS.includes(localTk)) {
-    unlockAuthGate(localTk);
+  if (VALID_TOKENS.includes(sessionTk)) {
+    unlockAuthGate(sessionTk);
+  } else {
+    clearTokenRecord(true);
   }
 })();
+
+// 用戶離開網站、關閉分頁或切換到其他分頁／外部連結時自動剷除 Token 紀錄
+window.addEventListener("pagehide", () => clearTokenRecord(false));
+window.addEventListener("beforeunload", () => clearTokenRecord(false));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    clearTokenRecord(true);
+  }
+});
 
 // ---------------- 全域遊戲狀態 ----------------
 const state = {
