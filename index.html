@@ -368,7 +368,7 @@
   </main>
 
 <script>
-// ---------------- NFC TOKEN 門禁設定 ----------------
+// ---------------- NFC TOKEN 門禁設定（關閉分頁或重新開啟一律需重新驗證） ----------------
 const VALID_TOKENS = ["aqua-bark=001", "aqua-bark-001", "aqua-001", "aqua-002", "aqua-003"];
 const AUTH_STORAGE_KEY = "aquabark_token";
 
@@ -377,19 +377,19 @@ function getUrlParam(name) {
   return params.get(name);
 }
 
-function clearTokenRecord(showGate = false) {
+function lockAuthGate(clearError = true) {
   try {
     sessionStorage.removeItem(AUTH_STORAGE_KEY);
     localStorage.removeItem(AUTH_STORAGE_KEY);
   } catch (e) {}
 
+  const gate = document.getElementById("authGate");
   const inputDom = document.getElementById("tokenInput");
-  if (inputDom) inputDom.value = "";
+  const errDom = document.getElementById("authError");
 
-  if (showGate) {
-    const gate = document.getElementById("authGate");
-    if (gate) gate.classList.remove("hidden");
-  }
+  if (gate) gate.classList.remove("hidden");
+  if (inputDom) inputDom.value = "";
+  if (errDom && clearError) errDom.classList.add("hidden");
 }
 
 function stripTokenFromUrl() {
@@ -404,16 +404,12 @@ function stripTokenFromUrl() {
   } catch (e) {}
 }
 
-function unlockAuthGate(tokenValue) {
+function unlockAuthGate() {
   const gate = document.getElementById("authGate");
   const errDom = document.getElementById("authError");
   if (gate) gate.classList.add("hidden");
   if (errDom) errDom.classList.add("hidden");
-  if (tokenValue) {
-    try {
-      sessionStorage.setItem(AUTH_STORAGE_KEY, tokenValue);
-    } catch (e) {}
-  }
+  // 移除網址上的 ?token=，避免重新整理或重新開啟分頁時再次自動帶入
   stripTokenFromUrl();
 }
 
@@ -422,54 +418,38 @@ function checkToken() {
   const errDom = document.getElementById("authError");
   const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
   const urlToken = (getUrlParam("token") || "").trim();
-
   const candidateToken = typedToken || urlToken;
 
   if (VALID_TOKENS.includes(candidateToken)) {
-    unlockAuthGate(candidateToken);
+    unlockAuthGate();
   } else {
     if (errDom) errDom.classList.remove("hidden");
   }
 }
 
-(function initAuth() {
-  // 確保先前遺留的 localStorage 舊紀錄不會繞過離開清除機制
-  try {
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-  } catch (e) {}
+function initAuth() {
+  // 每次載入都先清除可能殘留的 storage，確保關閉分頁或重開網頁不會自動放行
+  lockAuthGate(true);
 
   const urlTk = (getUrlParam("token") || "").trim();
-  let sessionTk = "";
-  try {
-    sessionTk = (sessionStorage.getItem(AUTH_STORAGE_KEY) || "").trim();
-  } catch (e) {}
+  if (!urlTk) return;
 
-  if (urlTk) {
-    if (VALID_TOKENS.includes(urlTk)) {
-      unlockAuthGate(urlTk);
-    } else {
-      clearTokenRecord(true);
-      const errDom = document.getElementById("authError");
-      if (errDom) errDom.classList.remove("hidden");
-    }
-    return;
-  }
-
-  if (VALID_TOKENS.includes(sessionTk)) {
-    unlockAuthGate(sessionTk);
+  if (VALID_TOKENS.includes(urlTk)) {
+    unlockAuthGate();
   } else {
-    clearTokenRecord(true);
+    const errDom = document.getElementById("authError");
+    if (errDom) errDom.classList.remove("hidden");
   }
-})();
+}
 
-// 用戶離開網站、關閉分頁或切換到其他分頁／外部連結時自動剷除 Token 紀錄
-window.addEventListener("pagehide", () => clearTokenRecord(false));
-window.addEventListener("beforeunload", () => clearTokenRecord(false));
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") {
-    clearTokenRecord(true);
+// 處理瀏覽器上一頁/下一頁快取（bfcache）與分頁離開事件
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    initAuth();
   }
 });
+window.addEventListener("pagehide", () => lockAuthGate(true));
+window.addEventListener("beforeunload", () => lockAuthGate(true));
 
 // ---------------- 全域遊戲狀態 ----------------
 const state = {
@@ -799,6 +779,7 @@ function toggleSound() {
 }
 
 (function init() {
+  initAuth();
   const path = window.location.pathname;
   const badge = document.getElementById("routeBadge");
   badge.textContent = (path && path.includes("aquaparty07")) ? path : "/aquaparty07";
