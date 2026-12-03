@@ -99,7 +99,127 @@ function initApp(){
   // 遊戲初始化
 }
 </script>
+  <!-- 管理員入口按鈕（預設隱藏，點擊右下角 3 次喚醒） -->
+<button id="adminEntryBtn" onclick="openAdminPanel()" 
+        class="fixed bottom-3 right-3 z-50 opacity-0 pointer-events-none text-[10px] px-2 py-1 rounded bg-gold/20 text-gold-light border border-gold/30">
+  管理Token
+</button>
 
+<!-- Token 管理彈窗 -->
+<div id="adminPanel" class="hidden fixed inset-0 z-[10000] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="glass-gold-card rounded-2xl w-full max-w-md p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+      <h3 class="font-bold text-gold-light">🔑 Token 管理後台</h3>
+      <button onclick="closeAdminPanel()" class="text-gold-light hover:text-gold text-lg">✕</button>
+    </div>
+
+    <!-- 管理密碼驗證 -->
+    <div id="adminLogin">
+      <p class="text-xs text-slate-300 mb-2">請輸入管理密碼</p>
+      <input id="adminPwd" type="password" placeholder="管理密碼" 
+             class="w-full bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white text-sm mb-2 focus:outline-none focus:border-gold">
+      <button onclick="verifyAdmin()" class="btn-champagne w-full py-2 rounded-lg text-sm">進入管理</button>
+    </div>
+
+    <!-- Token 增刪介面 -->
+    <div id="tokenManager" class="hidden space-y-3">
+      <div class="flex items-center gap-2">
+        <input id="newTokenInput" type="text" placeholder="輸入新 Token 密碼" 
+               class="flex-1 bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-gold">
+        <button onclick="addToken()" class="btn-champagne px-3 py-2 rounded-lg text-sm">新增</button>
+      </div>
+
+      <div id="tokenList" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
+
+      <div class="pt-3 border-t border-gold/25 space-y-2">
+        <p class="text-[11px] text-slate-400">
+          ⚠️ 點擊「生成代碼」後，複製全部內容，替換 HTML 中 <code>const VALID_TOKENS = [...]</code> 整段
+        </p>
+        <button onclick="generateTokenCode()" class="w-full py-2 rounded-lg border border-gold/50 bg-gold/15 text-gold-light text-sm font-medium hover:bg-gold/25">
+          生成替換代碼
+        </button>
+        <textarea id="tokenCodeOutput" class="hidden w-full h-28 bg-deepsea border border-gold/30 rounded-lg p-2 text-xs text-gold-light font-mono" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 管理密碼（自行修改）
+const ADMIN_PASSWORD = "aquabark2026";
+let adminUnlocked = false;
+
+// 右下角連點 3 次喚醒管理入口
+let clickCount = 0;
+document.addEventListener('click', function(e){
+  if(e.target.closest('#adminPanel')) return;
+  clickCount++;
+  setTimeout(()=> clickCount = 0, 1500);
+  if(clickCount >= 3){
+    document.getElementById('adminEntryBtn').classList.remove('opacity-0','pointer-events-none');
+  }
+});
+
+function openAdminPanel(){
+  document.getElementById('adminPanel').classList.remove('hidden');
+  if(adminUnlocked) renderTokenList();
+}
+function closeAdminPanel(){
+  document.getElementById('adminPanel').classList.add('hidden');
+}
+
+function verifyAdmin(){
+  const pwd = document.getElementById('adminPwd').value;
+  if(pwd === ADMIN_PASSWORD){
+    adminUnlocked = true;
+    document.getElementById('adminLogin').classList.add('hidden');
+    document.getElementById('tokenManager').classList.remove('hidden');
+    renderTokenList();
+  }else{
+    alert('密碼錯誤');
+  }
+}
+function renderTokenList(){
+  const box = document.getElementById('tokenList');
+  box.innerHTML = '';
+  VALID_TOKENS.forEach((token, idx) => {
+    const row = document.createElement('div');
+    row.className = 'flex items-center justify-between bg-deepsea/70 rounded-lg px-3 py-2 border border-gold/20';
+    row.innerHTML = `
+      <span class="text-sm text-white font-mono">${token}</span>
+      <button onclick="deleteToken(${idx})" class="text-rose-400 text-xs hover:text-rose-300">刪除</button>
+    `;
+    box.appendChild(row);
+  });
+}
+
+function addToken(){
+  const input = document.getElementById('newTokenInput');
+  const val = input.value.trim();
+  if(!val) return;
+  if(VALID_TOKENS.includes(val)){ alert('此 Token 已存在'); return; }
+  VALID_TOKENS.push(val);
+  input.value = '';
+  renderTokenList();
+}
+
+function deleteToken(idx){
+  if(confirm('確定刪除此 Token？')){
+    VALID_TOKENS.splice(idx, 1);
+    renderTokenList();
+  }
+}
+
+function generateTokenCode(){
+  const code = `const VALID_TOKENS = [\n${VALID_TOKENS.map(t => `  "${t}"`).join(',\n')}\n];`;
+  const area = document.getElementById('tokenCodeOutput');
+  area.value = code;
+  area.classList.remove('hidden');
+  area.select();
+  document.execCommand('copy');
+  alert('代碼已生成並複製，貼回 HTML 替換舊的 VALID_TOKENS 段落即可');
+}
+</script>
 </body>
 </html>
     body {
