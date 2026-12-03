@@ -37,191 +37,6 @@
     }
   </script>
   <style>
-    <!-- 呢度係你嘅門禁頁面 HTML（輸入框、提示文字） -->
-<div id="authGate">
-  <input id="tokenInput" />
-  <div id="authMsg"></div>
-  <button onclick="checkToken()">確認</button>
-</div>
-
-<div id="mainGameWrap" style="display:none">
-  <!-- 你原本遊戲內容 -->
-</div>
-
-<!-- ========== 貼呢段 JS 係呢度！========== -->
-<script>
-const VALID_TOKENS = ["aqua-001", "aqua-002", "aqua-003"];
-const STORAGE_KEY = "aquabark_auth_token";
-
-function getUrlToken() {
-  const params = new URLSearchParams(location.search);
-  return params.get("token");
-}
-function checkToken() {
-  const inputVal = document.getElementById("tokenInput").value.trim();
-  const msgEl = document.getElementById("authMsg");
-  const token = inputVal || getUrlToken();
-  if (!token) {
-    msgEl.textContent = "請輸入 Token 或使用 NFC 連結";
-    return;
-  }
-  if (VALID_TOKENS.includes(token)) {
-    localStorage.setItem(STORAGE_KEY, token);
-    enterGame();
-  } else {
-    msgEl.textContent = "❌ Token 無效，無法進入";
-  }
-}
-function enterGame() {
-  document.getElementById("authGate").style.display = "none";
-  document.getElementById("mainGameWrap").style.display = "block";
-  initApp();
-}
-(function autoCheckOnLoad(){
-  const urlToken = getUrlToken();
-  const savedToken = localStorage.getItem(STORAGE_KEY);
-  if(urlToken && VALID_TOKENS.includes(urlToken)){
-    localStorage.setItem(STORAGE_KEY, urlToken);
-    enterGame();
-    return;
-  }
-  if(savedToken && VALID_TOKENS.includes(savedToken)){
-    enterGame();
-  }
-})();
-</script>
-<!-- ====================================== -->
-
-<!-- 跟住先放你原本遊戲其他 script -->
-<script>
-// 你原本遊戲嘅代碼、initApp() 呢啲
-function initApp(){
-  // 遊戲初始化
-}
-</script>
-  <!-- 管理員入口按鈕（預設隱藏，點擊右下角 3 次喚醒） -->
-<button id="adminEntryBtn" onclick="openAdminPanel()" 
-        class="fixed bottom-3 right-3 z-50 opacity-0 pointer-events-none text-[10px] px-2 py-1 rounded bg-gold/20 text-gold-light border border-gold/30">
-  管理Token
-</button>
-
-<!-- Token 管理彈窗 -->
-<div id="adminPanel" class="hidden fixed inset-0 z-[10000] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-  <div class="glass-gold-card rounded-2xl w-full max-w-md p-5 space-y-4">
-    <div class="flex items-center justify-between border-b border-gold/25 pb-3">
-      <h3 class="font-bold text-gold-light">🔑 Token 管理後台</h3>
-      <button onclick="closeAdminPanel()" class="text-gold-light hover:text-gold text-lg">✕</button>
-    </div>
-
-    <!-- 管理密碼驗證 -->
-    <div id="adminLogin">
-      <p class="text-xs text-slate-300 mb-2">請輸入管理密碼</p>
-      <input id="adminPwd" type="password" placeholder="管理密碼" 
-             class="w-full bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white text-sm mb-2 focus:outline-none focus:border-gold">
-      <button onclick="verifyAdmin()" class="btn-champagne w-full py-2 rounded-lg text-sm">進入管理</button>
-    </div>
-
-    <!-- Token 增刪介面 -->
-    <div id="tokenManager" class="hidden space-y-3">
-      <div class="flex items-center gap-2">
-        <input id="newTokenInput" type="text" placeholder="輸入新 Token 密碼" 
-               class="flex-1 bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-gold">
-        <button onclick="addToken()" class="btn-champagne px-3 py-2 rounded-lg text-sm">新增</button>
-      </div>
-
-      <div id="tokenList" class="space-y-1.5 max-h-60 overflow-y-auto pr-1"></div>
-
-      <div class="pt-3 border-t border-gold/25 space-y-2">
-        <p class="text-[11px] text-slate-400">
-          ⚠️ 點擊「生成代碼」後，複製全部內容，替換 HTML 中 <code>const VALID_TOKENS = [...]</code> 整段
-        </p>
-        <button onclick="generateTokenCode()" class="w-full py-2 rounded-lg border border-gold/50 bg-gold/15 text-gold-light text-sm font-medium hover:bg-gold/25">
-          生成替換代碼
-        </button>
-        <textarea id="tokenCodeOutput" class="hidden w-full h-28 bg-deepsea border border-gold/30 rounded-lg p-2 text-xs text-gold-light font-mono" readonly></textarea>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-// 管理密碼（自行修改）
-const ADMIN_PASSWORD = "aquabark2026";
-let adminUnlocked = false;
-
-// 右下角連點 3 次喚醒管理入口
-let clickCount = 0;
-document.addEventListener('click', function(e){
-  if(e.target.closest('#adminPanel')) return;
-  clickCount++;
-  setTimeout(()=> clickCount = 0, 1500);
-  if(clickCount >= 3){
-    document.getElementById('adminEntryBtn').classList.remove('opacity-0','pointer-events-none');
-  }
-});
-
-function openAdminPanel(){
-  document.getElementById('adminPanel').classList.remove('hidden');
-  if(adminUnlocked) renderTokenList();
-}
-function closeAdminPanel(){
-  document.getElementById('adminPanel').classList.add('hidden');
-}
-
-function verifyAdmin(){
-  const pwd = document.getElementById('adminPwd').value;
-  if(pwd === ADMIN_PASSWORD){
-    adminUnlocked = true;
-    document.getElementById('adminLogin').classList.add('hidden');
-    document.getElementById('tokenManager').classList.remove('hidden');
-    renderTokenList();
-  }else{
-    alert('密碼錯誤');
-  }
-}
-function renderTokenList(){
-  const box = document.getElementById('tokenList');
-  box.innerHTML = '';
-  VALID_TOKENS.forEach((token, idx) => {
-    const row = document.createElement('div');
-    row.className = 'flex items-center justify-between bg-deepsea/70 rounded-lg px-3 py-2 border border-gold/20';
-    row.innerHTML = `
-      <span class="text-sm text-white font-mono">${token}</span>
-      <button onclick="deleteToken(${idx})" class="text-rose-400 text-xs hover:text-rose-300">刪除</button>
-    `;
-    box.appendChild(row);
-  });
-}
-
-function addToken(){
-  const input = document.getElementById('newTokenInput');
-  const val = input.value.trim();
-  if(!val) return;
-  if(VALID_TOKENS.includes(val)){ alert('此 Token 已存在'); return; }
-  VALID_TOKENS.push(val);
-  input.value = '';
-  renderTokenList();
-}
-
-function deleteToken(idx){
-  if(confirm('確定刪除此 Token？')){
-    VALID_TOKENS.splice(idx, 1);
-    renderTokenList();
-  }
-}
-
-function generateTokenCode(){
-  const code = `const VALID_TOKENS = [\n${VALID_TOKENS.map(t => `  "${t}"`).join(',\n')}\n];`;
-  const area = document.getElementById('tokenCodeOutput');
-  area.value = code;
-  area.classList.remove('hidden');
-  area.select();
-  document.execCommand('copy');
-  alert('代碼已生成並複製，貼回 HTML 替換舊的 VALID_TOKENS 段落即可');
-}
-</script>
-</body>
-</html>
     body {
       background-color: #040D1A;
       color: #F8FAFC;
@@ -284,514 +99,560 @@ function generateTokenCode(){
 </head>
 
 <body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
-  <!-- 背景裝飾水波紋 SVG -->
-  <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
-    <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="400" cy="240" r="280" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 6"/>
-      <circle cx="400" cy="240" r="380" stroke="#D4AF37" stroke-width="0.5"/>
-      <circle cx="400" cy="240" r="490" stroke="#D4AF37" stroke-width="0.4" stroke-dasharray="3 9"/>
-      <path d="M-50 920 Q 200 860 400 920 T 850 920" stroke="#D4AF37" stroke-width="0.7"/>
-      <path d="M-50 960 Q 200 900 400 960 T 850 960" stroke="#D4AF37" stroke-width="0.5"/>
-    </svg>
+  <!-- ========== 門禁區（NFC Token 驗證，移到 body 最前面） ========== -->
+  <div id="authGate" class="fixed inset-0 z-50 flex items-center justify-center bg-abyss/90 p-4">
+    <div class="glass-gold-card rounded-2xl p-5 w-full max-w-sm space-y-4 text-center">
+      <h2 class="font-serifDisplay text-xl text-gold-light">AQUA BARK 門禁</h2>
+      <p class="text-xs text-slate-300">請刷 NFC 卡片或輸入 Token</p>
+      <input id="tokenInput" class="w-full bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white text-sm" placeholder="輸入 Token">
+      <div id="authMsg" class="text-sm text-rose-300"></div>
+      <button onclick="checkToken()" class="btn-champagne w-full py-2 rounded-lg">確認</button>
+    </div>
   </div>
 
-  <!-- 置頂導覽列：返回 www.aqua-bark.com + /aquaparty07 標識 + 說明按鈕 + 三語切換 + 音效 -->
-  <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
-      <!-- 返回官網按鈕 -->
-      <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80 shrink-0">
-        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
-        </svg>
-        <span data-i18n="backHome">官網</span>
-      </a>
-
-      <!-- 中央品牌與路徑標識 -->
-      <div class="flex flex-col items-center text-center">
-        <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
-        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty07</span>
-      </div>
-
-      <!-- 右側：說明按鈕 + 繁/簡/英切換 + 靜音 -->
-      <div class="flex items-center gap-1 shrink-0">
-        <button onclick="openGuideModal()"
-                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gold/25 text-xs font-medium transition">
-          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
-          </svg>
-          <span data-i18n="guideBtn">說明</span>
-        </button>
-
-        <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
-          <button onclick="setLanguage('tc')" id="lang-tc" class="px-1.5 py-1 rounded-full transition">繁</button>
-          <button onclick="setLanguage('sc')" id="lang-sc" class="px-1.5 py-1 rounded-full transition">简</button>
-          <button onclick="setLanguage('en')" id="lang-en" class="px-1.5 py-1 rounded-full transition">EN</button>
-        </div>
-
-        <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
-                class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
-          <svg id="iconSoundOn" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
-          </svg>
-          <svg id="iconSoundOff" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- 主內容容器 -->
-  <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
-
-    <!-- 標題徽章區 -->
-    <div class="text-center mb-5">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/50 bg-gold/15 text-gold-light text-xs tracking-widest mb-2 shadow-gold-glow">
-        <span>★ SSR EDITION ★</span>
-        <span>•</span>
-        <span>SUPER TV CHARADES</span>
-      </div>
-      <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
-          data-i18n="gameTitle">
-        超級大電視・全場估字王
-      </h1>
-      <p class="text-xs text-slate-300/85 mt-1" data-i18n="gameSubtitle">
-        一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！
-      </p>
+  <div id="mainGameWrap" style="display:none;" class="flex flex-col min-h-screen">
+    <!-- 背景裝飾水波紋 SVG -->
+    <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
+      <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="400" cy="240" r="280" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 6"/>
+        <circle cx="400" cy="240" r="380" stroke="#D4AF37" stroke-width="0.5"/>
+        <circle cx="400" cy="240" r="490" stroke="#D4AF37" stroke-width="0.4" stroke-dasharray="3 9"/>
+        <path d="M-50 920 Q 200 860 400 920 T 850 920" stroke="#D4AF37" stroke-width="0.7"/>
+        <path d="M-50 960 Q 200 900 400 960 T 850 960" stroke="#D4AF37" stroke-width="0.5"/>
+      </svg>
     </div>
 
-    <!-- ==================== 畫面一：開局設定精靈 ==================== -->
-    <section id="setupScreen" class="space-y-4 fade-slide-up">
+    <!-- 置頂導覽列：返回 www.aqua-bark.com + /aquaparty07 標識 + 說明按鈕 + 三語切換 + 音效 -->
+    <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
+      <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
+        <!-- 返回官網按鈕 -->
+        <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80 shrink-0">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+          </svg>
+          <span data-i18n="backHome">官網</span>
+        </a>
 
-      <!-- 步驟 1：選擇玩家人數 (3 - 15 人) 與名單 -->
-      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">1</span>
-            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step1Title">玩家人數與名單</h2>
-          </div>
-          <span class="text-xs text-slate-400" data-i18n="playerRange">3 – 15 人</span>
+        <!-- 中央品牌與路徑標識 -->
+        <div class="flex flex-col items-center text-center">
+          <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
+          <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty07</span>
         </div>
 
-        <!-- 加減人數控制器 -->
-        <div class="flex items-center justify-center gap-5 py-1">
-          <button onclick="changePlayerCount(-1)"
-                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
-            −
+        <!-- 右側：說明按鈕 + 繁/簡/英切換 + 靜音 -->
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="openGuideModal()"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gold/25 text-xs font-medium transition">
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+            </svg>
+            <span data-i18n="guideBtn">說明</span>
           </button>
-          <div class="text-center min-w-[84px]">
-            <span id="playerCountDisplay" class="font-serifDisplay text-3xl sm:text-4xl font-extrabold text-gold">4</span>
-            <span class="block text-[11px] text-slate-400" data-i18n="playersUnit">位玩家</span>
+
+          <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
+            <button onclick="setLanguage('tc')" id="lang-tc" class="px-1.5 py-1 rounded-full transition">繁</button>
+            <button onclick="setLanguage('sc')" id="lang-sc" class="px-1.5 py-1 rounded-full transition">简</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="px-1.5 py-1 rounded-full transition">EN</button>
           </div>
-          <button onclick="changePlayerCount(1)"
-                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
-            +
+
+          <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
+                  class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
+            <svg id="iconSoundOn" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+            </svg>
+            <svg id="iconSoundOff" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+            </svg>
           </button>
         </div>
+      </div>
+    </header>
 
-        <!-- 快捷人數按鈕 -->
-        <div class="grid grid-cols-5 gap-1.5">
-          <button onclick="setPlayerCount(3)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">3</button>
-          <button onclick="setPlayerCount(5)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">5</button>
-          <button onclick="setPlayerCount(8)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">8</button>
-          <button onclick="setPlayerCount(12)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">12</button>
-          <button onclick="setPlayerCount(15)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">15</button>
+    <!-- 主內容容器 -->
+    <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
+
+      <!-- 標題徽章區 -->
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/50 bg-gold/15 text-gold-light text-xs tracking-widest mb-2 shadow-gold-glow">
+          <span>★ SSR EDITION ★</span>
+          <span>•</span>
+          <span>SUPER TV CHARADES</span>
         </div>
+        <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
+            data-i18n="gameTitle">
+          超級大電視・全場估字王
+        </h1>
+        <p class="text-xs text-slate-300/85 mt-1" data-i18n="gameSubtitle">
+          一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！
+        </p>
+      </div>
 
-        <!-- 玩家名字輸入清單 -->
-        <div class="pt-1">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs text-slate-300" data-i18n="editNamesHint">可自訂名字（用於答對加分）：</span>
-            <button onclick="autoGenerateNames()" class="text-[11px] text-gold-light hover:text-gold underline" data-i18n="autoGenBtn">
-              重設編號
+      <!-- ==================== 畫面一：開局設定精靈 ==================== -->
+      <section id="setupScreen" class="space-y-4 fade-slide-up">
+
+        <!-- 步驟 1：選擇玩家人數 (3 - 15 人) 與名單 -->
+        <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">1</span>
+              <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step1Title">玩家人數與名單</h2>
+            </div>
+            <span class="text-xs text-slate-400" data-i18n="playerRange">3 – 15 人</span>
+          </div>
+
+          <!-- 加減人數控制器 -->
+          <div class="flex items-center justify-center gap-5 py-1">
+            <button onclick="changePlayerCount(-1)"
+                    class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+              −
+            </button>
+            <div class="text-center min-w-[84px]">
+              <span id="playerCountDisplay" class="font-serifDisplay text-3xl sm:text-4xl font-extrabold text-gold">4</span>
+              <span class="block text-[11px] text-slate-400" data-i18n="playersUnit">位玩家</span>
+            </div>
+            <button onclick="changePlayerCount(1)"
+                    class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+              +
             </button>
           </div>
-          <div id="playerInputsContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1">
-            <!-- 動態生成 -->
+
+          <!-- 快捷人數按鈕 -->
+          <div class="grid grid-cols-5 gap-1.5">
+            <button onclick="setPlayerCount(3)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">3</button>
+            <button onclick="setPlayerCount(5)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">5</button>
+            <button onclick="setPlayerCount(8)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">8</button>
+            <button onclick="setPlayerCount(12)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">12</button>
+            <button onclick="setPlayerCount(15)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">15</button>
+          </div>
+
+          <!-- 玩家名字輸入清單 -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs text-slate-300" data-i18n="editNamesHint">可自訂名字（用於答對加分）：</span>
+              <button onclick="autoGenerateNames()" class="text-[11px] text-gold-light hover:text-gold underline" data-i18n="autoGenBtn">
+                重設編號
+              </button>
+            </div>
+            <div id="playerInputsContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1">
+              <!-- 動態生成 -->
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 步驟 2：選擇遊戲模式（動作演繹 / 聲音模仿 / 娛樂題 / 生活題 / 成語題） -->
-      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
-            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">選擇電視頻道模式</h2>
+        <!-- 步驟 2：選擇遊戲模式（動作演繹 / 聲音模仿 / 娛樂題 / 生活題 / 成語題） -->
+        <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
+              <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">選擇電視頻道模式</h2>
+            </div>
+            <button onclick="openGuideModal()" class="text-[11px] text-gold/80 hover:text-gold underline underline-offset-2" data-i18n="viewRuleHint">
+              玩法說明
+            </button>
           </div>
-          <button onclick="openGuideModal()" class="text-[11px] text-gold/80 hover:text-gold underline underline-offset-2" data-i18n="viewRuleHint">
-            玩法說明
-          </button>
-        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <button onclick="selectCategory('action')" id="cat-action"
-                  class="cat-btn p-3 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1 shadow-gold-glow">
-            <span class="text-xl"> 🕺 </span>
-            <span data-i18n="catAction">動作演繹</span>
-          </button>
-          <button onclick="selectCategory('voice')" id="cat-voice"
-                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 🎙 </span>
-            <span data-i18n="catVoice">聲音模仿</span>
-          </button>
-          <button onclick="selectCategory('entertainment')" id="cat-entertainment"
-                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 🎬 </span>
-            <span data-i18n="catEntertainment">娛樂題</span>
-          </button>
-          <button onclick="selectCategory('life')" id="cat-life"
-                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 🍜 </span>
-            <span data-i18n="catLife">生活題</span>
-          </button>
-          <button onclick="selectCategory('idiom')" id="cat-idiom"
-                  class="cat-btn col-span-2 sm:col-span-2 p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 📜 </span>
-            <span data-i18n="catIdiom">成語題</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 步驟 3：選擇難度（容易 / 中等 / 困難） -->
-      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">3</span>
-            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step3Title">選擇難度級別</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button onclick="selectCategory('action')" id="cat-action"
+                    class="cat-btn p-3 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1 shadow-gold-glow">
+              <span class="text-xl"> 🕺 </span>
+              <span data-i18n="catAction">動作演繹</span>
+            </button>
+            <button onclick="selectCategory('voice')" id="cat-voice"
+                    class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+              <span class="text-xl"> 🎙 </span>
+              <span data-i18n="catVoice">聲音模仿</span>
+            </button>
+            <button onclick="selectCategory('entertainment')" id="cat-entertainment"
+                    class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+              <span class="text-xl"> 🎬 </span>
+              <span data-i18n="catEntertainment">娛樂題</span>
+            </button>
+            <button onclick="selectCategory('life')" id="cat-life"
+                    class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+              <span class="text-xl"> 🍜 </span>
+              <span data-i18n="catLife">生活題</span>
+            </button>
+            <button onclick="selectCategory('idiom')" id="cat-idiom"
+                    class="cat-btn col-span-2 sm:col-span-2 p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+              <span class="text-xl"> 📜 </span>
+              <span data-i18n="catIdiom">成語題</span>
+            </button>
           </div>
-          <span id="regionHintBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/30" data-i18n="regionBadge">
-            󰏔 香港地道題庫
-          </span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5">
-          <button onclick="selectDifficulty('easy')" id="diff-easy"
-                  class="diff-btn py-3 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm tracking-wide shadow-gold-glow transition">
-            <span data-i18n="diffEasy">容易</span>
-          </button>
-          <button onclick="selectDifficulty('medium')" id="diff-medium"
-                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition">
-            <span data-i18n="diffMedium">中等</span>
-          </button>
-          <button onclick="selectDifficulty('hard')" id="diff-hard"
-                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition">
-            <span data-i18n="diffHard">困難</span>
-          </button>
+        <!-- 步驟 3：選擇難度（容易 / 中等 / 困難） -->
+        <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">3</span>
+              <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step3Title">選擇難度級別</h2>
+            </div>
+            <span id="regionHintBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/30" data-i18n="regionBadge">
+              󰏔 香港地道題庫
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="selectDifficulty('easy')" id="diff-easy"
+                    class="diff-btn py-3 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm tracking-wide shadow-gold-glow transition">
+              <span data-i18n="diffEasy">容易</span>
+            </button>
+            <button onclick="selectDifficulty('medium')" id="diff-medium"
+                    class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition">
+              <span data-i18n="diffMedium">中等</span>
+            </button>
+            <button onclick="selectDifficulty('hard')" id="diff-hard"
+                    class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition">
+              <span data-i18n="diffHard">困難</span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- 開始大電視按鈕 -->
-      <button onclick="startSuperTV()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
-        <span> 📺 </span>
-        <span data-i18n="startBtn">開啟超級大電視</span>
-      </button>
-    </section>
-
-    <!-- ==================== 畫面二：超級大電視實戰主畫面 ==================== -->
-    <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-3.5 fade-slide-up">
-
-      <!-- 頂部狀態標籤列 + 返回設定 -->
-      <div class="flex items-center justify-between gap-2 glass-gold-card rounded-xl px-3.5 py-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span id="activeCatBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">動作演繹</span>
-          <span id="activeDiffBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">容易</span>
-        </div>
-        <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeSettingBtn">
-          更換頻道 / 難度
+        <!-- 開始大電視按鈕 -->
+        <button onclick="startSuperTV()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
+          <span> 📺 </span>
+          <span data-i18n="startBtn">開啟超級大電視</span>
         </button>
-      </div>
+      </section>
 
-      <!-- 復古大電視主螢幕（題目顯示區 + 防偷看切換） -->
-      <div class="retro-tv-screen rounded-3xl p-4 sm:p-5 relative flex flex-col justify-between">
-        <!-- 電視頂部指示燈與防偷看按鈕 -->
-        <div class="flex items-center justify-between border-b border-gold/25 pb-2.5">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-[11px] font-mono tracking-widest text-gold-light/80" data-i18n="onAirLabel">ON AIR • 出題者專用屏</span>
+      <!-- ==================== 畫面二：超級大電視實戰主畫面 ==================== -->
+      <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-3.5 fade-slide-up">
+
+        <!-- 頂部狀態標籤列 + 返回設定 -->
+        <div class="flex items-center justify-between gap-2 glass-gold-card rounded-xl px-3.5 py-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="activeCatBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">動作演繹</span>
+            <span id="activeDiffBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">容易</span>
+          </div>
+          <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeSettingBtn">
+            更換頻道 / 難度
+          </button>
+        </div>
+
+        <!-- 復古大電視主螢幕（題目顯示區 + 防偷看切換） -->
+        <div class="retro-tv-screen rounded-3xl p-4 sm:p-5 relative flex flex-col justify-between">
+          <!-- 電視頂部指示燈與防偷看按鈕 -->
+          <div class="flex items-center justify-between border-b border-gold/25 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[11px] font-mono tracking-widest text-gold-light/80" data-i18n="onAirLabel">ON AIR • 出題者專用屏</span>
+            </div>
+
+            <button onclick="toggleMaskScreen()" id="maskToggleBtn"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-gold/40 bg-deepsea/90 text-gold-light hover:bg-gold/20 transition">
+              👁 <span id="maskBtnText" data-i18n="hidePromptBtn">暫時遮蔽題目</span>
+            </button>
           </div>
 
-          <button onclick="toggleMaskScreen()" id="maskToggleBtn"
-                  class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-gold/40 bg-deepsea/90 text-gold-light hover:bg-gold/20 transition">
-            👁 <span id="maskBtnText" data-i18n="hidePromptBtn">暫時遮蔽題目</span>
-          </button>
-        </div>
-
-        <!-- 電視中央題目顯示區 -->
-        <div class="min-h-[145px] sm:min-h-[165px] flex flex-col items-center justify-center text-center px-2 py-4">
-          <span id="promptSubHint" class="text-xs text-gold/80 tracking-wider mb-2">
-            【動作演繹提示】
-          </span>
-          <h2 id="tvPromptText" class="text-3xl sm:text-4xl font-extrabold text-white tracking-wide leading-snug drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]">
-            飲早茶一盅兩件
-          </h2>
-          <p id="maskedNotice" class="hidden text-sm text-slate-400 italic" data-i18n="screenMaskedMsg">
-            題目已遮蔽，請交由出題者查看
-          </p>
-        </div>
-
-        <!-- 電視底部快速換題操作（跳過 / 下一題） -->
-        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gold/20">
-          <button onclick="skipToNextPrompt()"
-                  class="py-3 px-3 rounded-xl border border-rose-400/50 bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 font-bold text-xs sm:text-sm active:scale-95 transition flex items-center justify-center gap-1.5">
-            <span> ⏭ </span>
-            <span data-i18n="skipBtn">PASS • 跳過換題</span>
-          </button>
-
-          <button onclick="nextPromptAfterScore()"
-                  class="btn-champagne py-3 px-3 rounded-xl text-xs sm:text-sm tracking-wide flex items-center justify-center gap-1.5">
-            <span> 📺 </span>
-            <span data-i18n="nextWordBtn">下一題目 ➔</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 出題者專屬計分板：點擊答對的玩家直接 +1 分（支援扣分修正） -->
-      <div class="glass-gold-card rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="text-base"> 🏆 </span>
-            <h3 class="font-bold text-gold-light text-xs sm:text-sm" data-i18n="scoreboardTitle">
-              誰答對了？點擊玩家直接加分：
-            </h3>
-          </div>
-          <button onclick="resetAllScores()" class="text-[11px] text-slate-400 hover:text-gold underline" data-i18n="resetScoresBtn">
-            分數歸零
-          </button>
-        </div>
-
-        <div id="scoreboardGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1">
-          <!-- 動態產生每位玩家的加分卡片 -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 說明頁面 Modal ==================== -->
-    <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
-        <!-- 頂部標題與關閉 -->
-        <div class="flex items-center justify-between border-b border-gold/25 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-xl"> 📺 </span>
-            <h2 class="font-serifDisplay text-lg sm:text-xl font-bold text-gold-light" data-i18n="guideModalTitle">
-              超級大電視・玩法與頻道說明
+          <!-- 電視中央題目顯示區 -->
+          <div class="min-h-[145px] sm:min-h-[165px] flex flex-col items-center justify-center text-center px-2 py-4">
+            <span id="promptSubHint" class="text-xs text-gold/80 tracking-wider mb-2">
+              【動作演繹提示】
+            </span>
+            <h2 id="tvPromptText" class="text-3xl sm:text-4xl font-extrabold text-white tracking-wide leading-snug drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]">
+              飲早茶一盅兩件
             </h2>
+            <p id="maskedNotice" class="hidden text-sm text-slate-400 italic" data-i18n="screenMaskedMsg">
+              題目已遮蔽，請交由出題者查看
+            </p>
           </div>
-          <button onclick="closeGuideModal()"
-                  class="w-8 h-8 rounded-full border border-gold/40 bg-deepsea text-gold-light hover:bg-gold/20 flex items-center justify-center font-bold">
-            ✕
+
+          <!-- 電視底部快速換題操作（跳過 / 下一題） -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gold/20">
+            <button onclick="skipToNextPrompt()"
+                    class="py-3 px-3 rounded-xl border border-rose-400/50 bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 font-bold text-xs sm:text-sm active:scale-95 transition flex items-center justify-center gap-1.5">
+              <span> ⏭ </span>
+              <span data-i18n="skipBtn">PASS • 跳過換題</span>
+            </button>
+
+            <button onclick="nextPromptAfterScore()"
+                    class="btn-champagne py-3 px-3 rounded-xl text-xs sm:text-sm tracking-wide flex items-center justify-center gap-1.5">
+              <span> 📺 </span>
+              <span data-i18n="nextWordBtn">下一題目 ➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 出題者專屬計分板：點擊答對的玩家直接 +1 分（支援扣分修正） -->
+        <div class="glass-gold-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base"> 🏆 </span>
+              <h3 class="font-bold text-gold-light text-xs sm:text-sm" data-i18n="scoreboardTitle">
+                誰答對了？點擊玩家直接加分：
+              </h3>
+            </div>
+            <button onclick="resetAllScores()" class="text-[11px] text-slate-400 hover:text-gold underline" data-i18n="resetScoresBtn">
+              分數歸零
+            </button>
+          </div>
+
+          <div id="scoreboardGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1">
+            <!-- 動態產生每位玩家的加分卡片 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 說明頁面 Modal ==================== -->
+      <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
+          <!-- 頂部標題與關閉 -->
+          <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl"> 📺 </span>
+              <h2 class="font-serifDisplay text-lg sm:text-xl font-bold text-gold-light" data-i18n="guideModalTitle">
+                超級大電視・玩法與頻道說明
+              </h2>
+            </div>
+            <button onclick="closeGuideModal()"
+                    class="w-8 h-8 rounded-full border border-gold/40 bg-deepsea text-gold-light hover:bg-gold/20 flex items-center justify-center font-bold">
+              ✕
+            </button>
+          </div>
+
+          <!-- 一、基本玩法（3–15 人） -->
+          <div class="space-y-2">
+            <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（適合 3–15 人）</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
+              1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。<br>
+              2. 出題者根據所選模式，透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。<br>
+              3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1 分」按鈕，系統即自動累計分數並切換至下一題！<br>
+              4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！
+            </p>
+          </div>
+
+          <!-- 二、五大電視頻道模式 -->
+          <div class="space-y-2">
+            <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideModeHeading">二、五大電視頻道模式</h3>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+                <span class="font-bold text-gold-light"> 🕺 <span data-i18n="catAction">動作演繹</span></span>
+                <p class="text-slate-300 mt-0.5" data-i18n="guideM1Desc">全程只能用肢體動作與表情比劃，考驗演技與默契。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+                <span class="font-bold text-sky-300"> 🎙 <span data-i18n="catVoice">聲音模仿</span></span>
+                <p class="text-slate-300 mt-0.5" data-i18n="guideM2Desc">透過聲線模仿、音效配音或經典語氣提示（不可直接講出題目字眼）。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+                <span class="font-bold text-amber-300"> 🎬 <span data-i18n="catEntertainment">娛樂題</span></span>
+                <p class="text-slate-300 mt-0.5" data-i18n="guideM3Desc">涵蓋影視劇集、經典金曲、綜藝節目與人氣明星藝人。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+                <span class="font-bold text-emerald-300"> 🍜 <span data-i18n="catLife">生活題</span></span>
+                <p class="text-slate-300 mt-0.5" data-i18n="guideM4Desc">地道美食、日常物品、生活習慣與街頭巷尾常見事物。</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+                <span class="font-bold text-rose-300"> 📜 <span data-i18n="catIdiom">成語題</span></span>
+                <p class="text-slate-300 mt-0.5" data-i18n="guideM5Desc">經典成語與俗語挑戰，設有容易、中等、困難三級難度。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 三、三語地域題庫特色 -->
+          <div class="space-y-1.5">
+            <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideLangHeading">三、三語專屬文化題庫</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="guideLangDesc">
+              • 切換至「繁體字」：收錄大量香港地道文化、港產片、茶餐廳美食與廣東話俗語。<br>
+              • 切換至「簡體字」：主打中國內地熱門影視綜藝、國民美食、網絡熱詞與成語。<br>
+              • 切換至「English」：精選國際電影、全球流行文化、日常動作與經典英文片語。
+            </p>
+          </div>
+
+          <button onclick="closeGuideModal()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider" data-i18n="guideCloseBtn">
+            明白，開機估字！
           </button>
         </div>
-
-        <!-- 一、基本玩法（3–15 人） -->
-        <div class="space-y-2">
-          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（適合 3–15 人）</h3>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
-            1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。<br>
-            2. 出題者根據所選模式，透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。<br>
-            3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1 分」按鈕，系統即自動累計分數並切換至下一題！<br>
-            4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！
-          </p>
-        </div>
-
-        <!-- 二、五大電視頻道模式 -->
-        <div class="space-y-2">
-          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideModeHeading">二、五大電視頻道模式</h3>
-          <div class="space-y-2 text-xs sm:text-sm">
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-gold-light"> 🕺 <span data-i18n="catAction">動作演繹</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM1Desc">全程只能用肢體動作與表情比劃，考驗演技與默契。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-sky-300"> 🎙 <span data-i18n="catVoice">聲音模仿</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM2Desc">透過聲線模仿、音效配音或經典語氣提示（不可直接講出題目字眼）。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-amber-300"> 🎬 <span data-i18n="catEntertainment">娛樂題</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM3Desc">涵蓋影視劇集、經典金曲、綜藝節目與人氣明星藝人。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-emerald-300"> 🍜 <span data-i18n="catLife">生活題</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM4Desc">地道美食、日常物品、生活習慣與街頭巷尾常見事物。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-rose-300"> 📜 <span data-i18n="catIdiom">成語題</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM5Desc">經典成語與俗語挑戰，設有容易、中等、困難三級難度。</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 三、三語地域題庫特色 -->
-        <div class="space-y-1.5">
-          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideLangHeading">三、三語專屬文化題庫</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="guideLangDesc">
-            • 切換至「繁體字」：收錄大量香港地道文化、港產片、茶餐廳美食與廣東話俗語。<br>
-            • 切換至「簡體字」：主打中國內地熱門影視綜藝、國民美食、網絡熱詞與成語。<br>
-            • 切換至「English」：精選國際電影、全球流行文化、日常動作與經典英文片語。
-          </p>
-        </div>
-
-        <button onclick="closeGuideModal()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider" data-i18n="guideCloseBtn">
-          明白，開機估字！
-        </button>
       </div>
+
+      <!-- 頁尾品牌版權 -->
+      <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
+        <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 管理員入口：右下角點三下喚醒 Token 管理面板 -->
+  <button id="adminEntryBtn" onclick="openAdminPanel()"
+          class="fixed bottom-3 right-3 z-50 opacity-0 pointer-events-none">
+  </button>
+  <div id="adminPanel" class="hidden fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4">
+    <div class="glass-gold-card rounded-2xl p-5 w-full max-w-md space-y-4">
+      <h3 class="font-serifDisplay text-lg text-gold-light">🔐 Token 管理面板</h3>
+      <div class="flex gap-2">
+        <input id="newTokenInput" class="flex-1 bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white text-sm" placeholder="輸入新 Token">
+        <button onclick="addToken()" class="btn-champagne px-3 py-2 rounded-lg text-sm">新增</button>
+      </div>
+      <div id="tokenListWrap" class="max-h-44 overflow-y-auto space-y-1">
+      </div>
+      <button onclick="closeAdminPanel()" class="w-full py-2 rounded-lg border border-gold/40 text-gold-light">關閉</button>
     </div>
+  </div>
 
-    <!-- 頁尾品牌版權 -->
-    <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
-      <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
-    </footer>
+  <script>
+    // ========== Token 門禁驗證程式 ==========
+    const VALID_TOKENS = ["aqua-001", "aqua-002", "aqua-003"];
+    const STORAGE_KEY = "aquabark_auth_token";
+    const ADMIN_PASS = "aquabark2026";
 
-    <!-- ==================== 核心邏輯與 5 模式 × 3 難度 題庫引擎 ==================== -->
-    <script>
-      // 1. 路徑顯示處理（統一顯示 /aquaparty07）
-      (function initRouteDisplay() {
-        const path = window.location.pathname;
-        const badge = document.getElementById('routeBadge');
-        badge.textContent = (path && path.includes('aquaparty07')) ? path : '/aquaparty07';
-      })();
-
-      // 2. 全域狀態管理
-      const state = {
-        lang: 'tc', // 'tc' | 'sc' | 'en'
-        soundEnabled: true,
-        playerCount: 4,
-        players: [], // { name: string, score: number }
-        category: 'action', // action / voice / entertainment / life / idiom
-        difficulty: 'easy', // easy / medium / hard
-        isMasked: false,
-        currentPrompt: '',
-        usedMap: {} // `${lang}_${category}_${difficulty}` -> Set
-      };
-
-      // 音效簡單 Web Audio
-      let audioCtx = null;
-      function initAudio() {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function getUrlToken() {
+      const params = new URLSearchParams(location.search);
+      return params.get("token");
+    }
+    function checkToken() {
+      const inputVal = document.getElementById("tokenInput").value.trim();
+      const msgEl = document.getElementById("authMsg");
+      const token = inputVal || getUrlToken();
+      if (!token) {
+        msgEl.textContent = "請輸入 Token 或使用 NFC 連結";
+        return;
       }
-      function playTone(type) {
-        if (!state.soundEnabled) return;
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if(type === 'correct'){
-          osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-          osc.frequency.setValueAtTime(650, audioCtx.currentTime+0.1);
-          gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.25);
-          osc.start(); osc.stop(audioCtx.currentTime+0.25);
-        }else if(type === 'click'){
-          osc.frequency.setValueAtTime(320, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.08);
-          osc.start(); osc.stop(audioCtx.currentTime+0.08);
-        }else if(type === 'skip'){
-          osc.frequency.setValueAtTime(280, audioCtx.currentTime);
-          osc.frequency.setValueAtTime(220, audioCtx.currentTime+0.12);
-          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.22);
-          osc.start(); osc.stop(audioCtx.currentTime+0.22);
-        }
+      if (VALID_TOKENS.includes(token)) {
+        localStorage.setItem(STORAGE_KEY, token);
+        enterGame();
+      } else {
+        msgEl.textContent = "❌ Token 無效，無法進入";
       }
+    }
+    function enterGame() {
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("mainGameWrap").style.display = "block";
+      initApp();
+    }
+    (function autoCheckOnLoad(){
+      const urlToken = getUrlToken();
+      const savedToken = localStorage.getItem(STORAGE_KEY);
+      if(urlToken && VALID_TOKENS.includes(urlToken)){
+        localStorage.setItem(STORAGE_KEY, urlToken);
+        enterGame();
+        return;
+      }
+      if(savedToken && VALID_TOKENS.includes(savedToken)){
+        enterGame();
+      }
+    })();
 
-      // 3. 多語言 UI 字典
-      const i18n = {
-        tc: {
-          backHome: '官網',
-          guideBtn: '說明',
-          gameTitle: '超級大電視・全場估字王',
-          gameSubtitle: '一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！',
-          step1Title: '玩家人數與名單',
-          playerRange: '3 – 15 人',
-          playersUnit: '位玩家',
-          editNamesHint: '可自訂名字（用於答對加分）：',
-          autoGenBtn: '重設編號',
-          playerPlaceholder: '玩家',
-          step2Title: '選擇電視頻道模式',
-          viewRuleHint: '玩法說明',
-          catAction: '動作演繹',
-          catVoice: '聲音模仿',
-          catEntertainment: '娛樂題',
-          catLife: '生活題',
-          catIdiom: '成語題',
-          step3Title: '選擇難度級別',
-          regionBadge: ' 󰏔 香港地道題庫',
-          diffEasy: '容易',
-          diffMedium: '中等',
-          diffHard: '困難',
-          startBtn: '開啟超級大電視',
-          changeSettingBtn: '更換頻道 / 難度',
-          onAirLabel: 'ON AIR • 出題者專用屏',
-          hidePromptBtn: '暫時遮蔽題目',
-          showPromptBtn: '顯示螢幕題目',
-          screenMaskedMsg: '題目已遮蔽，請交由出題者查看',
-          skipBtn: 'PASS • 跳過換題',
-          nextWordBtn: '下一題目 ➔',
-          scoreboardTitle: '誰答對了？點擊玩家直接加分：',
-          resetScoresBtn: '分數歸零',
-          guideModalTitle: '超級大電視・玩法與頻道說明',
-          guideRuleHeading: '一、基本玩法（適合 3–15 人）',
-          guideRuleBody: '1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。\n2. 出題者根據所選模式，透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。\n3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1 分」按鈕，系統即自動累計分數並切換至下一題！\n4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！',
-          guideModeHeading: '二、五大電視頻道模式',
-          guideM1Desc: '全程只能用肢體動作與表情比劃，考驗演技與默契。',
-          guideM2Desc: '透過聲線模仿、音效配音或經典語氣提示（不可直接講出題目字眼）。',
-          guideM3Desc: '涵蓋影視劇集、經典金曲、綜藝節目與人氣明星藝人。',
-          guideM4Desc: '地道美食、日常物品、生活習慣與街頭巷尾常見事物。',
-          guideM5Desc: '經典成語與俗語挑戰，設有容易、中等、困難三級難度。',
-          guideLangHeading: '三、三語專屬文化題庫',
-          guideLangDesc: '• 切換至「繁體字」：收錄大量香港地道文化、港產片、茶餐廳美食與廣東話俗語。\n• 切換至「簡體字」：主打中國內地熱門影視綜藝、國民美食、網絡熱詞與成語。\n• 切換至「English」：精選國際電影、全球流行文化、日常動作與經典英文片語。',
-          guideCloseBtn: '明白，開機估字！'
-        },
-        sc: {
-          backHome: '官网',
-          guideBtn: '说明',
-          gameTitle: '超级大电视・全场猜词王',
-          gameSubtitle: '一人看题演绎描述，众人抢答比快，答对立刻加分！',
-          step1Title: '玩家人数与名单',
-          playerRange: '3 – 15 人',
-          playersUnit: '位玩家',
-          editNamesHint: '可自定义名字（用于答对加分）：',
-          autoGenBtn: '重设编号',
-          playerPlaceholder: '玩家',
-          step2Title: '选择电视频道模式',
-          viewRuleHint: '玩法说明',
-          catAction: '动作演绎',
-          catVoice: '声音模仿',
-          catEntertainment: '娱乐题',
-          catLife: '生活题',
-          catIdiom: '成语题',
-          step3Title: '选择难度级别',
-          regionBadge: ' 󰎩 中国内地流行题库',
-          diffEasy: '容易',
-          diffMedium: '中等',
-          diffHard: '困难',
-          startBtn: '开启超级大电视',
-          changeSettingBtn: '更换频道 / 难度',
-          onAirLabel: 'ON AIR • 出题者专用屏',
-          hidePromptBtn: '暂时遮蔽题目',
-          showPromptBtn: '显示屏幕题目',
-          screenMaskedMsg: '题目已遮蔽，请交由出题者查看',
-          skipBtn: 'PASS • 跳过换题',
-          nextWordBtn: '下一题目 ➔',
-          scoreboardTitle: '谁答对了？点击玩家直接加分：',
-          resetScoresBtn: '分数归零',
-          guideModalTitle: '超级大电视・玩法与频道说明',
-          guideRuleHeading: '一、基本玩法（适合 3–15 人）',
-          guideRuleBody: '1. 全场推选 1 位玩家担任「出题演绎者」手持手机观看屏幕题目（其他猜题玩家不可偷看屏幕）。\n2. 出题者根据所选模式，通过肢体动作、声音模仿或语言提示（不可说出题目中的任何字眼）让大家猜词。\n3. 现场哪位玩家最先喊出正确答案，出题者直接点击计分板上该玩家的「+1 分」按钮，系统即自动累计分数并切换至下一题！\n4. 遇到太难的题目可按「PASS • 跳过换题」，多轮过后最高分者成为本场「大电视猜词王」！',
-          guideModeHeading: '二、五大电视频道模式',
-          guideM1Desc: '全程只能用肢体动作与表情比划，考验演技与默契。',
-          guideM2Desc: '通过声线模仿、音效配音或经典语气提示（不可直接说出题目字眼）。',
-          guideM3Desc: '涵盖热门影视剧集、经典金曲、综艺节目与人气明星艺人。',
-          guideM4Desc: '国民美食、日常物品、生活习惯与街头巷尾常见事物。',
-          guideM5Desc: '经典成语与俗语挑战，设有容易、中等、困难三级难度。',
-          guideLangHeading: '三、三语专属文化题库',
-          guideLangDesc: '• 切换至「繁体字」：收录大量香港地道文化、港产片、茶餐厅美食与粤语俗语。\n• 切换至「简体字」：主打中国内地热门影视综艺、国民美食、网络热词与成语。\n• 切换至「English」：精选国际电影、全球流行文化、日常动作与英文短语。',
-          guideCloseBtn: '明白，开机猜词！'
-        },
-        en: {
-          backHome: 'Official Site',
-          guideBtn: 'Guide',
-          gameTitle: 'Super TV • Party Charades',
+    // Token 管理
+    function renderTokenList() {
+      const wrap = document.getElementById("tokenListWrap");
+      wrap.innerHTML = "";
+      VALID_TOKENS.forEach((t, idx) => {
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between bg-deepsea/70 rounded-lg px-3 py-2";
+        div.innerHTML = `<span class="text-sm text-white">${t}</span><button onclick="removeToken(${idx})" class="text-rose-400 text-xs">刪除</button>`;
+        wrap.appendChild(div);
+      })
+    }
+    function addToken() {
+      const val = document.getElementById("newTokenInput").value.trim();
+      if (!val || VALID_TOKENS.includes(val)) return alert("無效或已存在");
+      VALID_TOKENS.push(val);
+      renderTokenList();
+      document.getElementById("newTokenInput").value = "";
+    }
+    function removeToken(i) {
+      VALID_TOKENS.splice(i, 1);
+      renderTokenList();
+    }
+    function openAdminPanel() {
+      document.getElementById("adminPanel").classList.remove("hidden");
+      renderTokenList();
+    }
+    function closeAdminPanel() {
+      document.getElementById("adminPanel").classList.add("hidden");
+    }
+    // 右下角點三下開啟管理
+    let clickCount = 0;
+    document.addEventListener("click", (e) => {
+      if (e.clientX > window.innerWidth - 80 && e.clientY > window.innerHeight - 80) {
+        clickCount++;
+        setTimeout(()=>clickCount=0, 1200);
+        if (clickCount >= 3) openAdminPanel();
+      }
+    })
+  </script>
+
+  <!-- ==================== 核心邏輯與 5 模式 × 3 難度 題庫引擎 ==================== -->
+  <script>
+    // 1. 路徑顯示處理（統一顯示 /aquaparty07）
+    function initRouteDisplay() {
+      const path = window.location.pathname;
+      const badge = document.getElementById('routeBadge');
+      badge.textContent = (path && path.includes('aquaparty07')) ? path : '/aquaparty07';
+    }
+
+    // 2. 全域狀態管理
+    const state = {
+      lang: 'tc', // 'tc' | 'sc' | 'en'
+      soundEnabled: true,
+      playerCount: 4,
+      players: [], // { name: string, score: number }
+      category: 'action', // action / voice / entertainment / life / idiom
+      difficulty: 'easy', // easy / medium / hard
+      isMasked: false,
+      currentPrompt: '',
+      usedMap: {} // `${lang}_${category}_${difficulty}` -> Set
+    };
+
+    // 音效簡單 Web Audio
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if(type === 'correct'){
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(650, audioCtx.currentTime+0.1);
+        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.25);
+        osc.start(); osc.stop(audioCtx.currentTime+0.25);
+      }else if(type === 'click'){
+        osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.08);
+        osc.start(); osc.stop(audioCtx.currentTime+0.08);
+      }else if(type === 'skip'){
+        osc.frequency.setValueAtTime(280, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(220, audioCtx.currentTime+0.12);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.22);
+        osc.start(); osc.stop(audioCtx.currentTime+0.22);
+      }
+    }
+
+    // 3. 多語言 UI 字典
+    const i18n = {
+      tc: {
+        backHome: '官網',
+        guideBtn: '說明',
+        gameTitle: '超級大電視・全場估字王',
+        gameSubtitle: '一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！',
+        step1Title: '玩家人數與名單',
+        playerRange: '3 – 15 人',
+        playersUnit: '位玩家',
+        editNamesHint: '可自訂名字（用於答對加分）：',
+        autoGenBtn: '重設編號',
+        playerPlaceholder: '玩家',
+        step2Title: '選擇電視頻道模式',
+        viewRuleHint: '玩法說明',
+        catAction: '動作演繹',
+        catVoice: '聲音模仿',
+        catEntertainment: '娛樂題',
+        catLife: '生活題',
+        catIdiom: '成語題',
+        step3Title: '選擇難度級別',
+        regionBadge: ' 󰏔 香港地道題庫',
+        diffEasy: '容易',
+        diffMedium: '中等',
+        diffHard: '困難',
+        startBtn: '開啟超級大電視',
+        changeSettingBtn: '更換頻道 / 難度',
+        onAirLabel: 'ON AIR • 出題者專用屏',
+        hidePromptBtn: '暫時遮蔽題目',
+        showPromptBtn: '顯示
