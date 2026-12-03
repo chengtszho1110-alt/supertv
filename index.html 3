@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AQUA BARK 海櫞 | Super TV Charades (/aquaparty07)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#040D1A',
+            deepsea: '#07172E',
+            oceancard: '#0C2342',
+            gold: {
+              light: '#F7E7B4',
+              DEFAULT: '#D4AF37',
+              dark: '#9E7B1C',
+            }
+          },
+          fontFamily: {
+            serifDisplay: ['"Cinzel"', '"Noto Serif TC"', '"Noto Serif SC"', 'serif'],
+            sansBody: ['"Inter"', '"Noto Sans TC"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 24px rgba(212, 175, 55, 0.28)',
+            'gold-strong': '0 0 36px rgba(212, 175, 55, 0.48)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #040D1A;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .aqua-bg-pattern {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(14, 58, 110, 0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #040D1A 0%, #07172E 50%, #040D1A 100%);
+    }
+    .glass-gold-card {
+      background: linear-gradient(145deg, rgba(14, 37, 68, 0.86), rgba(6, 19, 38, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 231, 180, 0.18);
+    }
+    .retro-tv-screen {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(20, 54, 98, 0.95) 0%, rgba(4, 14, 28, 0.98) 100%);
+      border: 2px solid rgba(212, 175, 55, 0.7);
+      box-shadow:
+        0 0 32px rgba(212, 175, 55, 0.25),
+        inset 0 0 40px rgba(0, 0, 0, 0.75);
+    }
+    .btn-champagne {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B08922 100%);
+      color: #051124;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-champagne:active {
+      transform: scale(0.97);
+    }
+    .fade-slide-up {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #040D1A; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+
+<body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
+  <!-- NFC Token 驗證門禁畫面 -->
+  <div id="authGate" class="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-abyss">
+    <div class="glass-gold-card rounded-3xl w-full max-w-md p-6 space-y-4 fade-slide-up">
+      <h2 class="font-serifDisplay text-xl text-gold-light text-center">🔐 AQUA BARK 設備驗證</h2>
+      <p class="text-sm text-slate-300 text-center">本遊戲需要合法NFC晶片啟用<br>請刷NFC卡片，或是手動輸入存取Token</p>
+      <input id="tokenInput" type="text" placeholder="輸入存取Token" class="w-full bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white outline-none focus:border-gold">
+      <div id="authError" class="text-rose-400 text-xs hidden">Token無效，請重新確認NFC卡片</div>
+      <button onclick="checkToken()" class="btn-champagne w-full py-3 rounded-xl">確認進入遊戲</button>
+      <p class="text-[11px] text-slate-500 text-center">刷NFC卡片會自動攜帶網址參數 ?token=xxx</p>
+    </div>
+  </div>
+
+  <!-- 背景裝飾水波紋 SVG -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
+    <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="240" r="280" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <circle cx="400" cy="240" r="380" stroke="#D4AF37" stroke-width="0.5"/>
+      <circle cx="400" cy="240" r="490" stroke="#D4AF37" stroke-width="0.4" stroke-dasharray="3 9"/>
+      <path d="M-50 920 Q 200 860 400 920 T 850 920" stroke="#D4AF37" stroke-width="0.7"/>
+      <path d="M-50 960 Q 200 900 400 960 T 850 960" stroke="#D4AF37" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
+      <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80 shrink-0">
+        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+        </svg>
+        <span data-i18n="backHome">官網</span>
+      </a>
+      <div class="flex flex-col items-center text-center">
+        <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
+        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty07</span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="openGuideModal()"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gold/25 text-xs font-medium transition">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+          </svg>
+          <span data-i18n="guideBtn">說明</span>
+        </button>
+        <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
+          <button onclick="setLanguage('tc')" id="lang-tc" class="px-1.5 py-1 rounded-full transition">繁</button>
+          <button onclick="setLanguage('sc')" id="lang-sc" class="px-1.5 py-1 rounded-full transition">简</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-1.5 py-1 rounded-full transition">EN</button>
+        </div>
+        <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
+                class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
+          <svg id="iconSoundOn" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+          <svg id="iconSoundOff" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
+    <div class="text-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/50 bg-gold/15 text-gold-light text-xs tracking-widest mb-2 shadow-gold-glow">
+        <span>★ SSR EDITION ★</span>
+        <span>•</span>
+        <span>SUPER TV CHARADES</span>
+      </div>
+      <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
+          data-i18n="gameTitle">
+        超級大電視・全場估字王
+      </h1>
+      <p class="text-xs text-slate-300/85 mt-1" data-i18n="gameSubtitle">
+        一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！
+      </p>
+    </div>
+
+    <section id="setupScreen" class="space-y-4 fade-slide-up">
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">1</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step1Title">玩家人數與名單</h2>
+          </div>
+          <span class="text-xs text-slate-400" data-i18n="playerRange">3 – 15 人</span>
+        </div>
+        <div class="flex items-center justify-center gap-5 py-1">
+          <button onclick="changePlayerCount(-1)"
+                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">−</button>
+          <div class="text-center min-w-[84px]">
+            <span id="playerCountDisplay" class="font-serifDisplay text-3xl sm:text-4xl font-extrabold text-gold">4</span>
+            <span class="block text-[11px] text-slate-400" data-i18n="playersUnit">位玩家</span>
+          </div>
+          <button onclick="changePlayerCount(1)"
+                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">+</button>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5">
+          <button onclick="setPlayerCount(3)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">3</button>
+          <button onclick="setPlayerCount(5)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">5</button>
+          <button onclick="setPlayerCount(8)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">8</button>
+          <button onclick="setPlayerCount(12)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">12</button>
+          <button onclick="setPlayerCount(15)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">15</button>
+        </div>
+        <div class="pt-1">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-slate-300" data-i18n="editNamesHint">可自訂名字（用於答對加分）：</span>
+            <button onclick="autoGenerateNames()" class="text-[11px] text-gold-light hover:text-gold underline" data-i18n="autoGenBtn">重設編號</button>
+          </div>
+          <div id="playerInputsContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">選擇電視頻道模式</h2>
+          </div>
+          <button onclick="openGuideModal()" class="text-[11px] text-gold/80 hover:text-gold underline underline-offset-2" data-i18n="viewRuleHint">玩法說明</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button onclick="selectCategory('action')" id="cat-action"
+                  class="cat-btn p-3 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1 shadow-gold-glow">
+            <span class="text-xl"> 🕺 </span><span data-i18n="catAction">動作演繹</span>
+          </button>
+          <button onclick="selectCategory('voice')" id="cat-voice"
+                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+            <span class="text-xl"> 🎙 </span><span data-i18n="catVoice">聲音模仿</span>
+          </button>
+          <button onclick="selectCategory('entertainment')" id="cat-entertainment"
+                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+            <span class="text-xl"> 🎬 </span><span data-i18n="catEntertainment">娛樂題</span>
+          </button>
+          <button onclick="selectCategory('life')" id="cat-life"
+                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+            <span class="text-xl"> 🍜 </span><span data-i18n="catLife">生活題</span>
+          </button>
+          <button onclick="selectCategory('idiom')" id="cat-idiom"
+                  class="cat-btn col-span-2 sm:col-span-2 p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+            <span class="text-xl"> 📜 </span><span data-i18n="catIdiom">成語題</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">3</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step3Title">選擇難度級別</h2>
+          </div>
+          <span id="regionHintBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/30" data-i18n="regionBadge">󰏔 香港地道題庫</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="selectDifficulty('easy')" id="diff-easy"
+                  class="diff-btn py-3 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm tracking-wide shadow-gold-glow transition"><span data-i18n="diffEasy">容易</span></button>
+          <button onclick="selectDifficulty('medium')" id="diff-medium"
+                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition"><span data-i18n="diffMedium">中等</span></button>
+          <button onclick="selectDifficulty('hard')" id="diff-hard"
+                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition"><span data-i18n="diffHard">困難</span></button>
+        </div>
+      </div>
+      <button onclick="startSuperTV()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
+        <span> 📺 </span><span data-i18n="startBtn">開啟超級大電視</span>
+      </button>
+    </section>
+
+    <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-3.5 fade-slide-up">
+      <div class="flex items-center justify-between gap-2 glass-gold-card rounded-xl px-3.5 py-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="activeCatBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">動作演繹</span>
+          <span id="activeDiffBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">容易</span>
+        </div>
+        <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeSettingBtn">更換頻道 / 難度</button>
+      </div>
+      <div class="retro-tv-screen rounded-3xl p-4 sm:p-5 relative flex flex-col justify-between">
+        <div class="flex items-center justify-between border-b border-gold/25 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[11px] font-mono tracking-widest text-gold-light/80" data-i18n="onAirLabel">ON AIR • 出題者專用屏</span>
+          </div>
+          <button onclick="toggleMaskScreen()" id="maskToggleBtn"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-gold/40 bg-deepsea/90 text-gold-light hover:bg-gold/20 transition">
+            👁 <span id="maskBtnText" data-i18n="hidePromptBtn">暫時遮蔽題目</span>
+          </button>
+        </div>
+        <div class="min-h-[145px] sm:min-h-[165px] flex flex-col items-center justify-center text-center px-2 py-4">
+          <span id="promptSubHint" class="text-xs text-gold/80 tracking-wider mb-2">【動作演繹提示】</span>
+          <h2 id="tvPromptText" class="text-3xl sm:text-4xl font-extrabold text-white tracking-wide leading-snug drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]">飲早茶一盅兩件</h2>
+          <p id="maskedNotice" class="hidden text-sm text-slate-400 italic" data-i18n="screenMaskedMsg">題目已遮蔽，請交由出題者查看</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gold/20">
+          <button onclick="skipToNextPrompt()"
+                  class="py-3 px-3 rounded-xl border border-rose-400/50 bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 font-bold text-xs sm:text-sm active:scale-95 transition flex items-center justify-center gap-1.5">
+            <span> ⏭ </span><span data-i18n="skipBtn">PASS • 跳過換題</span>
+          </button>
+          <button onclick="nextPromptAfterScore()"
+                  class="btn-champagne py-3 px-3 rounded-xl text-xs sm:text-sm tracking-wide flex items-center justify-center gap-1.5">
+            <span> 📺 </span><span data-i18n="nextWordBtn">下一題目 ➔</span>
+          </button>
+        </div>
+      </div>
+      <div class="glass-gold-card rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base"> 🏆 </span>
+            <h3 class="font-bold text-gold-light text-xs sm:text-sm" data-i18n="scoreboardTitle">誰答對了？點擊玩家直接加分：</h3>
+          </div>
+          <button onclick="resetAllScores()" class="text-[11px] text-slate-400 hover:text-gold underline" data-i18n="resetScoresBtn">分數歸零</button>
+        </div>
+        <div id="scoreboardGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
+        <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl"> 📺 </span>
+            <h2 class="font-serifDisplay text-lg sm:text-xl font-bold text-gold-light" data-i18n="guideModalTitle">超級大電視・玩法與頻道說明</h2>
+          </div>
+          <button onclick="closeGuideModal()"
+                  class="w-8 h-8 rounded-full border border-gold/40 bg-deepsea text-gold-light hover:bg-gold/20 flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（適合 3–15 人）</h3>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
+            1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。<br>
+            2. 出題者根據所選模式，透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。<br>
+            3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1 分」按鈕，系統即自動累計分數並切換至下一題！<br>
+            4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！
+          </p>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideModeHeading">二、五大電視頻道模式</h3>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+              <span class="font-bold text-gold-light"> 🕺 <span data-i18n="catAction">動作演繹</span></span>
+              <p class="text-slate-300 mt-0.5" data-i18n="guideM1Desc">全程只能用肢體動作與表情比劃，考驗演技與默契。</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+              <span class="font-bold text-sky-300"> 🎙 <span data-i18n="catVoice">聲音模仿</span></span>
+              <p class="text-slate-300 mt-0.5" data-i18n="guideM2Desc">透過聲線模仿、音效配音或經典語氣提示（不可直接講出題目字眼）。</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+              <span class="font-bold text-amber-300"> 🎬 <span data-i18n="catEntertainment">娛樂題</span></span>
+              <p class="text-slate-300 mt-0.5" data-i18n="guideM3Desc">涵蓋影視劇集、經典金曲、綜藝節目與人氣明星藝人。</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+              <span class="font-bold text-emerald-300"> 🍜 <span data-i18n="catLife">生活題</span></span>
+              <p class="text-slate-300 mt-0.5" data-i18n="guideM4Desc">地道美食、日常物品、生活習慣與街頭巷尾常見事物。</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+              <span class="font-bold text-rose-300"> 📜 <span data-i18n="catIdiom">成語題</span></span>
+              <p class="text-slate-300 mt-0.5" data-i18n="guideM5Desc">經典成語與俗語挑戰，設有容易、中等、困難三級難度。</p>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideLangHeading">三、三語專屬文化題庫</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="guideLangDesc">
+            • 切換至「繁體字」：收錄大量香港地道文化、港產片、茶餐廳美食與廣東話俗語。<br>
+            • 切換至「簡體字」：主打中國內地熱門影視綜藝、國民美食、網絡熱詞與成語。<br>
+            • 切換至「English」：精選國際電影、全球流行文化、日常動作與經典英文片語。
+          </p>
+        </div>
+        <button onclick="closeGuideModal()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider" data-i18n="guideCloseBtn">明白，開機估字！</button>
+      </div>
+    </div>
+
+    <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
+      <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
+    </footer>
+  </main>
+
+<script>
+// ---------------- NFC TOKEN 門禁設定 ----------------
+const VALID_TOKENS = ["aqua-001","aqua-002","aqua-003"];
+function getUrlParam(name){
+  const params = new URLSearchParams(window.location.search);
+  return params.get(name);
+}
+function checkToken(){
+  const urlToken = getUrlParam("token");
+  const inputDom = document.getElementById("tokenInput");
+  const userToken = (urlToken||inputDom.value||"").trim();
+  const errDom = document.getElementById("authError");
+  if(VALID_TOKENS.includes(userToken)){
+    document.getElementById("authGate").classList.add("hidden");
+    localStorage.setItem("aquabark_token",userToken);
+  }else{
+    errDom.classList.remove("hidden");
+  }
+}
+(function initAuth(){
+  const urlTk = getUrlParam("token");
+  const localTk = localStorage.getItem("aquabark_token");
+  if(VALID_TOKENS.includes(urlTk||localTk)){
+    document.getElementById("authGate").classList.add("hidden");
+  }
+})();
+
+// ---------------- 全域遊戲狀態 ----------------
+const state = {
+  lang: 'tc',
+  soundEnabled: true,
+  playerCount: 4,
+  players: [],
+  category: 'action',
+  difficulty: 'easy',
+  isMasked: false,
+  currentPrompt: "",
+  usedMap:{}
+};
+
+// WebAudio 簡單音效
+let audioCtx=null;
+function initAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+}
+function playTone(type){
+  if(!state.soundEnabled) return;
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  if(type==="correct"){
+    osc.frequency.setValueAtTime(520,audioCtx.currentTime);
+    osc.frequency.setValueAtTime(650,audioCtx.currentTime+0.1);
+    gain.gain.setValueAtTime(0.22,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.25);
+    osc.start();osc.stop(audioCtx.currentTime+0.25);
+  }else if(type==="click"){
+    osc.frequency.setValueAtTime(320,audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.12,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.08);
+    osc.start();osc.stop(audioCtx.currentTime+0.08);
+  }else if(type==="skip"){
+    osc.frequency.setValueAtTime(280,audioCtx.currentTime);
+    osc.frequency.setValueAtTime(220,audioCtx.currentTime+0.12);
+    gain.gain.setValueAtTime(0.18,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.22);
+    osc.start();osc.stop(audioCtx.currentTime+0.22);
+  }
+}
+
+// 多語言字典
+const i18n = {
+  tc:{
+    backHome:"官網",guideBtn:"說明",gameTitle:"超級大電視・全場估字王",gameSubtitle:"一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！",
+    step1Title:"玩家人數與名單",playerRange:"3 – 15 人",playersUnit:"位玩家",editNamesHint:"可自訂名字（用於答對加分）：",autoGenBtn:"重設編號",playerPlaceholder:"玩家",
+    step2Title:"選擇電視頻道模式",viewRuleHint:"玩法說明",catAction:"動作演繹",catVoice:"聲音模仿",catEntertainment:"娛樂題",catLife:"生活題",catIdiom:"成語題",
+    step3Title:"選擇難度級別",regionBadge:" 󰏔 香港地道題庫",diffEasy:"容易",diffMedium:"中等",diffHard:"困難",startBtn:"開啟超級大電視",
+    changeSettingBtn:"更換頻道 / 難度",onAirLabel:"ON AIR • 出題者專用屏",hidePromptBtn:"暫時遮蔽題目",showPromptBtn:"顯示螢幕題目",screenMaskedMsg:"題目已遮蔽，請交由出題者查看",
+    skipBtn:"PASS • 跳過換題",nextWordBtn:"下一題目 ➔",scoreboardTitle:"誰答對了？點擊玩家直接加分：",resetScoresBtn:"分數歸零",
+    guideModalTitle:"超級大電視・玩法與頻道說明",guideRuleHeading:"一、基本玩法（適合 3–15 人）",
+    guideRuleBody:"1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。\n2. 出題者根據所選模式，透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。\n3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1 分」按鈕，系統即自動累計分數並切換至下一題！\n4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！",
+    guideModeHeading:"二、五大電視頻道模式",guideM1Desc:"全程只能用肢體動作與表情比劃，考驗演技與默契。",guideM2Desc:"透過聲線模仿、音效配音或經典語氣提示（不可直接講出題目字眼）。",
+    guideM3Desc:"涵蓋影視劇集、經典金曲、綜藝節目與人氣明星藝人。",guideM4Desc:"地道美食、日常物品、生活習慣與街頭巷尾常見事物。",guideM5Desc:"經典成語與俗語挑戰，設有容易、中等、困難三級難度。",
+    guideLangHeading:"三、三語專屬文化題庫",guideLangDesc:"• 切換至「繁體字」：收錄大量香港地道文化、港產片、茶餐廳美食與廣東話俗語。\n• 切換至「簡體字」：主打中國內地熱門影視綜藝、國民美食、網絡熱詞與成語。\n• 切換至「English」：精選國際電影、全球流行文化、日常動作與經典英文片語。",
+    guideCloseBtn:"明白，開機估字！"
+  },
+  sc:{
+    backHome:"官网",guideBtn:"说明",gameTitle:"超级大电视・全场猜词王",gameSubtitle:"一人看题演绎描述，众人抢答比快，答对立刻加分！",
+    step1Title:"玩家人数与名单",playerRange:"3 – 15 人",playersUnit:"位玩家",editNamesHint:"可自定义名字（用于答对加分）：",autoGenBtn:"重设编号",playerPlaceholder:"玩家",
+    step2Title:"选择电视频道模式",viewRuleHint:"玩法说明",catAction:"动作演绎",catVoice:"声音模仿",catEntertainment:"娱乐题",catLife:"生活题",catIdiom:"成语题",
+    step3Title:"选择难度级别",regionBadge:" 󰎩 中国内地流行题库",diffEasy:"容易",diffMedium:"中等",diffHard:"困难",startBtn:"开启超级大电视",
+    changeSettingBtn:"更换频道 / 难度",onAirLabel:"ON AIR • 出题者专用屏",hidePromptBtn:"暂时遮蔽题目",showPromptBtn:"显示屏幕题目",screenMaskedMsg:"题目已遮蔽，请交由出题者查看",
+    skipBtn:"PASS • 跳过换题",nextWordBtn:"下一题目 ➔",scoreboardTitle:"谁答对了？点击玩家直接加分：",resetScoresBtn:"分数归零",
+    guideModalTitle:"超级大电视・玩法与频道说明",guideRuleHeading:"一、基本玩法（适合 3–15 人）",
+    guideRuleBody:"1. 全场推选 1 位玩家担任「出题演绎者」手持手机观看屏幕题目（其他猜题玩家不可偷看屏幕）。\n2. 出题者根据所选模式，通过肢体动作、声音模仿或语言提示（不可说出题目中的任何字眼）让大家猜词。\n3. 现场哪位玩家最先喊出正确答案，出题者直接点击计分板上该玩家的「+1 分」按钮，系统即自动累计分数并切换至下一题！\n4. 遇到太难的题目可按「PASS • 跳过换题」，多轮过后最高分者成为本场「大电视猜词王」！",
+    guideModeHeading:"二、五大电视频道模式",guideM1Desc:"全程只能用肢体动作与表情比划，考验演技与默契。",guideM2Desc:"通过声线模仿、音效配音或经典语气提示（不可直接说出题目字眼）。",
+    guideM3Desc:"涵盖热门影视剧集、经典金曲、综艺节目与人气明星艺人。",guideM4Desc:"国民美食、日常物品、生活习惯与街头巷尾常见事物。",guideM5Desc:"经典成语与俗语挑战，设有容易、中等、困难三级难度。",
+    guideLangHeading:"三、三语专属文化题库",guideLangDesc:"• 切换至「繁体字」：收录大量香港地道文化、港产片、茶餐厅美食与粤语俗语。\n• 切换至「简体字」：主打中国内地热门影视综艺、国民美食、网络热词与成语。\n• 切换至「English」：精选国际电影、全球流行文化、日常动作与英文短语。",
+    guideCloseBtn:"明白，开机猜词！"
+  },
+  en:{
+    backHome:"Official Site",guideBtn:"Guide",gameTitle:"Super TV • Party Charades",gameSubtitle:"One player sees the prompt and acts or describes—first to guess gets the point!",
+    step1Title:"Players & Roster",playerRange:"3 – 15 Players",playersUnit:"Players",editNamesHint:"Customize names (for live scoring):",autoGenBtn:"Reset IDs",playerPlaceholder:"Player",
+    step2Title:"Select TV Channel Mode",viewRuleHint:"How to Play",catAction:"Act It Out",catVoice:"Voice & Sound",catEntertainment:"Pop Culture",catLife:"Everyday Life",catIdiom:"Idioms & Phrases",
+    step3Title:"Select Difficulty",regionBadge:" 🌍 International Edition",diffEasy:"Easy",diffMedium:"Medium",diffHard:"Hard",startBtn:"Turn On Super TV",
+    changeSettingBtn:"Change Channel / Level",onAirLabel:"ON AIR • PRESENTER SCREEN",hidePromptBtn:"Hide Prompt",showPromptBtn:"Show Prompt",screenMaskedMsg:"Prompt hidden—hand phone to the presenter",
+    skipBtn:"PASS • Skip Word",nextWordBtn:"Next Prompt ➔",scoreboardTitle:"Who guessed it? Tap player to add +1 pt:",resetScoresBtn:"Reset Scores",
+    guideModalTitle:"Super TV • Rules & Channels",guideRuleHeading:"1. How to Play (3–15 Players)",
+    guideRuleBody:"1. Pick 1 Presenter to hold the device and read the prompt. Other players must not look at screen.\n2. Presenter acts, makes sounds or gives hints, cannot say words from prompt.\n3. Whoever shouts correct answer first, tap their name to add point and go next.\n4. Tap PASS for too‑hard prompts. Highest score wins the game.",
+    guideModeHeading:"2. Game Modes",guideM1Desc:"Only use body movement and facial expressions.",guideM2Desc:"Use sound effects, voices, do not speak target word.",
+    guideM3Desc:"Movies, music, celebrities and pop‑culture.",guideM4Desc:"Food, objects, daily‑life items.",guideM5Desc:"Idioms and common phrases in English.",
+    guideLangHeading:"3. Multilingual content",guideLangDesc:"• TC: Hong Kong local culture, Cantonese phrases.\n• SC: Mainland China pop‑culture.\n• EN: Global pop‑culture and English idioms.",
+    guideCloseBtn:"Got it, start game!"
+  }
+};
+
+// 簡化示範題庫（可自行擴充上千題）
+const promptDb = {
+  tc:{
+    action:{easy:["飲早茶一盅兩件","打籃球","游泳","煮飯","騎單車"],medium:["耍太極","釣魚","舞獅子","彈吉他","划龍舟"],hard:["耍劍術","變魔術","粵劇做功","耍詠春","雜技表演"]},
+    voice:{easy:["狗吠","電話鈴聲","打噴嚏","鬧鐘","貓叫"],medium:["電鋸聲","打雷下雨","寶寶哭","汽車喇叭","唱歌"],hard:["粵曲唱腔","火車行駛","廣播報新聞","風扇轉動","敲鑼打鼓"]},
+    entertainment:{easy:["周星馳","黃飛鴻","TVB劇集","港樂金曲","電影票房"],medium:["古天樂","梅艷芳","無間道","喜劇之王","叱咤樂壇"],hard:["杜琪峰","張國榮","重慶森林","金紫荊獎","東方之珠演唱會"]},
+    life:{easy:["蛋撻","菠蘿油","魚蛋","奶茶","燒臘"],medium:["缽仔糕","車仔麵","凍檸茶","雲吞麵","蘿蔔糕"],hard:["牛什","格仔餅","西多士","豬潤麵","缽仔魚蛋"],
+    idiom:{easy:["開門見山","一心一意","三心二意","風和日麗","開開心心"],medium:["畫蛇添足","守株待兔","臥虎藏龍","杯弓蛇影","鷸蚌相爭"],hard:["韋編三絕","望洋興嘆","膠柱鼓瑟","厝火積薪","管中窺豹"]}
+  },
+  sc:{
+    action:{easy:["喝早茶","打籃球","游泳","做飯","騎自行車"],medium:["打太極","釣魚","舞獅","彈吉他","賽龍舟"],hard:["舞劍","魔術表演","京劇身段","詠春拳","雜技"]},
+    voice:{easy:["狗叫","電話鈴聲","打噴嚏","鬧鐘","貓叫"],medium:["電鋸聲","打雷下雨","嬰兒哭","汽車喇叭","唱歌"],hard:["戲曲唱腔","火車行駛","新聞播報","風扇轉動","鑼鼓聲"]},
+    entertainment:{easy:["周星馳","黃飛鴻","電視劇","流行歌曲","電影票房"],medium:["古天樂","梅艷芳","無間道","喜劇之王","音樂頒獎禮"],hard:["杜琪峰","張國榮","重慶森林","電影獎項","大型演唱會"]},
+    life:{easy:["蛋撻","菠蘿油","魚丸","奶茶","燒臘"],medium:["缽仔糕","車仔麵","凍檸茶","餛飩麵","蘿蔔糕"],hard:["牛雜","格仔餅","西多士","豬肝麵","缽仔魚丸"],
+    idiom:{easy:["開門見山","一心一意","三心二意","風和日麗","高高興興"],medium:["畫蛇添足","守株待兔","臥虎藏龍","杯弓蛇影","鷸蚌相爭"],hard:["韋編三絕","望洋興嘆","膠柱鼓瑟","厝火積薪","管中窺豹"]}
+  },
+  en:{
+    action:{easy:["play basketball","swim","cook","ride bicycle","dance"],medium:["fishing","play guitar","boxing","skateboard","jogging"],hard:["magic show","martial arts","ballet","acrobatics","sword fight"]},
+    voice:{easy:["dog bark","phone ring","sneeze","alarm clock","cat meow"],medium:["thunderstorm","baby crying","car horn","bird song","sing"],hard:["train noise","radio news","drums","wind blow","church bell"]},
+    entertainment:{easy:["superman","movie star","pop song","hollywood","concert"],medium:["spiderman","oscar award","rock music","comedy movie","pop idol"],hard:["cinematographer","film festival","broadway musical","legend singer","blockbuster movie"]},
+    life:{easy:["hamburger","coffee","pizza","bread","milk"],medium:["steak","noodles","salad","sandwich","soup"],hard:["oyster","caviar","tiramisu","paella","sushi"],
+    idiom:{easy:["break a leg","piece of cake","once in a blue moon","kill two birds with one stone","early bird"],medium:["burn the midnight oil","cost an arm and a leg","break the ice","spill the beans","under the weather"],hard:["bite the bullet","burn one's bridges","cut to the chase","the ball is in your court","once bitten twice shy"]}
+  }
+};
+
+// UI i18n套用
+function applyI18n(){
+  const dict = i18n[state.lang];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    if(dict[key]) el.textContent = dict[key];
+  });
+  // 語言按鈕高亮
+  ["tc","sc","en"].forEach(l=>{
+    const btn = document.getElementById("lang-"+l);
+    if(l===state.lang){
+      btn.classList.add("bg-gold/35","text-gold");
+      btn.classList.remove("text-slate-300");
+    }else{
+      btn.classList.remove("bg-gold/35","text-gold");
+      btn.classList.add("text-slate-300");
+    }
+  })
+}
+function setLanguage(lang){
+  state.lang = lang;
+  playTone("click");
+  applyI18n();
+}
+
+// 玩家人數邏輯
+function renderPlayerInputs(){
+  const container = document.getElementById("playerInputsContainer");
+  container.innerHTML = "";
+  for(let i=0;i<state.playerCount;i++){
+    const div = document.createElement("div");
+    div.className = "flex items-center";
+    div.innerHTML = `<input class="w-full bg-deepsea border border-gold/35 rounded px-2 py-1.5 text-sm text-white outline-none focus:border-gold" placeholder="${i18n[state.lang].playerPlaceholder} ${i+1}" data-index="${i}" value="${state.players[i]?.name||''}">`;
+    container.appendChild(div);
+  }
+}
+function collectPlayerNames(){
+  const inputs = document.querySelectorAll("#playerInputsContainer input");
+  state.players = [];
+  inputs.forEach((inp,idx)=>{
+    const name = (inp.value.trim()||`${i18n[state.lang].playerPlaceholder} ${idx+1}`);
+    state.players.push({name,score:0});
+  })
+}
+function autoGenerateNames(){
+  for(let i=0;i<state.playerCount;i++) state.players[i]={name:`${i18n[state.lang].playerPlaceholder} ${i+1}`,score:0};
+  renderPlayerInputs();
+  playTone("click");
+}
+function changePlayerCount(delta){
+  state.playerCount = Math.max(3,Math.min(15,state.playerCount+delta));
+  document.getElementById("playerCountDisplay").textContent = state.playerCount;
+  renderPlayerInputs();
+  playTone("click");
+}
+function setPlayerCount(n){
+  state.playerCount = n;
+  document.getElementById("playerCountDisplay").textContent = state.playerCount;
+  renderPlayerInputs();
+  playTone("click");
+}
+
+// 模式切換
+function selectCategory(cat){
+  state.category = cat;
+  playTone("click");
+  document.querySelectorAll(".cat-btn").forEach(b=>{
+    b.classList.remove("border-2","border-gold","bg-gold/20","shadow-gold-glow");
+    b.classList.add("border","border-gold/30","bg-deepsea/70","text-slate-300");
+  });
+  const sel = document.getElementById("cat-"+cat);
+  sel.classList.remove("border","border-gold/30","bg-deepsea/70","text-slate-300");
+  sel.classList.add("border-2","border-gold","bg-gold/20","shadow-gold-glow","text-gold-light");
+}
+// 難度切換
+function selectDifficulty(diff){
+  state.difficulty = diff;
+  playTone("click");
+  document.querySelectorAll(".diff-btn").forEach(b=>{
+    b.classList.remove("border-2","border-gold","bg-gold/20","shadow-gold-glow");
+    b.classList.add("border","border-gold/30","bg-deepsea/70","text-slate-300");
+  });
+  const sel = document.getElementById("diff-"+diff);
+  sel.classList.remove("border","border-gold/30","bg-deepsea/70","text-slate-300");
+  sel.classList.add("border-2","border-gold","bg-gold/20","shadow-gold-glow","text-gold-light");
+}
+
+// 取得隨機題目
+function getRandomPrompt(){
+  const list = promptDb[state.lang][state.category][state.difficulty];
+  return list[Math.floor(Math.random()*list.length)];
+}
+function refreshPromptUi(){
+  state.currentPrompt = getRandomPrompt();
+  document.getElementById("tvPromptText").textContent = state.currentPrompt;
+  const hintMap = {
+    action: "【"+i18n[state.lang].catAction+"提示】",
+    voice: "【"+i18n[state.lang].catVoice+"提示】",
+    entertainment: "【"+i18n[state.lang].catEntertainment+"提示】",
+    life: "【"+i18n[state.lang].catLife+"提示】",
+    idiom: "【"+i18n[state.lang].catIdiom+"提示】"
+  }
+  document.getElementById("promptSubHint").textContent = hintMap[state.category];
+  document.getElementById("maskedNotice").classList.add("hidden");
+  document.getElementById("tvPromptText").classList.remove("hidden");
+  state.isMasked = false;
+  document.getElementById("maskBtnText").textContent = i18n[state.lang].hidePromptBtn;
+  // 更新頂部標籤
+  document.getElementById("activeCatBadge").textContent = i18n[state.lang]["cat"+state.category.charAt(0).toUpperCase()+state.category.slice(1)];
+  document.getElementById("activeDiffBadge").textContent = i18n[state.lang]["diff"+state.difficulty.charAt(0).toUpperCase()+state.difficulty.slice(1)];
+}
+
+// 計分板渲染
+function renderScoreboard(){
+  const grid = document.getElementById("scoreboardGrid");
+  grid.innerHTML = "";
+  state.players.forEach((p,idx)=>{
+    const div = document.createElement("div");
+    div.className = "bg-deepsea/75 rounded-xl p-2.5 border border-gold/25 flex justify-between items-center";
+    div.innerHTML = `
+      <div class="flex flex-col">
+        <span class="text-sm text-gold-light">${p.name}</span>
+        <span class="text-xs text-slate-400">${p.score} pt</span>
+      </div>
+      <div class="flex gap-1">
+        <button onclick="addScore(${idx},1)" class="px-2 py-1 rounded bg-emerald-600/70 text-white text-xs">+1</button>
+        <button onclick="addScore(${idx},-1)" class="px-2 py-1 rounded bg-rose-600/70 text-white text-xs">−1</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  })
+}
+function addScore(index,delta){
+  state.players[index].score = Math.max(0, state.players[index].score+delta);
+  renderScoreboard();
+  if(delta>0) playTone("correct");
+  else playTone("click");
+}
+function resetAllScores(){
+  state.players.forEach(p=>p.score=0);
+  renderScoreboard();
+  playTone("click");
+}
+
+// 畫面切換
+function startSuperTV(){
+  collectPlayerNames();
+  document.getElementById("setupScreen").classList.add("hidden");
+  document.getElementById("gameScreen").classList.remove("hidden");
+  refreshPromptUi();
+  renderScoreboard();
+  playTone("click");
+}
+function backToSetup(){
+  document.getElementById("gameScreen").classList.add("hidden");
+  document.getElementById("setupScreen").classList.remove("hidden");
+  renderPlayerInputs();
+  playTone("click");
+}
+function toggleMaskScreen(){
+  state.isMasked = !state.isMasked;
+  if(state.isMasked){
+    document.getElementById("tvPromptText").classList.add("hidden");
+    document.getElementById("maskedNotice").classList.remove("hidden");
+    document.getElementById("maskBtnText").textContent = i18n[state.lang].showPromptBtn;
+  }else{
+    document.getElementById("tvPromptText").classList.remove("hidden");
+    document.getElementById("maskedNotice").classList.add("hidden");
+    document.getElementById("maskBtnText").textContent = i18n[state.lang].hidePromptBtn;
+  }
+  playTone("click");
+}
+function skipToNextPrompt(){
+  refreshPromptUi();
+  playTone("skip");
+}
+function nextPromptAfterScore(){
+  refreshPromptUi();
+  playTone("click");
+}
+
+// 彈窗
+function openGuideModal(){
+  document.getElementById("guideModal").classList.remove("hidden");
+  playTone("click");
+}
+function closeGuideModal(){
+  document.getElementById("guideModal").classList.add("hidden");
+  playTone("click");
+}
+
+// 音效開關
+function toggleSound(){
+  state.soundEnabled = !state.soundEnabled;
+  const onIcon = document.getElementById("iconSoundOn");
+  const offIcon = document.getElementById("iconSoundOff");
+  if(state.soundEnabled){
+    onIcon.classList.remove("hidden");
+    offIcon.classList.add("hidden");
+  }else{
+    onIcon.classList.add("hidden");
+    offIcon.classList.remove("hidden");
+  }
+}
+
+// 初始化
+(function init(){
+  const path = window.location.pathname;
+  const badge = document.getElementById("routeBadge");
+  badge.textContent = (path&&path.includes("aquaparty07"))?path:"/aquaparty07";
+  applyI18n();
+  renderPlayerInputs();
+  selectCategory("action");
+  selectDifficulty("easy");
+})();
+</script>
+</body>
+</html>
