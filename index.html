@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AQUA BARK 海櫞 | Super TV Charades (/aquaparty07)</title>
+  <title>AQUA BARK 海櫞 | Super TV Charades (/aquaparty08)</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC/SC + Cinzel + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
   <script>
     tailwind.config = {
       theme: {
@@ -34,6 +37,7 @@
       }
     }
   </script>
+
   <style>
     body {
       background-color: #040D1A;
@@ -42,12 +46,16 @@
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
+
+    /* 深海藍星輝與水波紋質感 */
     .aqua-bg-pattern {
       background:
         radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
         radial-gradient(circle at 85% 85%, rgba(14, 58, 110, 0.35) 0%, transparent 60%),
         linear-gradient(180deg, #040D1A 0%, #07172E 50%, #040D1A 100%);
     }
+
+    /* 玻璃擬態金邊卡片 */
     .glass-gold-card {
       background: linear-gradient(145deg, rgba(14, 37, 68, 0.86), rgba(6, 19, 38, 0.94));
       backdrop-filter: blur(14px);
@@ -55,6 +63,8 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 231, 180, 0.18);
     }
+
+    /* 復古電視機熒幕質感外框 */
     .retro-tv-screen {
       background:
         radial-gradient(circle at 50% 45%, rgba(20, 54, 98, 0.95) 0%, rgba(4, 14, 28, 0.98) 100%);
@@ -63,6 +73,8 @@
         0 0 32px rgba(212, 175, 55, 0.25),
         inset 0 0 40px rgba(0, 0, 0, 0.75);
     }
+
+    /* 香檳金漸層按鈕 */
     .btn-champagne {
       background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B08922 100%);
       color: #051124;
@@ -73,6 +85,7 @@
     .btn-champagne:active {
       transform: scale(0.97);
     }
+
     .fade-slide-up {
       animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -80,6 +93,7 @@
       0% { opacity: 0; transform: translateY(14px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
+
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: #040D1A; }
     ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 9999px; }
@@ -87,17 +101,6 @@
 </head>
 
 <body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
-  <!-- 設備驗證畫面 -->
-  <div id="authGate" class="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-abyss">
-    <div class="glass-gold-card rounded-3xl w-full max-w-md p-6 space-y-4 fade-slide-up">
-      <h2 class="font-serifDisplay text-xl text-gold-light text-center">🔐 AQUA BARK 設備驗證</h2>
-      <input id="tokenInput" type="password" placeholder="輸入密碼"
-             onkeydown="if(event.key==='Enter') checkToken()"
-             class="w-full bg-deepsea border border-gold/40 rounded-lg px-3 py-2.5 text-white outline-none focus:border-gold">
-      <div id="authError" class="text-rose-400 text-xs hidden text-center">密碼無效，請重新輸入</div>
-      <button type="button" onclick="checkToken()" class="btn-champagne w-full py-3 rounded-xl">確認進入遊戲</button>
-    </div>
-  </div>
 
   <!-- 背景裝飾水波紋 SVG -->
   <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
@@ -110,6 +113,7 @@
     </svg>
   </div>
 
+  <!-- 置頂導覽列 -->
   <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
       <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
@@ -119,10 +123,12 @@
         </svg>
         <span data-i18n="backHome">官網</span>
       </a>
+
       <div class="flex flex-col items-center text-center">
         <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
-        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty07</span>
+        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty08</span>
       </div>
+
       <div class="flex items-center gap-1 shrink-0">
         <button onclick="openGuideModal()"
                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gold/25 text-xs font-medium transition">
@@ -131,11 +137,13 @@
           </svg>
           <span data-i18n="guideBtn">說明</span>
         </button>
+
         <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
           <button onclick="setLanguage('tc')" id="lang-tc" class="px-1.5 py-1 rounded-full transition">繁</button>
           <button onclick="setLanguage('sc')" id="lang-sc" class="px-1.5 py-1 rounded-full transition">简</button>
           <button onclick="setLanguage('en')" id="lang-en" class="px-1.5 py-1 rounded-full transition">EN</button>
         </div>
+
         <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
                 class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
           <svg id="iconSoundOn" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -149,7 +157,10 @@
     </div>
   </header>
 
+  <!-- 主內容容器 -->
   <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
+
+    <!-- 標題徽章區 -->
     <div class="text-center mb-5">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/50 bg-gold/15 text-gold-light text-xs tracking-widest mb-2 shadow-gold-glow">
         <span>★ SSR EDITION ★</span>
@@ -165,7 +176,10 @@
       </p>
     </div>
 
+    <!-- ==================== 畫面一：開局設定精靈 ==================== -->
     <section id="setupScreen" class="space-y-4 fade-slide-up">
+
+      <!-- 步驟 1：選擇玩家人數 (3 - 15 人) 與名單 -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -174,16 +188,22 @@
           </div>
           <span class="text-xs text-slate-400" data-i18n="playerRange">3 – 15 人</span>
         </div>
+
         <div class="flex items-center justify-center gap-5 py-1">
           <button onclick="changePlayerCount(-1)"
-                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">−</button>
+                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            −
+          </button>
           <div class="text-center min-w-[84px]">
             <span id="playerCountDisplay" class="font-serifDisplay text-3xl sm:text-4xl font-extrabold text-gold">4</span>
             <span class="block text-[11px] text-slate-400" data-i18n="playersUnit">位玩家</span>
           </div>
           <button onclick="changePlayerCount(1)"
-                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">+</button>
+                  class="w-10 h-10 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            +
+          </button>
         </div>
+
         <div class="grid grid-cols-5 gap-1.5">
           <button onclick="setPlayerCount(3)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">3</button>
           <button onclick="setPlayerCount(5)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">5</button>
@@ -191,835 +211,1114 @@
           <button onclick="setPlayerCount(12)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">12</button>
           <button onclick="setPlayerCount(15)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300">15</button>
         </div>
+
         <div class="pt-1">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs text-slate-300" data-i18n="editNamesHint">可自訂名字（用於答對加分）：</span>
-            <button onclick="autoGenerateNames()" class="text-[11px] text-gold-light hover:text-gold underline" data-i18n="autoGenBtn">重設編號</button>
+            <button onclick="autoGenerateNames()" class="text-[11px] text-gold-light hover:text-gold underline" data-i18n="autoGenBtn">
+              重設編號
+            </button>
           </div>
           <div id="playerInputsContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1"></div>
         </div>
       </div>
 
+      <!-- 步驟 2：選擇遊戲模式（生活題 / 流行文化題 / 成語題） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
             <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">選擇電視頻道模式</h2>
           </div>
-          <button onclick="openGuideModal()" class="text-[11px] text-gold/80 hover:text-gold underline underline-offset-2" data-i18n="viewRuleHint">玩法說明</button>
+          <button onclick="openGuideModal()" class="text-[11px] text-gold/80 hover:text-gold underline underline-offset-2" data-i18n="viewRuleHint">
+            玩法說明
+          </button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <button onclick="selectCategory('action')" id="cat-action"
-                  class="cat-btn p-3 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1 shadow-gold-glow">
-            <span class="text-xl"> 🕺 </span><span data-i18n="catAction">動作演繹</span>
-          </button>
-          <button onclick="selectCategory('voice')" id="cat-voice"
-                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 🎙 </span><span data-i18n="catVoice">聲音模仿</span>
-          </button>
-          <button onclick="selectCategory('entertainment')" id="cat-entertainment"
-                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 🎬 </span><span data-i18n="catEntertainment">娛樂題</span>
-          </button>
+
+        <div class="grid grid-cols-3 gap-2">
           <button onclick="selectCategory('life')" id="cat-life"
+                  class="cat-btn p-3 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1 shadow-gold-glow">
+            <span class="text-xl">🍜</span>
+            <span data-i18n="catLife">生活題</span>
+          </button>
+          <button onclick="selectCategory('popculture')" id="cat-popculture"
                   class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 🍜 </span><span data-i18n="catLife">生活題</span>
+            <span class="text-xl">🎬</span>
+            <span data-i18n="catPopCulture">流行文化題</span>
           </button>
           <button onclick="selectCategory('idiom')" id="cat-idiom"
-                  class="cat-btn col-span-2 sm:col-span-2 p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
-            <span class="text-xl"> 📜 </span><span data-i18n="catIdiom">成語題</span>
+                  class="cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+            <span class="text-xl">📜</span>
+            <span data-i18n="catIdiom">成語題</span>
           </button>
         </div>
       </div>
 
+      <!-- 步驟 3：選擇難度（容易 / 中等 / 困難） -->
       <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">3</span>
             <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step3Title">選擇難度級別</h2>
           </div>
-          <span id="regionHintBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/30" data-i18n="regionBadge">🇭🇰 香港地道題庫</span>
+          <span id="regionHintBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold-light border border-gold/30" data-i18n="regionBadge">
+            🇭🇰 大電視精選題庫
+          </span>
         </div>
+
         <div class="grid grid-cols-3 gap-2.5">
           <button onclick="selectDifficulty('easy')" id="diff-easy"
-                  class="diff-btn py-3 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm tracking-wide shadow-gold-glow transition"><span data-i18n="diffEasy">容易</span></button>
+                  class="diff-btn py-3 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm tracking-wide shadow-gold-glow transition">
+            <span data-i18n="diffEasy">容易</span>
+          </button>
           <button onclick="selectDifficulty('medium')" id="diff-medium"
-                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition"><span data-i18n="diffMedium">中等</span></button>
+                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition">
+            <span data-i18n="diffMedium">中等</span>
+          </button>
           <button onclick="selectDifficulty('hard')" id="diff-hard"
-                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition"><span data-i18n="diffHard">困難</span></button>
+                  class="diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition">
+            <span data-i18n="diffHard">困難</span>
+          </button>
         </div>
       </div>
+
+      <!-- 開始大電視按鈕 -->
       <button onclick="startSuperTV()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
-        <span> 📺 </span><span data-i18n="startBtn">開啟超級大電視</span>
+        <span>📺</span>
+        <span data-i18n="startBtn">開啟超級大電視</span>
       </button>
     </section>
 
+    <!-- ==================== 畫面二：超級大電視實戰主畫面 ==================== -->
     <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-3.5 fade-slide-up">
+
       <div class="flex items-center justify-between gap-2 glass-gold-card rounded-xl px-3.5 py-2">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span id="activeCatBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">動作演繹</span>
+          <span id="activeCatBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">生活題</span>
           <span id="activeDiffBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">容易</span>
         </div>
-        <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeSettingBtn">更換頻道 / 難度</button>
+        <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeSettingBtn">
+          更換頻道 / 難度
+        </button>
       </div>
+
       <div class="retro-tv-screen rounded-3xl p-4 sm:p-5 relative flex flex-col justify-between">
         <div class="flex items-center justify-between border-b border-gold/25 pb-2.5">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span class="text-[11px] font-mono tracking-widest text-gold-light/80" data-i18n="onAirLabel">ON AIR • 出題者專用屏</span>
           </div>
+
           <button onclick="toggleMaskScreen()" id="maskToggleBtn"
                   class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-gold/40 bg-deepsea/90 text-gold-light hover:bg-gold/20 transition">
-            👁 <span id="maskBtnText" data-i18n="hidePromptBtn">暫時遮蔽題目</span>
+            👁️ <span id="maskBtnText" data-i18n="hidePromptBtn">暫時遮蔽題目</span>
           </button>
         </div>
+
         <div class="min-h-[145px] sm:min-h-[165px] flex flex-col items-center justify-center text-center px-2 py-4">
-          <span id="promptSubHint" class="text-xs text-gold/80 tracking-wider mb-2">【動作演繹提示】</span>
-          <h2 id="tvPromptText" class="text-3xl sm:text-4xl font-extrabold text-white tracking-wide leading-snug drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]">飲早茶一盅兩件</h2>
-          <p id="maskedNotice" class="hidden text-sm text-slate-400 italic" data-i18n="screenMaskedMsg">題目已遮蔽，請交由出題者查看</p>
+          <span id="promptSubHint" class="text-xs text-gold/80 tracking-wider mb-2">
+            【生活題 • 容易】
+          </span>
+          <h2 id="tvPromptText" class="text-2xl sm:text-4xl font-extrabold text-white tracking-wide leading-snug drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)]">
+            撳熄鬧鐘
+          </h2>
+          <p id="maskedNotice" class="hidden text-sm text-slate-400 italic" data-i18n="screenMaskedMsg">
+            題目已遮蔽，請交由出題者查看
+          </p>
         </div>
+
         <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-gold/20">
           <button onclick="skipToNextPrompt()"
                   class="py-3 px-3 rounded-xl border border-rose-400/50 bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 font-bold text-xs sm:text-sm active:scale-95 transition flex items-center justify-center gap-1.5">
-            <span> ⏭ </span><span data-i18n="skipBtn">PASS • 跳過換題</span>
+            <span>⏭️</span>
+            <span data-i18n="skipBtn">PASS • 跳過換題</span>
           </button>
+
           <button onclick="nextPromptAfterScore()"
                   class="btn-champagne py-3 px-3 rounded-xl text-xs sm:text-sm tracking-wide flex items-center justify-center gap-1.5">
-            <span> 📺 </span><span data-i18n="nextWordBtn">下一題目 ➔</span>
+            <span>📺</span>
+            <span data-i18n="nextWordBtn">下一題目 ➔</span>
           </button>
         </div>
       </div>
+
+      <!-- 計分板 -->
       <div class="glass-gold-card rounded-2xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-1.5">
-            <span class="text-base"> 🏆 </span>
-            <h3 class="font-bold text-gold-light text-xs sm:text-sm" data-i18n="scoreboardTitle">誰答對了？點擊玩家直接加分：</h3>
+            <span class="text-base">🏆</span>
+            <h3 class="font-bold text-gold-light text-xs sm:text-sm" data-i18n="scoreboardTitle">
+              誰答對了？點擊玩家直接加分：
+            </h3>
           </div>
-          <button onclick="resetAllScores()" class="text-[11px] text-slate-400 hover:text-gold underline" data-i18n="resetScoresBtn">分數歸零</button>
+          <button onclick="resetAllScores()" class="text-[11px] text-slate-400 hover:text-gold underline" data-i18n="resetScoresBtn">
+            分數歸零
+          </button>
         </div>
+
         <div id="scoreboardGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1"></div>
       </div>
+
     </section>
-
-    <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
-        <div class="flex items-center justify-between border-b border-gold/25 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-xl"> 📺 </span>
-            <h2 class="font-serifDisplay text-lg sm:text-xl font-bold text-gold-light" data-i18n="guideModalTitle">超級大電視・玩法與頻道說明</h2>
-          </div>
-          <button onclick="closeGuideModal()"
-                  class="w-8 h-8 rounded-full border border-gold/40 bg-deepsea text-gold-light hover:bg-gold/20 flex items-center justify-center font-bold">✕</button>
-        </div>
-        <div class="space-y-2">
-          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（適合 3–15 人）</h3>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
-            1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。<br>
-            2. 出題者根據所選模式，透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。<br>
-            3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1 分」按鈕，系統即自動累計分數並切換至下一題！<br>
-            4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！
-          </p>
-        </div>
-        <div class="space-y-2">
-          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideModeHeading">二、五大電視頻道模式</h3>
-          <div class="space-y-2 text-xs sm:text-sm">
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-gold-light"> 🕺 <span data-i18n="catAction">動作演繹</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM1Desc">全程只能用肢體動作與表情比劃，考驗演技與默契。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-sky-300"> 🎙 <span data-i18n="catVoice">聲音模仿</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM2Desc">透過聲線模仿、音效配音或經典語氣提示（不可直接講出題目字眼）。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-amber-300"> 🎬 <span data-i18n="catEntertainment">娛樂題</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM3Desc">涵蓋影視劇集、經典金曲、綜藝節目與人氣明星藝人。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-emerald-300"> 🍜 <span data-i18n="catLife">生活題</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM4Desc">地道美食、日常物品、生活習慣與街頭巷尾常見事物。</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
-              <span class="font-bold text-rose-300"> 📜 <span data-i18n="catIdiom">成語題</span></span>
-              <p class="text-slate-300 mt-0.5" data-i18n="guideM5Desc">經典成語與俗語挑戰，設有容易、中等、困難三級難度。</p>
-            </div>
-          </div>
-        </div>
-        <div class="space-y-1.5">
-          <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideLangHeading">三、三語專屬文化題庫</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="guideLangDesc">
-            • 切換至「繁體字」：收錄大量香港地道文化、港產片、茶餐廳美食與廣東話俗語。<br>
-            • 切換至「簡體字」：主打中國內地熱門影視綜藝、國民美食、網絡熱詞與成語。<br>
-            • 切換至「English」：精選國際電影、全球流行文化、日常動作與經典英文片語。
-          </p>
-        </div>
-        <button onclick="closeGuideModal()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider" data-i18n="guideCloseBtn">明白，開機估字！</button>
-      </div>
-    </div>
-
-    <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
-      <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
-    </footer>
   </main>
 
-<script>
-// ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
-const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
-const AUTH_STORAGE_KEY = "aquabark_token";
-
-function getUrlParam(name) {
-  const params = new URLSearchParams(window.location.search);
-  return params.get(name);
-}
-
-function lockAuthGate(clearError = true) {
-  try {
-    sessionStorage.removeItem(AUTH_STORAGE_KEY);
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-  } catch (e) {}
-
-  const gate = document.getElementById("authGate");
-  const inputDom = document.getElementById("tokenInput");
-  const errDom = document.getElementById("authError");
-
-  if (gate) gate.classList.remove("hidden");
-  if (inputDom) inputDom.value = "";
-  if (errDom && clearError) errDom.classList.add("hidden");
-}
-
-function stripTokenFromUrl() {
-  try {
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("token")) {
-      url.searchParams.delete("token");
-      const nextSearch = url.searchParams.toString();
-      const nextUrl = url.pathname + (nextSearch ? "?" + nextSearch : "") + url.hash;
-      window.history.replaceState({}, document.title, nextUrl);
-    }
-  } catch (e) {}
-}
-
-function unlockAuthGate() {
-  const gate = document.getElementById("authGate");
-  const errDom = document.getElementById("authError");
-  if (gate) gate.classList.add("hidden");
-  if (errDom) errDom.classList.add("hidden");
-  stripTokenFromUrl();
-}
-
-function checkToken() {
-  const inputDom = document.getElementById("tokenInput");
-  const errDom = document.getElementById("authError");
-  const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
-  const urlToken = (getUrlParam("token") || "").trim();
-  const candidateToken = typedToken || urlToken;
-
-  if (VALID_TOKENS.includes(candidateToken)) {
-    unlockAuthGate();
-  } else {
-    if (errDom) errDom.classList.remove("hidden");
-  }
-}
-
-function initAuth() {
-  lockAuthGate(true);
-
-  const urlTk = (getUrlParam("token") || "").trim();
-  if (!urlTk) return;
-
-  if (VALID_TOKENS.includes(urlTk)) {
-    unlockAuthGate();
-  } else {
-    const errDom = document.getElementById("authError");
-    if (errDom) errDom.classList.remove("hidden");
-  }
-}
-
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted) {
-    initAuth();
-  }
-});
-window.addEventListener("pagehide", () => lockAuthGate(true));
-window.addEventListener("beforeunload", () => lockAuthGate(true));
-
-// ---------------- 全域遊戲狀態 ----------------
-const state = {
-  lang: 'tc',
-  soundEnabled: true,
-  playerCount: 4,
-  players: [],
-  category: 'action',
-  difficulty: 'easy',
-  isMasked: false,
-  currentPrompt: "",
-  usedMap: {}
-};
-
-// WebAudio 簡單音效
-let audioCtx = null;
-function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-}
-function playTone(type) {
-  if (!state.soundEnabled) return;
-  initAudio();
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  if (type === "correct") {
-    osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-    osc.frequency.setValueAtTime(650, audioCtx.currentTime + 0.1);
-    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.25);
-  } else if (type === "click") {
-    osc.frequency.setValueAtTime(320, audioCtx.currentTime);
-    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.08);
-  } else if (type === "skip") {
-    osc.frequency.setValueAtTime(280, audioCtx.currentTime);
-    osc.frequency.setValueAtTime(220, audioCtx.currentTime + 0.12);
-    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.22);
-  }
-}
-
-// 多語言字典
-const i18n = {
-  tc: {
-    backHome: "官網", guideBtn: "說明", gameTitle: "超級大電視・全場估字王", gameSubtitle: "一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！",
-    step1Title: "玩家人數與名單", playerRange: "3 – 15 人", playersUnit: "位玩家", editNamesHint: "可自訂名字（用於答對加分）：", autoGenBtn: "重設編號", playerPlaceholder: "玩家",
-    step2Title: "選擇電視頻道模式", viewRuleHint: "玩法說明", catAction: "動作演繹", catVoice: "聲音模仿", catEntertainment: "娛樂題", catLife: "生活題", catIdiom: "成語題",
-    step3Title: "選擇難度級別", regionBadge: "🇭🇰 香港地道題庫", diffEasy: "容易", diffMedium: "中等", diffHard: "困難", startBtn: "開啟超級大電視",
-    changeSettingBtn: "更換頻道 / 難度", onAirLabel: "ON AIR • 出題者專用屏", hidePromptBtn: "暫時遮蔽題目", showPromptBtn: "顯示螢幕題目", screenMaskedMsg: "題目已遮蔽，請交由出題者查看",
-    skipBtn: "PASS • 跳過換題", nextWordBtn: "下一題目 ➔", scoreboardTitle: "誰答對了？點擊玩家直接加分：", resetScoresBtn: "分數歸零",
-    guideModalTitle: "超級大電視・玩法與頻道說明", guideRuleHeading: "一、基本玩法（適合 3–15 人）",
-    guideRuleBody: "1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。\n2. 出題者根據所選模式，透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。\n3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1 分」按鈕，系統即自動累計分數並切換至下一題！\n4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！",
-    guideModeHeading: "二、五大電視頻道模式", guideM1Desc: "全程只能用肢體動作與表情比劃，考驗演技與默契。", guideM2Desc: "透過聲線模仿、音效配音或經典語氣提示（不可直接講出題目字眼）。",
-    guideM3Desc: "涵蓋影視劇集、經典金曲、綜藝節目與人氣明星藝人。", guideM4Desc: "地道美食、日常物品、生活習慣與街頭巷尾常見事物。", guideM5Desc: "經典成語與俗語挑戰，設有容易、中等、困難三級難度。",
-    guideLangHeading: "三、三語專屬文化題庫", guideLangDesc: "• 切換至「繁體字」：收錄大量香港地道文化、港產片、茶餐廳美食與廣東話俗語。\n• 切換至「簡體字」：主打中國內地熱門影視綜藝、國民美食、網絡熱詞與成語。\n• 切換至「English」：精選國際電影、全球流行文化、日常動作與經典英文片語。",
-    guideCloseBtn: "明白，開機估字！"
-  },
-  sc: {
-    backHome: "官网", guideBtn: "说明", gameTitle: "超级大电视・全场猜词王", gameSubtitle: "一人看题演绎描述，众人抢答比快，答对立刻加分！",
-    step1Title: "玩家人数与名单", playerRange: "3 – 15 人", playersUnit: "位玩家", editNamesHint: "可自定义名字（用于答对加分）：", autoGenBtn: "重设编号", playerPlaceholder: "玩家",
-    step2Title: "选择电视频道模式", viewRuleHint: "玩法说明", catAction: "动作演绎", catVoice: "声音模仿", catEntertainment: "娱乐题", catLife: "生活题", catIdiom: "成语题",
-    step3Title: "选择难度级别", regionBadge: "🇨🇳 中国内地流行题库", diffEasy: "容易", diffMedium: "中等", diffHard: "困难", startBtn: "开启超级大电视",
-    changeSettingBtn: "更换频道 / 难度", onAirLabel: "ON AIR • 出题者专用屏", hidePromptBtn: "暂时遮蔽题目", showPromptBtn: "显示屏幕题目", screenMaskedMsg: "题目已遮蔽，请交由出题者查看",
-    skipBtn: "PASS • 跳过换题", nextWordBtn: "下一题目 ➔", scoreboardTitle: "谁答对了？点击玩家直接加分：", resetScoresBtn: "分数归零",
-    guideModalTitle: "超级大电视・玩法与频道说明", guideRuleHeading: "一、基本玩法（适合 3–15 人）",
-    guideRuleBody: "1. 全场推选 1 位玩家担任「出题演绎者」手持手机观看屏幕题目（其他猜题玩家不可偷看屏幕）。\n2. 出题者根据所选模式，通过肢体动作、声音模仿或语言提示（不可说出题目中的任何字眼）让大家猜词。\n3. 现场哪位玩家最先喊出正确答案，出题者直接点击计分板上该玩家的「+1 分」按钮，系统即自动累计分数并切换至下一题！\n4. 遇到太难的题目可按「PASS • 跳过换题」，多轮过后最高分者成为本场「大电视猜词王」！",
-    guideModeHeading: "二、五大电视频道模式", guideM1Desc: "全程只能用肢体动作与表情比划，考验演技与默契。", guideM2Desc: "通过声线模仿、音效配音或经典语气提示（不可直接说出题目字眼）。",
-    guideM3Desc: "涵盖热门影视剧集、经典金曲、综艺节目与人气明星艺人。", guideM4Desc: "国民美食、日常物品、生活习惯与街头巷尾常见事物。", guideM5Desc: "经典成语与俗语挑战，设有容易、中等、困难三级难度。",
-    guideLangHeading: "三、三语专属文化题库", guideLangDesc: "• 切换至「繁体字」：收录大量香港地道文化、港产片、茶餐厅美食与粤语俗语。\n• 切换至「简体字」：主打中国内地热门影视综艺、国民美食、网络热词与成语。\n• 切换至「English」：精选国际电影、全球流行文化、日常动作与英文短语。",
-    guideCloseBtn: "明白，开机猜词！"
-  },
-  en: {
-    backHome: "Official Site", guideBtn: "Guide", gameTitle: "Super TV • Party Charades", gameSubtitle: "One player sees the prompt and acts or describes—first to guess gets the point!",
-    step1Title: "Players & Roster", playerRange: "3 – 15 Players", playersUnit: "Players", editNamesHint: "Customize names (for live scoring):", autoGenBtn: "Reset IDs", playerPlaceholder: "Player",
-    step2Title: "Select TV Channel Mode", viewRuleHint: "How to Play", catAction: "Act It Out", catVoice: "Voice & Sound", catEntertainment: "Pop Culture", catLife: "Everyday Life", catIdiom: "Idioms & Phrases",
-    step3Title: "Select Difficulty", regionBadge: "🌍 International Edition", diffEasy: "Easy", diffMedium: "Medium", diffHard: "Hard", startBtn: "Turn On Super TV",
-    changeSettingBtn: "Change Channel / Level", onAirLabel: "ON AIR • PRESENTER SCREEN", hidePromptBtn: "Hide Prompt", showPromptBtn: "Show Prompt", screenMaskedMsg: "Prompt hidden—hand phone to the presenter",
-    skipBtn: "PASS • Skip Word", nextWordBtn: "Next Prompt ➔", scoreboardTitle: "Who guessed it? Tap player to add +1 pt:", resetScoresBtn: "Reset Scores",
-    guideModalTitle: "Super TV • Rules & Channels", guideRuleHeading: "1. How to Play (3–15 Players)",
-    guideRuleBody: "1. Pick 1 Presenter to hold the device and read the prompt. Other players must not look at screen.\n2. Presenter acts, makes sounds or gives hints, cannot say words from prompt.\n3. Whoever shouts correct answer first, tap their name to add point and go next.\n4. Tap PASS for too‑hard prompts. Highest score wins the game.",
-    guideModeHeading: "2. Game Modes", guideM1Desc: "Only use body movement and facial expressions.", guideM2Desc: "Use sound effects, voices, do not speak target word.",
-    guideM3Desc: "Movies, music, celebrities and pop‑culture.", guideM4Desc: "Food, objects, daily‑life items.", guideM5Desc: "Idioms and common phrases in English.",
-    guideLangHeading: "3. Multilingual content", guideLangDesc: "• TC: Hong Kong local culture, Cantonese phrases.\n• SC: Mainland China pop‑culture.\n• EN: Global pop‑culture and English idioms.",
-    guideCloseBtn: "Got it, start game!"
-  }
-};
-
-// 擴充版大電視題庫（每類別 × 每難度 15 題）
-const promptDb = {
-  tc: {
-    action: {
-      easy: [
-        "飲早茶一盅兩件", "打籃球", "游泳", "煮飯", "騎單車",
-        "刷牙洗臉", "跑步趕巴士", "食火鍋", "影相打卡", "睇戲爆谷",
-        "切西瓜", "掃地拖地", "戴口罩", "吹氣球", "搭地鐵扶手"
-      ],
-      medium: [
-        "耍太極", "釣魚", "舞獅子", "彈吉他", "划龍舟",
-        "打麻雀食糊", "唱K搶咪", "行山睇日落", "溜冰跌親", "夾公仔",
-        "沖凍檸茶", "幫BB換片", "洗車抹窗", "搭帳篷露營", "打保齡球"
-      ],
-      hard: [
-        "耍劍術", "變魔術", "粵劇做功", "耍詠春", "雜技表演",
-        "拆炸彈剪線", "走鋼線平衡", "忍者潛行", "調酒拋樽", "芭蕾舞轉圈",
-        "拍賣官舉槌", "潛水餵魚", "盲人摸象", "太空無重力", "特務跳傘"
-      ]
-    },
-    voice: {
-      easy: [
-        "狗吠", "電話鈴聲", "打噴嚏", "鬧鐘", "貓叫",
-        "拍手掌", "吹口哨", "笑聲", "鼻鼾聲", "開門關門",
-        "喝水吞嚥", "敲門聲", "歎氣聲", "拍波聲", "咀嚼聲"
-      ],
-      medium: [
-        "電鋸聲", "打雷下雨", "寶寶哭", "汽車喇叭", "唱歌",
-        "警車響號", "救護車聲", "沖廁聲", "打字聲", "風筒吹頭",
-        "微波爐叮一聲", "海浪拍岸", "馬蹄聲", "狼嚎", "公雞打鳴"
-      ],
-      hard: [
-        "粵曲唱腔", "火車行駛", "廣播報新聞", "風扇轉動", "敲鑼打鼓",
-        "地鐵廣播提示", "拍賣會叫價", "老式撥號上網", "拳賽鐘聲", "教堂鐘聲",
-        "飛機起飛引擎", "足球旁述入球", "魔術師變出鴿子", "恐怖片配樂", "廣東話Rap"
-      ]
-    },
-    entertainment: {
-      easy: [
-        "周星馳", "黃飛鴻", "TVB劇集", "港樂金曲", "電影票房",
-        "獎門人", "超級巨聲", "劉德華", "鄭秀文", "容祖兒",
-        "卡通片", "奧斯卡", "演唱會", "綜藝節目", "男團女團"
-      ],
-      medium: [
-        "古天樂", "梅艷芳", "無間道", "喜劇之王", "叱咤樂壇",
-        "MIRROR", "陳奕迅", "張家輝", "食神", "九龍城寨之圍城",
-        "勁歌金曲", "TVB台慶", "香港電影金像獎", "古惑仔", "家有囍事"
-      ],
-      hard: [
-        "杜琪峰", "張國榮", "重慶森林", "金紫荊獎", "東方之珠演唱會",
-        "王家衛", "春光乍洩", "花樣年華", "秋官鄭少秋", "四大天王",
-        "香港國際電影節", "黃霑", "顧嘉煇", "無間道天台", "賭神朱古力"
-      ]
-    },
-    life: {
-      easy: [
-        "蛋撻", "菠蘿油", "魚蛋", "奶茶", "燒臘",
-        "叉燒飯", "凍奶茶", "雞蛋仔", "紙包飲品", "八達通",
-        "雨遮", "拖鞋", "牙刷", "水樽", "紙巾"
-      ],
-      medium: [
-        "缽仔糕", "車仔麵", "凍檸茶", "雲吞麵", "蘿蔔糕",
-        "豉油雞", "燒味雙拼", "沙嗲牛肉麵", "紅豆冰", "咖喱魚蛋",
-        "叮叮車", "天星小輪", "街市買餸", "冷氣機", "風扇"
-      ],
-      hard: [
-        "牛什", "格仔餅", "西多士", "豬潤麵", "缽仔魚蛋",
-        "鴛鴦", "鹹檸七", "碗仔翅", "糯米糍", "合桃酥",
-        "龍鳳禮餅", "避風塘炒蟹", "臘味煲仔飯", "涼茶鋪龜苓膏", "茶餐廳飛沙走奶"
-      ]
-    },
-    idiom: {
-      easy: [
-        "開門見山", "一心一意", "三心二意", "風和日麗", "開開心心",
-        "一舉兩得", "半途而廢", "自言自語", "笨鳥先飛", "亡羊補牢",
-        "井底之蛙", "狐假虎威", "對牛彈琴", "馬馬虎虎", "心花怒放"
-      ],
-      medium: [
-        "畫蛇添足", "守株待兔", "臥虎藏龍", "杯弓蛇影", "鷸蚌相爭",
-        "掩耳盜鈴", "刻舟求劍", "盲人摸象", "杞人憂天", "塞翁失馬",
-        "雪中送炭", "錦上添花", "破釜沉舟", "聲東擊西", "指鹿為馬"
-      ],
-      hard: [
-        "韋編三絕", "望洋興嘆", "膠柱鼓瑟", "厝火積薪", "管中窺豹",
-        "洛陽紙貴", "陽春白雪", "下里巴人", "庖丁解牛", "東施效顰",
-        "邯鄲學步", "買櫝還珠", "南轅北轍", "投鼠忌器", "削足適履"
-      ]
-    }
-  },
-  sc: {
-    action: {
-      easy: [
-        "喝早茶", "打篮球", "游泳", "做饭", "骑自行车",
-        "刷牙洗脸", "跑步赶公交", "吃火锅", "拍照打卡", "看电影吃爆米花",
-        "切西瓜", "扫地拖地", "戴口罩", "吹气球", "坐地铁扶扶手"
-      ],
-      medium: [
-        "打太极", "钓鱼", "舞狮", "弹吉他", "赛龙舟",
-        "打麻将胡牌", "唱K抢麦", "爬山看日落", "溜冰摔跤", "夹娃娃",
-        "冲冻柠茶", "给宝宝换尿布", "洗车擦玻璃", "搭帐篷露营", "打保龄球"
-      ],
-      hard: [
-        "舞剑", "魔术表演", "京剧身段", "咏春拳", "杂技",
-        "拆炸弹剪线", "走钢丝平衡", "忍者潜行", "调酒抛瓶", "芭蕾舞转圈",
-        "拍卖师举槌", "潜水喂鱼", "盲人摸象", "太空失重", "特工跳伞"
-      ]
-    },
-    voice: {
-      easy: [
-        "狗叫", "电话铃声", "打喷嚏", "闹钟", "猫叫",
-        "拍手掌", "吹口哨", "笑声", "打鼾声", "开门关门",
-        "喝水吞咽", "敲门声", "叹气声", "拍球声", "咀嚼声"
-      ],
-      medium: [
-        "电锯声", "打雷下雨", "婴儿哭", "汽车喇叭", "唱歌",
-        "警车鸣笛", "救护车声", "冲马桶声", "打字声", "吹风机吹头",
-        "微波炉叮一声", "海浪拍岸", "马蹄声", "狼嚎", "公鸡打鸣"
-      ],
-      hard: [
-        "戏曲唱腔", "火车行驶", "新闻播报", "风扇转动", "锣鼓声",
-        "地铁报站提示", "拍卖会叫价", "老式拨号上网", "拳击赛铃声", "教堂钟声",
-        "飞机起飞引擎", "足球解说进球", "魔术师变出鸽子", "恐怖片配乐", "说唱Rap"
-      ]
-    },
-    entertainment: {
-      easy: [
-        "周星驰", "黄飞鸿", "电视剧", "流行歌曲", "电影票房",
-        "综艺游戏", "歌唱比赛", "刘德华", "周杰伦", "王菲",
-        "动画片", "奥斯卡", "演唱会", "真人秀", "偶像团体"
-      ],
-      medium: [
-        "古天乐", "梅艳芳", "无间道", "喜剧之王", "音乐颁奖礼",
-        "沈腾", "贾玲", "陈奕迅", "张家辉", "食神",
-        "热辣滚烫", "春晚小品", "电影金像奖", "古惑仔", "家有喜事"
-      ],
-      hard: [
-        "杜琪峰", "张国荣", "重庆森林", "电影奖项", "大型演唱会",
-        "王家卫", "春光乍泄", "花样年华", "郑少秋", "四大天王",
-        "国际电影节", "黄霑", "顾嘉辉", "无间道天台", "赌神巧克力"
-      ]
-    },
-    life: {
-      easy: [
-        "蛋挞", "菠萝油", "鱼丸", "奶茶", "烧腊",
-        "叉烧饭", "冰奶茶", "鸡蛋仔", "盒装饮料", "交通卡",
-        "雨伞", "拖鞋", "牙刷", "水杯", "纸巾"
-      ],
-      medium: [
-        "钵仔糕", "车仔面", "冻柠茶", "馄饨面", "萝卜糕",
-        "豉油鸡", "烧味双拼", "沙爹牛肉面", "红豆冰", "咖喱鱼丸",
-        "有轨电车", "轮渡", "菜市场买菜", "空调", "电风扇"
-      ],
-      hard: [
-        "牛杂", "格仔饼", "西多士", "猪肝面", "钵仔鱼丸",
-        "鸳鸯奶茶", "咸柠七", "碗仔翅", "糯米糍", "核桃酥",
-        "中式喜饼", "避风塘炒蟹", "腊味煲仔饭", "龟苓膏", "茶餐厅暗语"
-      ]
-    },
-    idiom: {
-      easy: [
-        "开门见山", "一心一意", "三心二意", "风和日丽", "高高兴兴",
-        "一举两得", "半途而废", "自言自语", "笨鸟先飞", "亡羊补牢",
-        "井底之蛙", "狐假虎威", "对牛弹琴", "马马虎虎", "心花怒放"
-      ],
-      medium: [
-        "画蛇添足", "守株待兔", "卧虎藏龙", "杯弓蛇影", "鹬蚌相争",
-        "掩耳盗铃", "刻舟求剑", "盲人摸象", "杞人忧天", "塞翁失马",
-        "雪中送炭", "锦上添花", "破釜沉舟", "声东击西", "指鹿为马"
-      ],
-      hard: [
-        "韦编三绝", "望洋兴叹", "胶柱鼓瑟", "厝火积薪", "管中窥豹",
-        "洛阳纸贵", "阳春白雪", "下里巴人", "庖丁解牛", "东施效颦",
-        "邯郸学步", "买椟还珠", "南辕北辙", "投鼠忌器", "削足适履"
-      ]
-    }
-  },
-  en: {
-    action: {
-      easy: [
-        "play basketball", "swim", "cook", "ride bicycle", "dance",
-        "brush teeth", "run for bus", "take a selfie", "eat popcorn", "clap hands",
-        "blow a balloon", "wave goodbye", "drink coffee", "read a book", "jump rope"
-      ],
-      medium: [
-        "fishing", "play guitar", "boxing", "skateboard", "jogging",
-        "yoga stretch", "take a photo", "ice skating", "play ping pong", "iron clothes",
-        "walk a dog", "wash dishes", "pack a suitcase", "play darts", "hula hoop"
-      ],
-      hard: [
-        "magic show", "martial arts", "ballet", "acrobatics", "sword fight",
-        "defuse a bomb", "tightrope walk", "sneak like a ninja", "bartender flair", "moonwalk",
-        "scuba diving", "mime trapped in box", "auctioneer bidding", "zero gravity", "skydiving"
-      ]
-    },
-    voice: {
-      easy: [
-        "dog bark", "phone ring", "sneeze", "alarm clock", "cat meow",
-        "clap", "whistle", "laughter", "snoring", "knock on door",
-        "yawn", "hiccup", "sipping drink", "ball bounce", "chewing"
-      ],
-      medium: [
-        "thunderstorm", "baby crying", "car horn", "bird song", "sing",
-        "police siren", "ambulance siren", "doorbell", "typing on keyboard", "hair dryer",
-        "microwave beep", "ocean waves", "galloping horse", "wolf howl", "rooster crow"
-      ],
-      hard: [
-        "train noise", "radio news", "drums", "wind blow", "church bell",
-        "subway announcement", "auction chant", "dial-up modem", "boxing bell", "airplane takeoff",
-        "sports commentator", "opera singing", "beatboxing", "creepy horror tune", "vinyl scratch"
-      ]
-    },
-    entertainment: {
-      easy: [
-        "superman", "movie star", "pop song", "hollywood", "concert",
-        "batman", "cartoon", "rock band", "tv show", "red carpet",
-        "dj", "music video", "award show", "action movie", "stand-up comedy"
-      ],
-      medium: [
-        "spiderman", "oscar award", "rock music", "comedy movie", "pop idol",
-        "harry potter", "star wars", "grammy award", "horror movie", "theme park",
-        "superhero", "soundtrack", "talk show", "reality tv", "box office"
-      ],
-      hard: [
-        "cinematographer", "film festival", "broadway musical", "legend singer", "blockbuster movie",
-        "director's cut", "method acting", "cliffhanger", "plot twist", "cameo appearance",
-        "standing ovation", "stunt double", "indie film", "sitcom", "after-credits scene"
-      ]
-    },
-    life: {
-      easy: [
-        "hamburger", "coffee", "pizza", "bread", "milk",
-        "ice cream", "french fries", "apple", "tea", "water bottle",
-        "umbrella", "toothbrush", "backpack", "sunglasses", "key"
-      ],
-      medium: [
-        "steak", "noodles", "salad", "sandwich", "soup",
-        "pancake", "donut", "ramen", "smoothie", "croissant",
-        "laundry", "grocery shopping", "traffic jam", "alarm", "receipt"
-      ],
-      hard: [
-        "oyster", "caviar", "tiramisu", "paella", "sushi",
-        "espresso martini", "truffle", "sourdough", "dim sum", "fondue",
-        "jet lag", "housewarming", "roommate", "thrift store", "rush hour"
-      ]
-    },
-    idiom: {
-      easy: [
-        "break a leg", "piece of cake", "once in a blue moon", "kill two birds with one stone", "early bird",
-        "cup of tea", "hit the sack", "on cloud nine", "cold feet", "couch potato",
-        "no pain no gain", "time flies", "sweet tooth", "underdog", "win-win"
-      ],
-      medium: [
-        "burn the midnight oil", "cost an arm and a leg", "break the ice", "spill the beans", "under the weather",
-        "bite the bullet", "let the cat out of the bag", "barking up the wrong tree", "call it a day", "steal someone's thunder",
-        "through thick and thin", "face the music", "out of the blue", "on the fence", "give it a shot"
-      ],
-      hard: [
-        "bite the bullet", "burn one's bridges", "cut to the chase", "the ball is in your court", "once bitten twice shy",
-        "blessing in disguise", "devil's advocate", "elephant in the room", "jump on the bandwagon", "skeleton in the closet",
-        "throw caution to the wind", "wild goose chase", "back to square one", "penny for your thoughts", "read between the lines"
-      ]
-    }
-  }
-};
-
-function applyI18n() {
-  const dict = i18n[state.lang];
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (dict[key]) el.textContent = dict[key];
-  });
-  ["tc", "sc", "en"].forEach(l => {
-    const btn = document.getElementById("lang-" + l);
-    if (l === state.lang) {
-      btn.classList.add("bg-gold/35", "text-gold");
-      btn.classList.remove("text-slate-300");
-    } else {
-      btn.classList.remove("bg-gold/35", "text-gold");
-      btn.classList.add("text-slate-300");
-    }
-  });
-}
-
-function setLanguage(lang) {
-  state.lang = lang;
-  playTone("click");
-  applyI18n();
-}
-
-function renderPlayerInputs() {
-  const container = document.getElementById("playerInputsContainer");
-  container.innerHTML = "";
-  for (let i = 0; i < state.playerCount; i++) {
-    const div = document.createElement("div");
-    div.className = "flex items-center";
-    div.innerHTML = `<input class="w-full bg-deepsea border border-gold/35 rounded px-2 py-1.5 text-sm text-white outline-none focus:border-gold" placeholder="${i18n[state.lang].playerPlaceholder} ${i + 1}" data-index="${i}" value="${state.players[i]?.name || ''}">`;
-    container.appendChild(div);
-  }
-}
-
-function collectPlayerNames() {
-  const inputs = document.querySelectorAll("#playerInputsContainer input");
-  state.players = [];
-  inputs.forEach((inp, idx) => {
-    const name = (inp.value.trim() || `${i18n[state.lang].playerPlaceholder} ${idx + 1}`);
-    state.players.push({ name, score: 0 });
-  });
-}
-
-function autoGenerateNames() {
-  for (let i = 0; i < state.playerCount; i++) state.players[i] = { name: `${i18n[state.lang].playerPlaceholder} ${i + 1}`, score: 0 };
-  renderPlayerInputs();
-  playTone("click");
-}
-
-function changePlayerCount(delta) {
-  state.playerCount = Math.max(3, Math.min(15, state.playerCount + delta));
-  document.getElementById("playerCountDisplay").textContent = state.playerCount;
-  renderPlayerInputs();
-  playTone("click");
-}
-
-function setPlayerCount(n) {
-  state.playerCount = n;
-  document.getElementById("playerCountDisplay").textContent = state.playerCount;
-  renderPlayerInputs();
-  playTone("click");
-}
-
-function selectCategory(cat) {
-  state.category = cat;
-  playTone("click");
-  document.querySelectorAll(".cat-btn").forEach(b => {
-    b.classList.remove("border-2", "border-gold", "bg-gold/20", "shadow-gold-glow");
-    b.classList.add("border", "border-gold/30", "bg-deepsea/70", "text-slate-300");
-  });
-  const sel = document.getElementById("cat-" + cat);
-  sel.classList.remove("border", "border-gold/30", "bg-deepsea/70", "text-slate-300");
-  sel.classList.add("border-2", "border-gold", "bg-gold/20", "shadow-gold-glow", "text-gold-light");
-}
-
-function selectDifficulty(diff) {
-  state.difficulty = diff;
-  playTone("click");
-  document.querySelectorAll(".diff-btn").forEach(b => {
-    b.classList.remove("border-2", "border-gold", "bg-gold/20", "shadow-gold-glow");
-    b.classList.add("border", "border-gold/30", "bg-deepsea/70", "text-slate-300");
-  });
-  const sel = document.getElementById("diff-" + diff);
-  sel.classList.remove("border", "border-gold/30", "bg-deepsea/70", "text-slate-300");
-  sel.classList.add("border-2", "border-gold", "bg-gold/20", "shadow-gold-glow", "text-gold-light");
-}
-
-function getRandomPrompt() {
-  const list = promptDb[state.lang][state.category][state.difficulty];
-  return list[Math.floor(Math.random() * list.length)];
-}
-
-function refreshPromptUi() {
-  state.currentPrompt = getRandomPrompt();
-  document.getElementById("tvPromptText").textContent = state.currentPrompt;
-  const hintMap = {
-    action: "【" + i18n[state.lang].catAction + "提示】",
-    voice: "【" + i18n[state.lang].catVoice + "提示】",
-    entertainment: "【" + i18n[state.lang].catEntertainment + "提示】",
-    life: "【" + i18n[state.lang].catLife + "提示】",
-    idiom: "【" + i18n[state.lang].catIdiom + "提示】"
-  };
-  document.getElementById("promptSubHint").textContent = hintMap[state.category];
-  document.getElementById("maskedNotice").classList.add("hidden");
-  document.getElementById("tvPromptText").classList.remove("hidden");
-  state.isMasked = false;
-  document.getElementById("maskBtnText").textContent = i18n[state.lang].hidePromptBtn;
-  document.getElementById("activeCatBadge").textContent = i18n[state.lang]["cat" + state.category.charAt(0).toUpperCase() + state.category.slice(1)];
-  document.getElementById("activeDiffBadge").textContent = i18n[state.lang]["diff" + state.difficulty.charAt(0).toUpperCase() + state.difficulty.slice(1)];
-}
-
-function renderScoreboard() {
-  const grid = document.getElementById("scoreboardGrid");
-  grid.innerHTML = "";
-  state.players.forEach((p, idx) => {
-    const div = document.createElement("div");
-    div.className = "bg-deepsea/75 rounded-xl p-2.5 border border-gold/25 flex justify-between items-center";
-    div.innerHTML = `
-      <div class="flex flex-col">
-        <span class="text-sm text-gold-light">${p.name}</span>
-        <span class="text-xs text-slate-400">${p.score} pt</span>
+  <!-- ==================== 說明頁面 Modal ==================== -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
+      <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📺</span>
+          <h2 class="font-serifDisplay text-lg sm:text-xl font-bold text-gold-light" data-i18n="guideModalTitle">
+            超級大電視・玩法與頻道說明
+          </h2>
+        </div>
+        <button onclick="closeGuideModal()"
+                class="w-8 h-8 rounded-full border border-gold/40 bg-deepsea text-gold-light hover:bg-gold/20 flex items-center justify-center font-bold">
+          ✕
+        </button>
       </div>
-      <div class="flex gap-1">
-        <button onclick="addScore(${idx},1)" class="px-2 py-1 rounded bg-emerald-600/70 text-white text-xs">+1</button>
-        <button onclick="addScore(${idx},-1)" class="px-2 py-1 rounded bg-rose-600/70 text-white text-xs">−1</button>
+
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（適合 3–15 人）</h3>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
+          1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。<br>
+          2. 出題者透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。<br>
+          3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1」按鈕，系統即自動累計分數並切換至下一題！<br>
+          4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！
+        </p>
       </div>
-    `;
-    grid.appendChild(div);
-  });
-}
 
-function addScore(index, delta) {
-  state.players[index].score = Math.max(0, state.players[index].score + delta);
-  renderScoreboard();
-  if (delta > 0) playTone("correct");
-  else playTone("click");
-}
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideModeHeading">二、三大電視頻道模式</h3>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-emerald-300">🍜 <span data-i18n="catLife">生活題</span></span>
+            <p class="text-slate-300 mt-0.5" data-i18n="guideM1Desc">涵蓋日常生活、交通外出、飲食煮食、家居細節、數碼科技與冷門情景。</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-amber-300">🎬 <span data-i18n="catPopCulture">流行文化題</span></span>
+            <p class="text-slate-300 mt-0.5" data-i18n="guideM2Desc">涵蓋港產及國際電影、劇集綜藝、歌手組合、動漫遊戲、網紅潮語與經典名場面。</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-rose-300">📜 <span data-i18n="catIdiom">成語題</span></span>
+            <p class="text-slate-300 mt-0.5" data-i18n="guideM3Desc">涵蓋動物自然、數字成語、動作神態、歷史典故、易誤解成語、生僻字與長句熟語。</p>
+          </div>
+        </div>
+      </div>
 
-function resetAllScores() {
-  state.players.forEach(p => p.score = 0);
-  renderScoreboard();
-  playTone("click");
-}
+      <div class="space-y-1.5">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideLangHeading">三、難度與語言說明</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="guideLangDesc">
+          • 設「容易」、「中等」、「困難」三級難度，由日常詞彙逐步進階至典故、冷門細節與超長情景題。<br>
+          • 題庫以《大電視題目.pdf》內容為核心，並支援繁體、簡體及英文介面切換。
+        </p>
+      </div>
 
-function startSuperTV() {
-  collectPlayerNames();
-  document.getElementById("setupScreen").classList.add("hidden");
-  document.getElementById("gameScreen").classList.remove("hidden");
-  refreshPromptUi();
-  renderScoreboard();
-  playTone("click");
-}
+      <button onclick="closeGuideModal()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider" data-i18n="guideCloseBtn">
+        明白，開機估字！
+      </button>
+    </div>
+  </div>
 
-function backToSetup() {
-  document.getElementById("gameScreen").classList.add("hidden");
-  document.getElementById("setupScreen").classList.remove("hidden");
-  renderPlayerInputs();
-  playTone("click");
-}
+  <!-- 頁尾品牌版權 -->
+  <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
+    <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
+  </footer>
 
-function toggleMaskScreen() {
-  state.isMasked = !state.isMasked;
-  if (state.isMasked) {
-    document.getElementById("tvPromptText").classList.add("hidden");
-    document.getElementById("maskedNotice").classList.remove("hidden");
-    document.getElementById("maskBtnText").textContent = i18n[state.lang].showPromptBtn;
-  } else {
-    document.getElementById("tvPromptText").classList.remove("hidden");
-    document.getElementById("maskedNotice").classList.add("hidden");
-    document.getElementById("maskBtnText").textContent = i18n[state.lang].hidePromptBtn;
-  }
-  playTone("click");
-}
+  <!-- ==================== 核心邏輯與 PDF 題庫引擎 ==================== -->
+  <script>
+    (function initRouteDisplay() {
+      const path = window.location.pathname;
+      const badge = document.getElementById('routeBadge');
+      badge.textContent = (path && path.includes('aquaparty08')) ? path : '/aquaparty08';
+    })();
 
-function skipToNextPrompt() {
-  refreshPromptUi();
-  playTone("skip");
-}
+    const state = {
+      lang: 'tc',
+      soundEnabled: true,
+      playerCount: 4,
+      players: [],
+      category: 'life', // 'life' | 'popculture' | 'idiom'
+      difficulty: 'easy', // 'easy' | 'medium' | 'hard'
+      isMasked: false,
+      currentIndex: 0,
+      usedMap: {}
+    };
 
-function nextPromptAfterScore() {
-  refreshPromptUi();
-  playTone("click");
-}
+    const i18n = {
+      tc: {
+        backHome: '官網',
+        guideBtn: '說明',
+        gameTitle: '超級大電視・全場估字王',
+        gameSubtitle: '一人睇題演繹描述，眾人搶答鬥快，答中即刻加分！',
+        step1Title: '玩家人數與名單',
+        playerRange: '3 – 15 人',
+        playersUnit: '位玩家',
+        editNamesHint: '可自訂名字（用於答對加分）：',
+        autoGenBtn: '重設編號',
+        playerPlaceholder: '玩家',
+        step2Title: '選擇電視頻道模式',
+        viewRuleHint: '玩法說明',
+        catLife: '生活題',
+        catPopCulture: '流行文化題',
+        catIdiom: '成語題',
+        step3Title: '選擇難度級別',
+        regionBadge: '🇭🇰 大電視精選題庫',
+        diffEasy: '容易',
+        diffMedium: '中等',
+        diffHard: '困難',
+        startBtn: '開啟超級大電視',
+        changeSettingBtn: '更換頻道 / 難度',
+        onAirLabel: 'ON AIR • 出題者專用屏',
+        hidePromptBtn: '暫時遮蔽題目',
+        showPromptBtn: '顯示螢幕題目',
+        screenMaskedMsg: '題目已遮蔽，請交由出題者查看',
+        skipBtn: 'PASS • 跳過換題',
+        nextWordBtn: '下一題目 ➔',
+        scoreboardTitle: '誰答對了？點擊玩家直接加分：',
+        resetScoresBtn: '分數歸零',
+        guideModalTitle: '超級大電視・玩法與頻道說明',
+        guideRuleHeading: '一、基本玩法（適合 3–15 人）',
+        guideRuleBody: '1. 全場推選 1 位玩家擔任「出題演繹者」手持手機觀看螢幕題目（其他猜題玩家不可偷看螢幕）。\n2. 出題者透過肢體動作、聲音模仿或語言提示（不可說出題目中的任何字眼）讓大家猜詞。\n3. 現場哪位玩家最先喊出正確答案，出題者直接點擊計分板上該玩家的「+1」按鈕，系統即自動累計分數並切換至下一題！\n4. 遇到太難的題目可按「PASS • 跳過換題」，多輪過後最高分者成為本場「大電視視帝／視后」！',
+        guideModeHeading: '二、三大電視頻道模式',
+        guideM1Desc: '涵蓋日常生活、交通外出、飲食煮食、家居細節、數碼科技與冷門情景。',
+        guideM2Desc: '涵蓋港產及國際電影、劇集綜藝、歌手組合、動漫遊戲、網紅潮語與經典名場面。',
+        guideM3Desc: '涵蓋動物自然、數字成語、動作神態、歷史典故、易誤解成語、生僻字與長句熟語。',
+        guideLangHeading: '三、難度與語言說明',
+        guideLangDesc: '• 設「容易」、「中等」、「困難」三級難度，由日常詞彙逐步進階至典故、冷門細節與超長情景題。\n• 題庫以《大電視題目.pdf》內容為核心，並支援繁體、簡體及英文介面切換。',
+        guideCloseBtn: '明白，開機估字！'
+      },
+      sc: {
+        backHome: '官网',
+        guideBtn: '说明',
+        gameTitle: '超级大电视・全场猜词王',
+        gameSubtitle: '一人看题演绎描述，众人抢答比快，答对立刻加分！',
+        step1Title: '玩家人数与名单',
+        playerRange: '3 – 15 人',
+        playersUnit: '位玩家',
+        editNamesHint: '可自定义名字（用于答对加分）：',
+        autoGenBtn: '重设编号',
+        playerPlaceholder: '玩家',
+        step2Title: '选择电视频道模式',
+        viewRuleHint: '玩法说明',
+        catLife: '生活题',
+        catPopCulture: '流行文化题',
+        catIdiom: '成语题',
+        step3Title: '选择难度级别',
+        regionBadge: '📺 大电视精选词库',
+        diffEasy: '容易',
+        diffMedium: '中等',
+        diffHard: '困难',
+        startBtn: '开启超级大电视',
+        changeSettingBtn: '更换频道 / 难度',
+        onAirLabel: 'ON AIR • 出题者专用屏',
+        hidePromptBtn: '暂时遮蔽题目',
+        showPromptBtn: '显示屏幕题目',
+        screenMaskedMsg: '题目已遮蔽，请交由出题者查看',
+        skipBtn: 'PASS • 跳过换题',
+        nextWordBtn: '下一题目 ➔',
+        scoreboardTitle: '谁答对了？点击玩家直接加分：',
+        resetScoresBtn: '分数归零',
+        guideModalTitle: '超级大电视・玩法与频道说明',
+        guideRuleHeading: '一、基本玩法（适合 3–15 人）',
+        guideRuleBody: '1. 全场推选 1 位玩家担任「出题演绎者」手持手机观看屏幕题目（其他猜题玩家不可偷看屏幕）。\n2. 出题者通过肢体动作、声音模仿或语言提示（不可说出题目中的任何字眼）让大家猜词。\n3. 现场哪位玩家最先喊出正确答案，出题者直接点击计分板上该玩家的「+1」按钮，系统即自动累计分数并切换至下一题！\n4. 遇到太难的题目可按「PASS • 跳过换题」，多轮过后最高分者成为本场「大电视猜词王」！',
+        guideModeHeading: '二、三大电视频道模式',
+        guideM1Desc: '涵盖日常生活、交通外出、饮食煮食、家居细节、数码科技与冷门情景。',
+        guideM2Desc: '涵盖港产及国际电影、剧集综艺、歌手组合、动漫游戏、网红潮语与经典名场面。',
+        guideM3Desc: '涵盖动物自然、数字成语、动作神态、历史典故、易误解成语、生僻字与长句熟语。',
+        guideLangHeading: '三、难度与语言说明',
+        guideLangDesc: '• 设「容易」、「中等」、「困难」三级难度，由日常词汇逐步进阶至典故、冷门细节与超长情景题。\n• 题库以《大电视题目.pdf》内容为核心，并支持繁体、简体及英文界面切换。',
+        guideCloseBtn: '明白，开机猜词！'
+      },
+      en: {
+        backHome: 'Official Site',
+        guideBtn: 'Guide',
+        gameTitle: 'Super TV • Party Charades',
+        gameSubtitle: 'One player sees the prompt and acts or describes—first to guess gets the point!',
+        step1Title: 'Players & Roster',
+        playerRange: '3 – 15 Players',
+        playersUnit: 'Players',
+        editNamesHint: 'Customize names (for live scoring):',
+        autoGenBtn: 'Reset IDs',
+        playerPlaceholder: 'Player',
+        step2Title: 'Select TV Channel Mode',
+        viewRuleHint: 'How to Play',
+        catLife: 'Lifestyle',
+        catPopCulture: 'Pop Culture',
+        catIdiom: 'Idioms',
+        step3Title: 'Select Difficulty',
+        regionBadge: '📺 Super TV Bank',
+        diffEasy: 'Easy',
+        diffMedium: 'Medium',
+        diffHard: 'Hard',
+        startBtn: 'Turn On Super TV',
+        changeSettingBtn: 'Change Channel / Level',
+        onAirLabel: 'ON AIR • PRESENTER SCREEN',
+        hidePromptBtn: 'Hide Prompt',
+        showPromptBtn: 'Show Prompt',
+        screenMaskedMsg: 'Prompt hidden—hand phone to the presenter',
+        skipBtn: 'PASS • Skip Word',
+        nextWordBtn: 'Next Prompt ➔',
+        scoreboardTitle: 'Who guessed it? Tap player to add +1 pt:',
+        resetScoresBtn: 'Reset Scores',
+        guideModalTitle: 'Super TV • Rules & Channels',
+        guideRuleHeading: '1. How to Play (3–15 Players)',
+        guideRuleBody: '1. Pick 1 Presenter to hold the phone and view the secret prompt (guessers must not peek).\n2. Act, make sounds, or give clues without saying any word from the prompt.\n3. Tap "+1" on the first player who guesses right to score and load the next prompt automatically.\n4. Tap "PASS • Skip Word" anytime if a prompt is too tricky.',
+        guideModeHeading: '2. Three TV Channel Modes',
+        guideM1Desc: 'Everyday routines, transit, food, home items, tech quirks, and funny scenarios.',
+        guideM2Desc: 'Movies, TV shows, music artists, anime & games, internet slang, and iconic scenes.',
+        guideM3Desc: 'Four-character idioms, classical stories, tricky expressions, and long proverbs.',
+        guideLangHeading: '3. Difficulty & Interface Notes',
+        guideLangDesc: '• Choose Easy, Medium, or Hard to progress from everyday words to advanced idioms and long scenes.\n• Curated from the Super TV prompt list with Traditional, Simplified, and English UI support.',
+        guideCloseBtn: 'Got It, Let’s Play!'
+      }
+    };
 
-function openGuideModal() {
-  document.getElementById("guideModal").classList.remove("hidden");
-  playTone("click");
-}
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type = 'sine', duration = 0.08, vol = 0.16) {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
 
-function closeGuideModal() {
-  document.getElementById("guideModal").classList.add("hidden");
-  playTone("click");
-}
+    function playDingSound() {
+      playTone(880, 'sine', 0.12, 0.22);
+      setTimeout(() => playTone(1318.5, 'triangle', 0.32, 0.25), 85);
+    }
 
-function toggleSound() {
-  state.soundEnabled = !state.soundEnabled;
-  const onIcon = document.getElementById("iconSoundOn");
-  const offIcon = document.getElementById("iconSoundOff");
-  if (state.soundEnabled) {
-    onIcon.classList.remove("hidden");
-    offIcon.classList.add("hidden");
-  } else {
-    onIcon.classList.add("hidden");
-    offIcon.classList.remove("hidden");
-  }
-}
+    function playSkipSound() {
+      playTone(340, 'triangle', 0.1, 0.18);
+      setTimeout(() => playTone(260, 'triangle', 0.16, 0.18), 80);
+    }
 
-(function init() {
-  initAuth();
-  const path = window.location.pathname;
-  const badge = document.getElementById("routeBadge");
-  badge.textContent = (path && path.includes("aquaparty07")) ? path : "/aquaparty07";
-  applyI18n();
-  renderPlayerInputs();
-  selectCategory("action");
-  selectDifficulty("easy");
-})();
-</script>
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playTone(660, 'sine', 0.08, 0.15);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      ['tc', 'sc', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.classList.add('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'guideRuleBody' || key === 'guideLangDesc') {
+            el.innerHTML = dict[key].replace(/\n/g, '<br>');
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      renderPlayerInputs(true);
+      if (!document.getElementById('gameScreen').classList.contains('hidden')) {
+        syncPlayersFromInputs();
+        updateActiveBadges();
+        refreshCurrentPromptText();
+        renderScoreboard();
+      }
+    }
+
+    function openGuideModal() {
+      playTone(640, 'sine', 0.07);
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+    function closeGuideModal() {
+      playTone(480, 'sine', 0.06);
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+
+    function changePlayerCount(delta) {
+      setPlayerCount(state.playerCount + delta);
+    }
+
+    function setPlayerCount(num) {
+      const clamped = Math.max(3, Math.min(15, num));
+      state.playerCount = clamped;
+      document.getElementById('playerCountDisplay').textContent = clamped;
+      playTone(540, 'sine', 0.05, 0.12);
+
+      document.querySelectorAll('.count-pill').forEach(pill => {
+        if (parseInt(pill.textContent) === clamped) {
+          pill.classList.add('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        } else {
+          pill.classList.remove('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        }
+      });
+
+      renderPlayerInputs(false);
+    }
+
+    function getDefaultPlayerName(index) {
+      const numStr = String(index + 1).padStart(2, '0');
+      return `${i18n[state.lang].playerPlaceholder} ${numStr}`;
+    }
+
+    function renderPlayerInputs(updateAutoOnly = false) {
+      const container = document.getElementById('playerInputsContainer');
+      const oldValues = Array.from(container.querySelectorAll('input')).map(inp => inp.value);
+      container.innerHTML = '';
+
+      for (let i = 0; i < state.playerCount; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'relative flex items-center';
+
+        const tag = document.createElement('span');
+        tag.className = 'absolute left-2.5 text-[10px] font-mono text-gold/75 pointer-events-none';
+        tag.textContent = `#${String(i + 1).padStart(2, '0')}`;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 14;
+        input.className = 'w-full pl-8 pr-2 py-1.5 rounded-xl bg-abyss/80 border border-gold/30 text-xs sm:text-sm text-white focus:outline-none focus:border-gold transition';
+
+        const prev = oldValues[i];
+        const isAuto = !prev || /^(玩家|Player)\s*\d{2}$/.test(prev.trim());
+        input.value = updateAutoOnly ? (isAuto ? getDefaultPlayerName(i) : prev) : (prev || getDefaultPlayerName(i));
+
+        wrap.appendChild(tag);
+        wrap.appendChild(input);
+        container.appendChild(wrap);
+      }
+    }
+
+    function autoGenerateNames() {
+      playTone(680, 'triangle', 0.07);
+      const inputs = document.querySelectorAll('#playerInputsContainer input');
+      inputs.forEach((inp, idx) => {
+        inp.value = getDefaultPlayerName(idx);
+      });
+    }
+
+    function syncPlayersFromInputs() {
+      const inputs = document.querySelectorAll('#playerInputsContainer input');
+      const oldPlayers = state.players;
+      state.players = Array.from(inputs).map((inp, idx) => {
+        const name = inp.value.trim() || getDefaultPlayerName(idx);
+        const existingScore = (oldPlayers[idx] && oldPlayers[idx].name === name) ? oldPlayers[idx].score : (oldPlayers[idx]?.score || 0);
+        return { name, score: existingScore };
+      });
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      playTone(580, 'sine', 0.06);
+      ['life', 'popculture', 'idiom'].forEach(k => {
+        const el = document.getElementById(`cat-${k}`);
+        if (k === cat) {
+          el.className = 'cat-btn p-3 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-xs sm:text-sm transition flex flex-col items-center gap-1 shadow-gold-glow';
+        } else {
+          el.className = 'cat-btn p-3 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-xs sm:text-sm hover:border-gold/70 transition flex flex-col items-center gap-1';
+        }
+      });
+    }
+
+    function selectDifficulty(diff) {
+      state.difficulty = diff;
+      playTone(620, 'sine', 0.06);
+      ['easy', 'medium', 'hard'].forEach(k => {
+        const el = document.getElementById(`diff-${k}`);
+        if (k === diff) {
+          el.className = 'diff-btn py-3 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm tracking-wide shadow-gold-glow transition';
+        } else {
+          el.className = 'diff-btn py-3 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm tracking-wide hover:border-gold/70 transition';
+        }
+      });
+    }
+
+    function startSuperTV() {
+      syncPlayersFromInputs();
+      if (state.players.length < 3) return;
+      playDingSound();
+
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+
+      updateActiveBadges();
+      renderScoreboard();
+      drawNewPrompt();
+    }
+
+    function backToSetup() {
+      playTone(460, 'sine', 0.06);
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+
+    function updateActiveBadges() {
+      const dict = i18n[state.lang];
+      const catLabels = {
+        life: dict.catLife,
+        popculture: dict.catPopCulture,
+        idiom: dict.catIdiom
+      };
+      const diffLabels = {
+        easy: dict.diffEasy,
+        medium: dict.diffMedium,
+        hard: dict.diffHard
+      };
+      document.getElementById('activeCatBadge').textContent = catLabels[state.category];
+      document.getElementById('activeDiffBadge').textContent = diffLabels[state.difficulty];
+      document.getElementById('promptSubHint').textContent = `【${catLabels[state.category]} • ${diffLabels[state.difficulty]}】`;
+    }
+
+    // 完整收錄 PDF《大電視題目.pdf》三大類別：生活題、流行文化題、成語題（容易 / 中等 / 困難）
+    const pdfPromptBank = {
+      life: {
+        easy: [
+          '撳熄鬧鐘', '賴床', '刷牙', '漱口', '洗面', '剃鬚', '吹頭', '化妝', '戴隱形眼鏡', '滴眼藥水',
+          '紮馬尾', '打呔', '著襪', '綁鞋帶', '噴香水', '趕巴士', '拍八達通', '逼地鐵', '讓座', '截的士',
+          '扣安全帶', '暈車浪', '睇地圖搵路', '過馬路撳燈', '擔遮', '遮被風吹反', '踩中水氹', '踩到狗屎', '派傳單', '推銷員攔路',
+          '沖咖啡', '泡杯麵', '煎蛋', '切洋蔥(切到喊)', '洗碗', '倒垃圾', '外賣', '飲珍珠奶茶', '剝蝦殼', '啃雞翼',
+          '咬甘蔗', '食檸檬(酸到面容扭曲)', '飲湯燙親脷', '啃親(鯁親)', '打邊爐', '夾滑蛋/夾魚蛋滑走', '飲茶叫點心', '斟茶', '搶埋單', '食完飯剔牙',
+          '吸塵', '拖地', '抹窗', '摺衫', '晾衫', '燙衫', '換燈膽', '通渠', '剪指甲', '掏耳仔',
+          '敷面膜', '秤體重', '焗桑拿/沖熱水涼', '擦痕', '打噴嚏', '打卡返工', '開會釣魚(恰眼瞓)', '瘋狂打字', '影印機卡紙', '釘裝文件',
+          '碎紙', '接聽電話', '寫字寫錯用塗改帶', '刨鉛筆', '溫書溫到頭暈', '考試偷望隔離', '舉手發問', '擦黑板', '遲到偷偷入課室', '準時收工衝出門口',
+          '逛超市推手推車', '自助收銀機嘟碼', '試身室試衫', '講價', '夾公仔', '影證件相', '自拍搵角度', '撳電話碌社交媒體', '電話無電搵尿袋', '戴耳機聽歌跟住唱',
+          '睇恐怖片嚇親', '睇感人戲喊到拆天', '打機打到好激動', '捉蚊/拍烏蠅', '畀蚊咬', '抱BB 哄瞓覺', '幫狗狗沖涼', '遛狗被狗拖住跑', '搬重物閃親腰', '抽筋',
+          '抽濕機', '氣炸鍋', '風筒', '拖板', '指甲鉗', '耳挖', '衣架', '保鮮紙', '垃圾袋', '廁紙筒',
+          '牙線棒', '隱形眼鏡盒', '蚊香/電蚊拍', '暖水袋', '體重磅', '門鐘', '防盜眼', '晾衫竹', '吸塵機械人', '退熱貼',
+          '菠蘿油', '凍檸茶(走甜/少甜)', '楊枝甘露', '魚蛋燒賣', '杯麵', '午餐肉', '公仔麵', '珍珠奶茶', '隔夜飯', '過期牛奶',
+          '自助餐', '打邊爐(火鍋)', '外賣App', '優惠券', '散水餅', '生日蛋糕', '香口膠', '喉糖', '維他命C', '宵夜',
+          '八達通', '尿袋(行動電源)', '充電線', '藍牙耳機', '手機保護貼(Mon貼)', '電話殼', '鎖匙扣', '縮骨遮', '環保袋', '酒精搓手液',
+          '潤唇膏', '眼鏡布', '二維碼(QR Code)', 'Wi-Fi 密碼', '垃圾郵件', '螢幕截圖(Screenshot)', '飛行模式', '手機無電(低電量提示)', '鬧鐘(貪睡模式)', '社交媒體限時動態(Story)',
+          '便利店', '茶餐廳', '街市', '自提點/智能櫃', '試身室', '自助收銀機', '急症室', '牙醫診所', '髮型屋', '夾公仔機',
+          '卡拉OK房', '戲院尾排(情侶座)', '港鐵車廂(繁忙時間)', '紅綠燈', '天橋底', '停車場', '升降機(電梯)', '後樓梯', '公眾洗手間', '屋企樓下公園',
+          '塞車', '停電', '漏水', '冷氣滴水', '落狗屎(傾盆大雨)', '打風(八號風球)', '回南天(潮濕)', '生痱滋', '生暗瘡', '黑眼圈',
+          '肩頸痛', '抽筋', '鼻敏感', '失眠', '發噩夢', '禮拜一症候群(Monday Blue)', '糧尾(月底無錢)', '遲到', '認錯人', '選擇困難症',
+          '百潔布', '洗潔精', '通渠水', '樟腦丸', '吸濕大笨象(吸濕盒)', '門縫擋(防蟲門底條)', '鞋抽', '鞋墊', '搓衣板', '晾衫夾',
+          '燙斗', '針線盒', '膠布', '白花油/驅風油', '溫度計', '血壓計', '火柴/打火機', '蠟燭', '放大鏡', '泡泡紙',
+          '蛋撻', '西多士', '餐蛋麵', '糯米雞', '腸粉', '豆腐花', '雞蛋仔', '格仔餅', '涼茶(廿四味)', '維他奶',
+          '益力多', '出前一丁', '老干媽/辣椒油', '豉油(生抽)', '腐乳', '方包(白麵包)', '牛油果', '榴槤', '罐頭刀', '飲管',
+          '釘書機', '塗改帶', '螢光筆', '便利貼(Post-it)', '萬字夾', '碎紙機', '白板筆', '計算機', '證件套/員工證', '卡片(名片)',
+          '滑鼠墊', 'USB手指', '硬碟(Hard Disk)', '路由器(Router)', '彈出式廣告(Pop-up Ads)', '驗證碼(CAPTCHA)', '忘記密碼', '藍畫面(電腦死機)', '群組通知(靜音模式)', '已讀不回',
+          '斑馬線', '咪錶位', '自動販賣機', '回收箱(三色桶)', '郵筒', '報紙檔', '涼茶舖', '五金舖', '藥房', '洗衣店(自助洗衣)',
+          '圖書館', '體育館', '游泳池(更衣室)', '行人隧道', '扶手電梯', '八達通增值機', '銀行櫃員機(ATM)', '排隊號碼飛(等位紙)', '失物認領處', '保安更亭',
+          '打思噎(打嗝)', '抽筋(小腿抽筋)', '腳痺(坐太耐)', '靜電(冬天掂門柄)', '生倒刺', '甩頭髮', '頭油/頭屑', '曬傷(甩皮)', '蚊癩', '宿醉',
+          '時差(Jet Lag)', '暈船浪', '幽閉恐懼症', '密集恐懼症', '社交恐懼症(社恐)', '拖延症', '健忘(轉頭唔記得)', '發白日夢', '無聊', '尷尬癌發作'
+        ],
+        medium: [
+          '門頂(防撞門塞)', '貓眼(防盜門鏡)', '抽氣扇', '隔氣彎管(U型渠)', '拖鞋底', '襪頭破洞', '衫領發黃', '靜電貼', '除塵紙', '洗衣袋',
+          '柔順劑', '漂白水味', '烘衣機(乾衣機)', '真空壓縮袋', '樟木條', '防滑墊', '浴室簾', '蓮蓬頭(花灑頭)', '水龍頭濾水器', '冰箱除臭劑',
+          '冰格(製冰盒)', '隔熱手套', '廚房紙巾架', '錫紙(鋁箔紙)', '焗爐紙(牛油紙)', '密實袋(Zip-lock)', '橡筋(橡皮圈)', '魔術貼', '雙面膠紙', '封箱膠紙',
+          '氣泡信封', '電池漏液', '遙控器背蓋', '延長線收納盒', '網線(LAN線)', '轉插器(萬能蘇)', '保險絲(Fuse)', '總電掣箱', '水錶', '煤氣錶',
+          '信箱鎖匙', '管業處通告', '升降機維修通知', '樓上裝修聲', '廁所排氣味', '窗台滲水', '牆紙剝落', '地板冷縮熱脹', '塵蟎', '衣魚(書蟲)',
+          '隔夜茶', '滾水蛋', '茶餐廳術語(例:飛砂走奶)', '檸茶篤檸檬', '餐具消毒熱水(洗碗水)', '濕紙巾', '牙籤筒', '胡椒粉樽', '辣油底渣', '豉油碟',
+          '荷葉飯', '臘味煲仔飯焦(飯焦)', '雞蛋仔邊緣脆皮', '菠蘿包脆皮', '蛋撻皮(酥皮/牛油皮)', '魚蛋竹籤', '燒賣魚肉比例', '腸粉甜醬麻醬', '豆腐花黃糖', '涼粉',
+          '龜苓膏', '廿四味回甘', '鹹檸七', '紅豆冰', '鴛鴦(咖啡加奶茶)', '忌廉溝鮮奶', '腐乳通菜', '椒鹽九肚魚', '避風塘炒蟹', '薑蔥霸王雞',
+          '煲湯湯渣', '湯包藥材味', '隔夜餸', '微波爐叮爆蛋', '薯片空氣包(氮氣包裝)', '餅乾受潮(淋咗)', '雪糕融化再結冰', '咖啡拉花', '珍珠奶茶咬唔爛嘅珍珠', '飲管紙套',
+          '外賣餐具加錢', '走塑(環保餐具)', '最低消費', '加一服務費', '搭檯(拼桌)', '限時交檯', '放題漏單', '自助餐回本位', '散水餅人情味', '宵夜罪惡感',
+          '雙重認證(2FA)', '一次性密碼(OTP)', '雲端儲存空間已滿', '系統更新(重新啟動)', '瀏覽器無痕模式', '歷史紀錄(History)', '演算法推薦', '釣魚短訊(Scam SMS)', '太空卡(儲值卡)', '漫遊數據',
+          '公共Wi-Fi 登入頁面', '訊號盲點(死角位)', '藍牙斷線', '充電線接觸不良', '尿袋膨脹', '螢幕保護程式', '深色模式(Dark Mode)', '勿擾模式', '鬧鐘響極唔醒', '語音訊息(Voice Message 60秒)',
+          '群組退群通知', '撤回訊息(收回訊息)', '表情符號(Emoji)誤用', '貼圖包(Sticker)', '朋友圈/IG摯友(Close Friends)', '潛水(只睇唔覆)', '鍵盤戰士', '標題黨', '劇透(Spoiler)', '緩衝中(Loading 轉圈圈)',
+          '404 找不到網頁', '廣告跳過按鈕(Skip Ad)', '免費試用期到期自動扣款', '電子收據', '會員積分到期', '印花卡(差一個印花)', '網上排隊買飛(F5刷新)', '驗證碼揀紅綠燈/斑馬線', '臉部辨識(Face ID)戴口罩失敗', '螢幕時間報告(Screen Time)',
+          '藍光眼鏡', '機械鍵盤聲', '滑鼠滾輪失靈', '桌面雜亂(Full of files)', '未儲存文件當機', '列印機無墨', '掃描器(Scanner)', '投影機對焦', '視像會議背景虛化', '忘記關鏡頭',
+          '打卡機(指紋/拍卡)', '遲到扣錢', '年假(Annual Leave)', '病假紙(醫生紙)', '強積金(MPF)', '稅單(綠色炸彈)', '報稅表', '糧單(Pay Slip)', '雙糧/花紅', '裁員風聲',
+          '辦公室政治', '茶水間八卦', '影印機排隊', '會議室冷氣太凍', '無意義會議', '腦力激盪(Brainstorming)', '死線(Deadline)', '改稿(Final_v2_final)', '客戶要求(無理要求)', '售後服務',
+          '投訴信', '問卷調查', '街頭籌款', '傳銷電話(美容/借貸)', '銀行排隊機飛仔', '支票簿', '入數紙', '印花稅', '租約(生約/死約)', '按金(上期按金)',
+          '差餉及地租', '學生證優惠', '成績表(派成績表日)', '家長日', '補習社廣告', '模擬試(Mock Exam)', '劃花答題紙(MC紙)', '塗改液乾唔切', '原子筆漏墨', '鉛筆芯斷裂',
+          '擦膠碎', '校服改短/改窄', '體育堂(PE堂)', '早會訓話', '罰企/留堂', '手冊簽名', '畢業紀念冊', '謝師宴', '校友會', '兼職(Part-time)',
+          '巴士下層輪椅位', '巴士關愛座(批鬥座)', '落車鐘(撳鐘)', '飛站(巴士唔停站)', '尾班車', '通宵巴士(N車)', '紅Van(紅色小巴)叫落車', '綠Van(綠色小巴)八達通機', '的士交更時間', '的士拒載/揀客',
+          '過海隧道塞車(紅隧/西隧)', '隧道費', '泊車優惠', '抄牌(牛肉乾)', '拖車', '咪錶過時', '停車場閘口八達通無反應', '油價加價', '斑馬線讓行人', '地下行人隧道街頭賣藝',
+          '天橋露宿者', '建築棚架(竹棚)', '地盤圍板', '掘路工程', '臨時交通改道', '港鐵轉車站人潮', '扶手電梯左行右企', '港鐵月台幕門', '機場快綫', '離境大堂',
+          '寄艙行李超重', '手提行李液體限制', '登機證(Boarding Pass)', '航班延誤(Delay)', '轉機時間太短', '酒店Check-in時間', '酒店房卡消磁', '旅遊保險', '外幣兌換店', '退稅單',
+          '景點打卡位', '旅遊巴集合點', '導遊旗仔', '手信(伴手禮)', '露營營釘', '行山徑標高柱', '郊野公園燒烤爐', '碼頭渡輪', '離島一日遊', '維港夜景',
+          '既視感(Deja Vu)', '嘴邊現象(話到口邊唔記得)', '選擇性失憶', '強迫症(門鎖檢查三次)', '潔癖', '斷捨離', '衝動消費', '報復性熬夜', '假期後遺症', '社交電池耗盡',
+          '尬聊(夾硬搵話題)', '氣氛突然安靜', '認錯人打招呼', '撞衫(著同款衫)', '撞名', '表面客套(得閒飲茶)', '人情世故', '禮貌性微笑', '敷衍回覆(嗯、哦、哈哈)', '情緒勒索',
+          '雙重標準', '事後孔明', '墨菲定律(越怕越發生)', '第六感(女人的直覺)', '巧合', '誤會', '刻板印象', '羊群心理(跟風)', '限量版', '盲盒(抽盲盒)',
+          '星座運程', '逆行(水逆)', '犯太歲', '太歲', '求籤', '風水', '招財', '平安', '生日願望(唔講得出口)', '緣分',
+          '偏見', '排隊', '黃牛', '刮刮卡', '幸運', '許願池', '時光膠囊', '懷舊感', '童年陰影', '歲月靜好'
+        ],
+        hard: [
+          '冒牌者症候群', '破窗效應', '蝴蝶效應', '巴納姆效應(星座準確感)', '沉沒成本', '機會成本', '達克效應(越無知越自信)', '旁觀者效應', '吊橋效應', '斯德哥爾摩症候群',
+          '認知失調', '倖存者偏差', '同溫層效應', '資訊繭房', '迴聲室效應', '空巢症候群', '幽靈震動症候群(以為電話震)', '蔡格尼克效應(未完成情結)', '瓦倫達效應(太想贏反而輸)', '從眾效應',
+          '首因效應(第一印象)', '近因效應', '光環效應', '踢貓效應(遷怒他人)', '禁果效應(越禁止越想做)', '路西法效應', '馬太效應(貧者越貧)', '零和博弈', '囚徒困境', '薛定諤的貓',
+          '莫比烏斯環', '存在主義危機', '虛無主義', '完美主義陷阱', '精神內耗', '情緒價值', '社交面具', '邊界感', '安全感', '儀式感',
+          '鬆弛感', '宿命論', '同理心', '潛意識', '集體回憶', '代溝', '文化衝擊(Culture Shock)', '刻舟求劍式思維', '精神勝利法', '阿Q精神',
+          '鞋帶頭膠套(繩花)', '指甲半月痕', '眼球飛蚊症', '冷飲凍親頭(Brain Freeze)', '手腳浸泡起皺紋', '耳鳴', '眼眉跳(左眼跳財)', '鬼壓床(睡眠癱瘓症)', '睡眠呼吸中止症', '睡前肌肉抽動(入睡抽動)',
+          '胃酸倒流', '水土不服', '花粉症', '幽門螺旋菌', '智齒橫生', '蛀牙神經痛', '牙石', '靜電火花', '水垢(水壺底白色物)', '黴菌斑點',
+          '牆身壁癌(批盪剝落)', '地板磚空鼓', '門鉸生鏽聲', '玻璃倒影', '海市蜃樓', '丁達爾效應(耶穌光)', '虹吸現象', '毛細現象', '共鳴現象', '都卜勒效應(救護車聲調變化)',
+          '慣性定律', '離心力', '真空狀態', '絕對零度', '光年', '黑洞', '暗物質', '平流層', '臭氧層破洞', '溫室效應',
+          '厄爾尼諾現象', '石屎森林熱島效應', '酸雨', '霧霾', '梅雨季', '霜降', '潮汐漲退', '赤潮', '藍眼淚', '極光',
+          '鬼拍後尾枕', '執輸行頭慘過敗家', '盲拳打死老師傅', '年晚煎堆人有我有', '床頭打交床尾和', '神仙難救無命客', '食碗面反碗底', '有早知無乞兒', '船頭驚鬼船尾驚賊', '周身刀無張利',
+          '十劃都未有一撇', '牛皮燈籠點極唔明', '泥菩薩過江自身難保', '黃皮樹了哥唔熟唔食', '單眼佬睇老婆一眼睇晒', '賣魚佬洗身無晒腥氣', '非洲和尚乞人憎(黑人僧)', '潮州音樂自己顧自己', '無掩雞籠自出自入', '隔夜油炸鬼無晒火氣',
+          '神台貓屎神憎鬼厭', '水兵對水手(水對水)', '秀才遇著兵有理講不清', '啞子吃黃連有苦自己知', '龐氏騙局', '灰犀牛事件', '黑天鵝事件', '獨角獸企業', '紅海市場', '藍海策略',
+          '飢餓行銷', '口碑行銷', '置入性行銷', '大數據殺熟', '演算法偏見', '知識付費', '共享經濟', '零工經濟(斜槓族)', '通貨膨脹', '滯脹',
+          '泡沫經濟', '負資產', '按揭成數', '壓力測試', '冷靜期條款', '免責聲明', '保密協議(NDA)', '競業禁止條款', '智慧財產權', '版權稅',
+          '專利權', '商標註冊', '空殼公司', '洗黑錢', '內幕交易', '做空(沽空)', '杠桿效應', '複利效應', '避稅天堂', '遣散費',
+          '長期服務金', '代通知金', '試用期', '無薪假', '工傷賠償', '職業倦怠(Burnout)', '玻璃天花板', '內卷(惡性競爭)', '躺平主義', '佛系心態',
+          '情緒勒索者', '時間管理大師', '社交牛逼症', '邊緣人', '莫斯密碼(摩斯電碼)', '盲文(點字)', '甲骨文', '象形文字', '羅馬數字', '二進制代碼',
+          '源代碼', '防火牆', '木馬程式', '勒索軟體', '區塊鏈', '元宇宙', '擴增實境(AR)', '虛擬實境(VR)', '人工智慧幻覺(AI Hallucination)', '深度偽造(Deepfake)',
+          '碳足跡', '碳中和', '可再生能源', '生物降解塑膠', '微塑膠', '基因改造食物', '反式脂肪', '升糖指數(GI值)', '新陳代謝率', '卡路里赤字',
+          '生酮飲食', '間歇性斷食', '褪黑激素', '多巴胺', '血清素', '腎上腺素', '內啡肽', '皮質醇(壓力荷爾蒙)', '安慰劑效應', '反安慰劑效應',
+          '抗藥性', '群體免疫', '潛伏期', '無症狀感染者', '白噪音(White Noise)', '耳蟲效應(腦海不斷重播同一首歌)', '聯覺(Synesthesia,聽見顏色)', '臉盲症', '方向感缺失(路痴)', '閱讀障礙',
+          '深海恐懼症', '巨物恐懼症', '尖端恐懼症', '選擇癱瘓症',
+          '星期一早上八點半嘅金鐘地鐵站月台', '食完麻辣火鍋第二朝早嘅腸胃不適感', '電話剩返百分之一電量但唔記得帶尿袋', '過馬路綠燈最後一秒衝過去嘅緊張感', '落大雨無帶遮企喺便利店門口避雨嘅無奈',
+          '買完股票即刻跌賣完即刻升嘅墨菲定律', '喺茶餐廳叫凍檸茶唔記得講少甜嘅後悔', '凌晨三點瞓唔著喺度思考人生意義嘅狀態', '旅行出發前一晚執極都執唔晒行李嘅焦慮', '打開雪櫃唔記得自己本來想攞咩嘅瞬間',
+          '喺街見到好似識得嘅人但唔敢打招呼嘅尷尬', '群組入面發錯訊息但超過時間撤回唔到嘅絕望', '排隊買限量版波鞋排到自己前面嗰個賣晒', '電腦做緊重要文件無存檔突然藍畫面死機', '喺戲院睇戲隔離位觀眾係咁踢椅背嘅憤怒',
+          '外賣送到嚟發現漏咗最重要嗰盒主食嘅崩潰', '剪完頭髮發現完全唔係自己想要嗰個髮型', '冬天沖熱水涼沖到一半突然無熱水嘅尖叫', '返工遲到衝入升降機剛好見到老細喺入面', '網購等咗兩個禮拜收到貨發現買錯尺碼',
+          '喺寧靜嘅圖書館入面個肚突然咕嚕咕嚕叫', '戴住無線耳機但其實無連到藍牙播咗出聲', '食魚蛋粉咬落去發現粒魚蛋入面係凍嘅', '半夜去廁所腳趾尾撞到櫃腳嘅劇烈痛楚', '假期最後一日夜晚諗起聽日要返工嘅憂鬱',
+          '喺自助餐餐廳食到最後一輪已經飽到上心口', '拆快遞包裹拆到最後發現入面全部係泡泡紙', '考完試對答案發現本來揀啱最後改錯嘅心痛', '喺升降機入面同唔熟嘅鄰居單獨相處嘅沉默', '新買嘅白色波鞋第一日著出街就畀人踩一腳',
+          '開視像會議以為自己熄咗咪其實全場都聽到', '想打噴嚏但去到最關鍵一刻突然縮返入去', '睇懸疑推理小說睇到最後一頁發現被人劇透', '喺超市排隊畀錢永遠揀中行得最慢嗰條隊', '飲珍珠奶茶飲到最後一啖得返冰同幾粒珍珠',
+          '電話跌落床罅隙隻手差一厘米先掂到嘅掙扎', '設定咗五個鬧鐘結果全部喺夢入面撳熄晒', '喺街市買餸阿姐搭多兩條蔥畀你嘅人情味', '颱風八號風球除下後兩個鐘內全港市民趕返工', '新年去拜年畀親戚追問人工同幾時結婚嘅壓力',
+          '飲茶等位等咗一個鐘終於聽到叫自己個號碼', '喺機場行李轉盤等極都唔見自己個行李箱', '用塗改帶改錯字點知條帶斷開卷埋一嚿', '夏天行行下街突然落太陽雨又焗又濕嘅天氣', '喺暗黑環境睇電話螢幕光線太強刺痛對眼',
+          '食完大蒜或者榴槤之後戴返口罩嘅自我折磨', '網上搶演唱會飛轉圈圈轉咗半個鐘顯示已售罄', '記住咗個密碼但輸入三次錯誤搞到戶口被鎖定', '喺冷氣極凍嘅巴士上層瞓著覺凍醒嘅感覺', '聚會散場各自返屋企之後突然覺得好空虛'
+        ]
+      },
+      popculture: {
+        easy: [
+          '無間道', '功夫', '少林足球', '食神', '喜劇之王', '唐伯虎點秋香', '九品芝麻官', '國產凌凌漆', '逃學威龍', '賭神',
+          '賭聖', '家有囍事', '英雄本色', '喋血雙雄', '古惑仔', '頭文字D', '寒戰', '葉問', '九龍城寨之圍城', '毒舌大狀',
+          '飯戲攻心', '明日戰記', '正義迴廊', '破·地獄', '爸爸', '年少日記', '春嬌與志明', '那些年,我們一起追的女孩', '我的少女時代', '不能說的秘密',
+          '周處除三害', '哪吒之魔童鬧海', '流浪地球', '臥虎藏龍', '花樣年華', '重慶森林', '阿飛正傳', '東邪西毒', '倩女幽魂', '殭屍先生',
+          '警察故事', '醉拳', '黃飛鴻', '新紮師妹', '瘦身男女', '孤男寡女', '門徒', '竊聽風雲', '掃毒', '拆彈專家',
+          '鐵達尼號', '阿凡達', '復仇者聯盟', '鐵甲奇俠(Iron Man)', '美國隊長', '蜘蛛俠', '蝙蝠俠', '超人', '小丑(Joker)', '哈利波特',
+          '魔戒', '星球大戰', '侏羅紀公園', '職業特工隊 (Mission Impossible)', '狂野時速(Fast & Furious)', '變形金剛', '加勒比海盜', '007 占士邦', '玩具總動員(Toy Story)', '冰雪奇緣(Frozen)',
+          '獅子王', '美女與野獸', '阿拉丁', '優獸大都會(Zootopia)', '玩轉腦朋友(Inside Out)', '迷你兵團(Minions)', '功夫熊貓', '史力加(Shrek)', '千與千尋', '龍貓',
+          '哈爾移動城堡', '你的名字。', '鈴芽之旅', '鬼滅之刃無限列車篇', '男兒當入樽(THE FIRST SLAM DUNK)', '上流寄生族', '屍殺列車', '奥本海默', 'Barbie 芭比', '沙丘瀚戰(Dune)',
+          '全面啟動(Inception)', '星際啟示錄(Interstellar)', '廿二世紀殺人網絡(Matrix)', '未來戰士(Terminator)', '異形', '大白鯊', 'ET 外星人', '小鬼當家(Home Alone)', '穿Prada的惡魔', 'La La Land(星聲夢裡人)',
+          '魷魚遊戲', '愛的迫降', '黑暗榮耀', '淚之女王', '來自星星的你', '太陽的後裔', '鬼怪', '梨泰院 Class', 'Running Man', '黑白大廚',
+          '單身即地獄', '今際之國的有棲', 'First Love 初戀', '半澤直樹', '孤獨的美食家', '權力遊戲(Game of Thrones)', '怪奇物語(Stranger Things)', '紙房子(Money Heist)', '絕命毒師(Breaking Bad)', '老友記(Friends)',
+          '生活大爆炸(The Big Bang Theory)', '黑鏡(Black Mirror)', '后翼棄兵', '星期三(Wednesday)', '艾蜜莉在巴黎(Emily in Paris)', '尋秦記', '男親女愛', '金枝慾孽', '溏心風暴', '宮心計',
+          '使徒行者', '衝上雲霄', '法證先鋒', '愛·回家之開心速遞', '大時代', '創世紀', '皆大歡喜', '獎門人(超級無敵獎門人)', '全民造星', '膠戰',
+          '中年好聲音', '聲夢傳奇', '東張西望', '還珠格格', '甄嬛傳', '延禧攻略', '慶餘年', '繁花', '爸爸去哪兒', '歌手(我是歌手)',
+          '張國榮', '梅艷芳', '譚詠麟', '張學友', '劉德華', '黎明', '郭富城', '陳奕迅', '容祖兒', '謝霆鋒',
+          '王菲', '鄭秀文', '楊千嬅', '古巨基', '李克勤', '許冠傑', '林子祥', 'Beyond', 'Twins', 'S.H.E',
+          '五月天', '周杰倫', '林俊傑', '蔡依林', '王力宏', '陶喆', '鄧紫棋(G.E.M.)', '張敬軒', '林家謙', '姜濤',
+          '盧瀚霆(Anson Lo)', '呂爵安(Edan)', '陳卓賢(lan)', 'MIRROR', 'ERROR', 'COLLAR', 'MC 張天賦', '洪嘉豪', '陳蕾', '馮允謙',
+          'Tyson Yoshi', 'Dear Jane', 'RubberBand', '農夫', '軟硬天師', 'BLACKPINK', 'BTS(防彈少年團)', 'NewJeans', 'Taylor Swift', 'Michael Jackson',
+          '多啦A夢', '大雄', '靜香', '胖虎', '蠟筆小新', '櫻桃小丸子', '比卡超(皮卡丘)', '寵物小精靈(Pokémon)', '數碼暴龍', '美少女戰士',
+          '百變小櫻', '龍珠(孫悟空)', '海賊王(路飛)', '火影忍者(鳴人)', '死神(Bleach)', '進擊的巨人', '鬼滅之刃', '咒術迴戰', '間諜家家酒(SPY×FAMILY)', '我推的孩子',
+          '葬送的芙莉蓮', '排球少年', '名偵探柯南', '金田一少年之事件簿', '鋼之鍊金術師', '死亡筆記', '新世紀福音戰士(EVA)', '高達(Gundam)', '幪面超人', '鹹蛋超人(超人力霸王)',
+          'Hello Kitty', 'Kuromi', 'Cinnamoroll(玉桂狗)', 'Chiikawa(吉伊卡哇)', 'Labubu', 'Molly', 'LINE FRIENDS(熊大)', '米奇老鼠', '唐老鴨', '小熊維尼',
+          '史迪仔', '海綿寶寶', '湯姆貓與傑利鼠(Tom and Jerry)', '超級瑪利歐(Super Mario)', '薩爾達傳說', 'Minecraft(當個創世神)', '英雄聯盟(LoL)', '王者榮耀', '食雞(PUBG)', '動物森友會',
+          'YouTube', 'Instagram (IG)', 'TikTok(抖音)', 'Facebook (FB)', 'Threads (脆)', '小紅書', 'WhatsApp', 'Telegram', 'Discord', 'Netflix',
+          'Spotify', 'ChatGPT', 'KOL(網紅)', 'YouTuber', 'VTuber', '直播帶貨', '開箱片(Unboxing)', 'Vlog(生活日常片)', 'ASMR(顱內高潮音效)', 'Meme(迷因梗圖)',
+          'GIF 動態圖', 'Hashtag (標籤)', '打卡(Check-in)', 'P圖(修圖濾鏡)', '美顏相機', '盲盒(抽盲盒)', '扭蛋', '夾公仔', '應援燈牌', '手幅',
+          '演唱會山頂位', '握手會', '粉絲見面會(Fan Meeting)', '私生飯', '脫粉', '偶像包袱', '人設崩壞', '食花生(圍觀八卦)', '派膠(做無聊好笑嘅事)', '世一(世界第一)',
+          'OOTD(今日穿搭)', 'Y2K 風格(千禧風)', 'MBTI(16型人格)', 'I人(內向型)', 'E人(外向型)', 'Chill(放鬆寫意)', 'CP(螢幕情侶)', '放閃(晒恩愛)', '佛系', '躺平'
+        ],
+        medium: [
+          '浮誇', '富士山下', '明年今日', 'K歌之王', '單車', '海闊天空', '光輝歲月', '喜歡你', '真的愛你', '追',
+          '風繼續吹', 'Monica', '左右手', '夕陽之歌', '壞女孩', '千千闋歌', '紅日', '愛是永恆', '吻別', '每天愛你多一些',
+          '忘情水', '獨自去偷歡', '對你愛不完', '狂野之城', '終身美麗', '默契', '少女的祈禱', '野孩子', '小城大事', '可惜我是水瓶座',
+          '酷愛', '櫻花樹下', '青春常駐', '俏郎君', '一人之境', '蒙著嘴說愛你', 'Megahit', '記憶棉', '老派約會之必要', '七里香',
+          '晴天', '青花瓷', '告白氣球', '稻香', '雙截棍', '十年', '演員', '小幸運', '泡沫', '光年之外',
+          '天台對決(無間道)', '做人如果無夢想同條鹹魚有咩分別', '我養你啊(喜劇之王)', '其實我係一個演員', '地球好危險快啲返火星', '我要打十個(葉問)', '呢個世界唔係有錢大晒(毒舌大狀)', '秋名山車神', '排水渠過彎', '五連髮夾彎',
+          '如來神掌', '黯然銷魂飯', '撒尿牛丸', '還我漂亮拳', '小強(蟑螂寵物)', '旺財(看門狗)', '至尊寶與紫霞仙子', '月光寶盒(般若波羅蜜)', '愛你一萬年', '鄭伊健浩南哥紋身(過肩龍)',
+          '銅鑼灣只有一個浩南', '賭神朱古力(Feodora)', '賭神摸戒指', '特異功能搓牌', '上海灘賭聖', '達文西(國產凌凌漆)', '攞你命三千', '春嬌救志明乾冰倒馬桶', '志明與春嬌後巷煲煙', '鐵達尼號船頭張開雙臂(You Jump I Jump)',
+          '海洋之心(藍色鑽石項鏈)', '彈指一半人口消失(魁隆/Thanos)', '無限手套(六粒無限寶石)', '黑武士呼吸聲(I am your father)', '光劍(Lightsaber)', '九又四分三月台', '分類帽(霍格華茲)', '魁地奇(金探子)', '去去武器走(Expelliarmus)', '魔戒咕嚕(My Precious)',
+          '全面啟動陀螺(Totem)', '廿二世紀殺人網絡避子彈', '紅色藥丸與藍色藥丸', '侏羅紀公園暴龍追吉普車', 'ET 外星人指尖相觸', '冰雪奇緣 Let It Go 建冰宮', '獅子王舉起辛巴(榮耀石)', '無臉男送金子(千與千尋)', '龍貓等巴士(貓巴士)', '上流寄生族摩斯密碼燈光',
+          '一二三木頭人巨型娃娃(魷魚遊戲)', '椪糖遊戲(雨傘圖案)', '玻璃橋(魷魚遊戲)', '初雪食炸雞飲啤酒(來自星星的你)', '鬼怪心口插劍(孤單又燦爛的神)', '愛的迫降滑翔傘越界', '黑暗榮耀電捲棒', 'Running Man 撕名牌', '黑白大廚蒙眼盲測(安成宰)', '丁蟹效應(秋官效應)',
+          '方展博股票大奇蹟日', '阿旺(戆夫成龍)', '老婆餅(阿旺)', '柴九(人生有幾多個十年)', 'Laughing哥(學警狙擊)', '五個臥底(使徒行者)', 'Triangel 緣份天使公仔(衝上雲霄)', 'Sam 哥飛機頭(吳鎮宇)', 'Cool魔(張智霖)', '常在心(溏心風暴)',
+          '未夠班(溏心風暴金句)', '打小人(愛·回家/香港習俗)', '大小姐龍力蓮(愛·回家)', '超級無敵乒乓波(獎門人)', '辣辣壽司邊個食', '超級無敵大電視(猜詞遊戲)', '還珠格格容嬤嬤扎針', '甄嬛傳一丈紅', '臣妾做不到啊(皇后)', '滴血認親(甄嬛傳)',
+          '延禧攻略魏瓔珞黑蓮花', '半澤直樹加倍奉還 (倍返し)', '孤獨的美食家五郎肚餓特寫', '權力遊戲鐵王座(Iron Throne)', 'Winter is Coming(凜冬將至)', '紅色婚禮(權力遊戲)', '怪奇物語顛倒世界(Upside Down)', '紙房子達利面具(Salvador Dalí)', 'Bella Ciao (紙房子主題曲)', '絕命毒師藍色冰毒',
+          '老友記 Central Perk 橙色梳化', 'How you doin? (Joey 台詞)', '生活大爆炸 Bazinga', '后翼棄兵天花板捉棋幻覺', '星期三暗黑舞步(Wednesday Dance)', 'First Love 宇多田光耳機聽歌', '今際之國紅心七(捉迷藏)', '繁花寶總泡飯', '慶餘年范閒背詩', '康熙來了小S翻白眼',
+          '隨意門(任意門)', '竹蜻蜓', '記憶麵包', '時光機(大雄書桌抽屜)', '豆沙包(多啦A夢最愛)', '動感超人(動感光波)', '露屁屁外星人(蠟筆小新)', '小丸子爺爺友藏心之俳句', '比卡超十萬伏特', '精靈球(寶貝球)',
+          '火箭兵團(既然你誠心誠意地發問了)', '亞古獸進化暴龍獸', '蝴蝶飛(數碼暴龍主題曲)', '代替月亮懲罰你(美少女戰士)', '隱藏著黑暗力量的鑰匙(百變小櫻)', '超級撒亞人變身(金髮)', '龜波氣功', '元氣彈', '集齊七粒龍珠召喚神龍', '我要成為海賊王',
+          '橡膠槍亂打(路飛)', '影分身之術(鳴人)', '螺旋丸', '寫輪眼', '調查兵團自由之翼披風', '獻出心臟(進擊的巨人)', '水之呼吸壹之型(鬼滅之刃)', '禰豆子咬竹筒', '領域展開(五條悟)', '無量空處',
+          '安妮亞顏藝(呵)', '真相只有一個(柯南)', '蝴蝶結變聲器', '麻醉針射毛利小五郎', '賭上爺爺的名義(金田一)', '等價交換原則(鋼之鍊金術師)', '夜神月食薯片寫名字(死亡筆記)', 'L蹲坐姿勢食甜品', 'EVA 暴走狀態', '男兒當入樽湘北對山王最後一秒',
+          '教練我想打籃球(三井壽)', '排球少年怪物快攻', 'Chiikawa 討伐棒', '烏薩奇(Usagi 呀哈怪叫)', '超級瑪利歐食無敵星', '薩爾達傳說大師之劍', 'Minecraft 苦力怕(Creeper 爆炸)', '食雞空投箱', '動物森友會狸克還房貸', '俄羅斯方塊長條消除(Tetris)',
+          '叱咤樂壇我最喜愛的歌曲', '紅館四面台', '紅館三面台', '啟德主場館演唱會', '山頂位(紅館最高排)', '握手位(台邊第一排)', 'Encore(安可/返場)', '咪高峰無聲(炒車/音響故障)', '走音(音準失誤)', '咪嘴(假唱/對嘴)',
+          '海豚音', '轉音(R&B 技巧)', 'A Cappella(無伴奏合唱)', 'Mashup(串燒混音)', 'Cover(翻唱)', 'Demo (樣本唱片)', '派台歌', '冠軍歌(四台冠軍歌)', '金曲金獎', '奥斯卡小金人',
+          '康城影展金棕櫚獎', '格林美獎(Grammy Awards)', '金馬獎', '香港電影金像獎', '紅地氈(Red Carpet)', '狗仔隊(Paparazzi)', '頭條新聞(娛樂版頭條)', '雪藏(藝人被冷凍)', '解約風波', '練習生(K-Pop 訓練生)',
+          '出道舞台(Debut Stage)', '打歌節目(音樂銀行/人氣歌謠)', '中心位(C位)', '忙內(隊伍年紀最小成員)', '團魂', '應援棒(手燈/Lightstick)', '應援色', '站姐(追星攝影師)', '機場送機/接機', '黃牛黨(炒飛)',
+          '實名制購票', '優先訂票(信用卡預售)', '彩蛋(片尾彩蛋/Post-credits)', '番外篇(Spin-off)', '前傳(Prequel)', '重啟版(Reboot)', '真人版改編(Live Action)', '爛番茄指數(Rotten Tomatoes)', '票房毒藥', '賀歲片',
+          'Rickroll (Never Gonna Give You Up 惡搞)', 'Nyan Cat(彩虹貓)', 'Doge 柴犬迷因', 'Pepe 悲傷青蛙', '黑人問號臉', '地獄梗(Dark Humor)', '洗腦神曲', '鬼畜影片(音MAD)', '二創(二次創作)', 'Cosplay(角色扮演)',
+          '同人誌', '盲盒隱藏款(Secret)', 'Pop Mart 泡泡瑪特', 'BE@RBRICK 積木熊', 'KAWS 公仔(XX眼)', 'Supreme 紅白磚頭', 'Balenciaga 巴黎世家垃圾袋', 'Crocs 洞洞鞋(配鞋扣)', 'Stanley 保溫杯熱潮', 'Jellycat 公仔',
+          '富士菲林相機(Fujifilm X100VI)', 'CCD 復古數碼相機', '黑膠唱片機(Vinyl)', 'Switch 健身環(Ring Fit)', 'PS5 路由器造型梗', 'Steam 特賣會(G胖微笑)', '課金抽卡(SSR 保底)', '歐皇與非酋(運氣好與運氣差)', '雲玩家(只睇片唔打機)', '速通(Speedrun)',
+          '劇透警告(Spoiler Alert)', '破防(心理防線崩潰)', '社死(社會性死亡)', 'PUA(精神控制)', '情緒勒索', '直男審美', '綠茶婊', '工具人(兵仔)', '海王(時間管理大師)', '暈船(單方面動心)',
+          '下頭(瞬間失去好感)', '上頭(極度沉迷)', '種草(被推薦想買)', '拔草(打消購買念頭)', '平替(平價替代品)', '智商稅', '真香定律(王境澤)', '吃瓜群眾', '塌房(偶像爆出醜聞)', '文藝復興(舊潮流翻紅)'
+        ],
+        hard: [
+          '蒙太奇(Montage)', '一鏡到底(Long Take)', '希區柯克變焦(Dolly Zoom/暈眩鏡頭)', '打破第四面牆(Breaking the Fourth Wall)', '麥高芬(MacGuffin,推動劇情的物件)', '契訶夫之槍(前期伏筆後期必用)', '機械降神(Deus Ex Machina,強行解圍)', '不可靠敘事者(Unreliable Narrator)', '羅生門式敘事(多角度矛盾回憶)', '倒敘法(Flashback)',
+          '插敘法', '留白式結局(開放式結局)', '反高潮(Anti-climax)', '黑色幽默(Black Comedy)', '邪典電影(Cult Film)', 'B級片(低成本類型片)', '偽紀錄片(Mockumentary)', '公路電影(Road Movie)', '賽博龐克(Cyberpunk,高科技低生活)', '蒸氣龐克(Steampunk)',
+          '克蘇魯神話(不可名狀恐懼)', '楚門的世界效應(被監視感)', '恐怖谷理論(Uncanny Valley)', '跳躍驚嚇(Jump Scare)', '心理驚悚(Psychological Thriller)', '大逃殺類型(Battle Royale)', '無限流(時間循環/輪迴)', '平行宇宙(Multiverse)', '蝴蝶效應結局', '导演剪輯版(Director\'s Cut)',
+          '綠幕特效(Chroma Key)', '動作捕捉技術(Motion Capture)', '定格動畫(Stop Motion)', '擬音師(Foley Artist,製造電影音效)', '威亞(吊威亞/鋼絲特技)', '替身演員(Stunt Double)', '跑龍套(臨記/群眾演員)', 'NG 鏡頭(Outtakes)', '威爾海姆尖叫 (Wilhelm Scream,經典音效)', '變形金剛音效(Transformer Sound)',
+          '全面啟動低音號角(BRAAAM 音效)', '王家衛抽格鏡頭(Step-printing)', '吳宇森白鴿慢動作', '昆汀塔倫天奴足部特寫', '基斯杜化路蘭時間線交錯', '韋斯安德遜對稱構圖(Wes Anderson)', '杜琪峯站位美學(槍火)', '周星馳無厘頭解構', '宮崎駿反戰與飛行元素', '新海誠雲層光影與電車',
+          '絕對音感(Perfect Pitch)', '相對音感', '五聲音階(中國風常用)', '十二平均律', '切分音(Syncopation)', '副歌(Chorus)', '橋段(Bridge,C段)', '前奏(Intro)與尾奏(Outro)', '變調夾(Capo)', '效果器(Guitar Pedal)',
+          '自動調音(Auto-Tune,電音人聲)', '採樣(Sampling,取樣舊歌)', '取樣清權(Sample Clearance)', '概念專輯(Concept Album)', '隱藏曲目(Hidden Track, CD 尾段)', '黑膠唱片B面(B-Side)', '獨立音樂(Indie Music)', '後搖滾(Post-Rock, 純音樂無歌詞)', 'City Pop (80年代日本都市流行曲)', 'Vaporwave(蒸氣波音樂)',
+          'Lo-Fi Hip Hop (讀書溫習背景音樂)', 'K-Pop 刀群舞', '殺馬特視覺系(Visual Kei)', '博卡拉(Vocaloid, 初音未來合成聲)', '詞曲包辦(唱作人)', '填詞人押韻(廣東歌協音/唔啱音)', '黃偉文與林夕(兩個偉文)', '顧嘉煇與黃霑(煇黃組合)', '坂本龍一(聖誕快樂勞倫斯先生)', '久石譲(吉卜力御用配樂)',
+          'Hans Zimmer(漢斯季默史詩配樂)', 'John Williams(星球大戰/哈利波特配樂)', '披頭四過馬路封面(Abbey Road)', 'Nirvana 嬰兒游水封面(Nevermind)', 'Pink Floyd 三稜鏡折射封面', '皇后樂隊波希米亞狂想曲(Bohemian Rhapsody)', 'Michael Jackson 月球漫步(Moonwalk)', 'Michael Jackson 45度傾斜舞步', '27歲俱樂部(27 Club, 27歲離世巨星)', '伍德斯托克音樂節(Woodstock)',
+          '科切拉音樂節(Coachella)', '富士搖滾音樂祭(Fuji Rock)', '紅白歌唱大賽', '格林美四大通類獎項', '超級碗中場秀(Super Bowl Halftime Show)', '告示牌百大單曲榜(Billboard Hot 100)', '白金唱片銷量認證', '一曲成名歌手(One-Hit Wonder)', '假唱風波(對嘴穿幫)', '耳返故障(In-Ear Monitor 聽唔到伴奏)',
+          '傲嬌(Tsundere)', '病嬌(Yandere)', '天然呆(Tennen)', '腹黑(表面溫柔內心陰險)', '中二病(妄想自己有超能力)', '宅男/御宅族(Otaku)', '聖地巡禮(去動漫真實取景地打卡)', '痛車(車身貼滿動漫角色)', '手辦(PVC 模型公仔)', '景品(夾公仔機專用公仔)',
+          '高達模型素組(不塗裝直接拼砌)', '水貼紙(模型專用貼紙)', '聲優梗(同一配音員角色串戲)', '作畫崩壞(動畫畫面變形走樣)', '經費燃燒(打鬥場面極致流暢)', '回憶殺(打鬥途中突然播長篇回憶)', '主角光環(點打都唔會死)', '便當(角色領便當/死亡)', '立Flag(講完句嘢好快出事)', '萬惡之源(一切惡搞嘅起點)',
+          '神作畫(神回)', '胃痛番(劇情虐心睇到胃痛)', '泡麵番(每集得三分鐘嘅短動畫)', '異世界轉生(被貨車撞死穿越)', '龍傲天(主角開局已經無敵)', '克蘇魯跑團(TRPG 擲骰仔)', '魂系遊戲(Dark Souls 高難度受苦)', '開放世界(Open World 自由探索)', '空氣牆(遊戲地圖隱形邊界)', '穿模(遊戲角色身體穿過牆壁)',
+          'NPC(非玩家控制角色)', 'Boss 戰第二形態(變身回滿血)', '存檔點(Save Point)', '即時存檔讀檔(S/L大法)', '金手指(遊戲作弊碼)', 'Konami 秘技(上上下下左右左右BA)', '八位元像素風(8-Bit Pixel Art)', '電子寵物機(他媽哥池 Tamagotchi)', '紅白機吹卡帶(吹走灰塵)', 'Game Boy 連線對戰線',
+          '街機搖桿搓招(昇龍拳指令)', '跳舞機(DDR 踩箭咀)', '頭文字D 街機入彎擦膠(轉軚盤)', '薩爾達傳說呀哈哈(克洛格果實)', 'Minecraft 挖礦直接向下挖(大忌)', 'Among Us 內鬼鑽通風管(Vent)', '寵物小精靈閃光版(異色版 Shiny)', 'EVA 人類補完計劃', '鋼之鍊金術師大哥哥(合成獸陰影)', '進擊的巨人艾倫發動地鳴',
+          '曼德拉效應(集體記憶錯誤)', '史翠珊效應(越想隱瞞越多人知)', '古德溫法則(網上爭論最終扯到納粹)', '波愛定律(分唔出係真心定反串)', '4chan 匿名討論區', 'Reddit 鄉民文化', '連登(LIHKG)腦魔/連豬', '高登(HKGolden) 小丑神', '維基百科編輯戰', '網民起底(人肉搜索/Doxxing)',
+          '取消文化(Cancel Culture)', '政治正確(Political Correctness)', '覺醒文化(Woke Culture)', '回力鏢(自己講過嘅嘢打臉自己)', '大型翻車現場', '公關災難(PR Disaster)', '炎上(網上集體圍攻批評)', '帶風向(水軍操控輿論)', '釣魚文(故意引戰嘅帖文)', '伸手黨(唔做功課直接問人攞資料)',
+          '白嫖黨(只用免費資源唔肯付費)', '檸檬精(酸葡萄心理嫉妒人)', '凡爾賽文學(低調炫富)', '廢話文學(聽君一席話如聽一席話)', '發瘋文學(情緒崩潰長篇大論)', '賽博朋克佛祖(電子木魚積功德)', '電子榨菜(食飯必睇嘅下飯片)', '多巴胺穿搭(高飽和度鮮豔顏色)', '美拉德穿搭(啡色系秋冬季穿搭)', '老錢風(Old Money 低調奢華)',
+          '廢土風(末日殘破穿搭)', '谷子經濟(買動漫周邊商品)', '吧唧(動漫金屬徽章 Badge)', '痛包(透明袋裝滿動漫徽章)', '娃衣(幫公仔換衫)', '飯圈文化(粉絲集資打榜)', '唯粉與團粉', 'CP粉(幻想兩位藝人一對)', '黑粉(Anti-fan 專門抹黑)', '私生飯跟車(追蹤藝人私生活)',
+          '代拍(專門影藝人相賣錢)', '路透圖(劇組拍攝現場偷拍相)', '定妝照', '番位之爭(海報演員名字排序)', '加戲咖(配角戲份多過主角)', '帶資進組(自己出錢投資換角色)', '數字小姐(演戲唔背台詞只唸一二三四)', '摳圖演戲(人唔到現場靠後期合成)', '流量明星(有話題無演技)', '老戲骨(演技精湛資深演員)',
+          '維他奶「鄉情」廣告(朱自清背影)', '鐵達時「不在乎天長地久只在乎曾經擁有」', '益力多「你今日飲咗未」', '黑人牙膏經典廣告歌', '魚肝油丸廣告(細路仔食到舔舔脷)', '保濟丸廣告', '黃道益活絡油廣告', '四洲紫菜廣告', '陽光檸檬茶如陽光伴我(鄭伊健/張柏芝)', '八達通嘟一聲經典廣告',
+          '地鐵「唔好做低頭族」廣告', '魚蛋檔「無魚蛋」廣告(麥兜)', '麥兜「紙包雞」點餐', '麥兜「火雞」聖誕大餐(食到第二年)', '麥兜「搶包山」', '老夫子與大番薯', '十三點(香港經典少女漫畫)', '風雲(步驚雲與聶風)', '中華英雄(華英雄天煞孤星)', '龍虎門(王小虎降龍十八腿)',
+          '古惑仔漫畫原著(牛佬)', 'Yes! Card(閃卡/抽卡機)', 'Yes! 校花校草選舉', '閃電傳真機', '至NET小人類', '放學ICU', '430穿梭機', '歡樂今宵(EYT)', '城市論壇(維園阿伯)', '六合彩攪珠直播(夏春秋/蔡國威)',
+          '魚樂無窮(深夜電視播魚缸)', '電視台收台雪花畫面(彩色測試圖)', '錄影帶租賃店(VHS 錄影帶)', 'VCD 碟片刮花跳格(起格)', 'MP3 播放器(容量得 128MB)', 'iPod Classic 轉盤(Click Wheel)', 'Nokia 3310貪食蛇(跌落地唔會爛)', '摺機(揭蓋手機)', 'ICQ 經典「Uh-oh!」訊息聲', 'MSN 震動視窗(Nudge)',
+          'Xanga 網誌時代', 'Yahoo 知識+(懸賞點數)', 'Foobar2000 播歌軟件', 'BT下載種子(Seed)', 'WinRAR 永遠免費試用期結束視窗', '小畫家(MS Paint)畫畫', '踩地雷(Windows 經典小遊戲)', '新接龍紙牌彈跳動畫', '萬字夾助手(Office Clippy)', '史丹利杯(Stanley Cup)與冰球文化',
+          '無間道天台上面劉德華對梁朝偉講我想做好人', '喜劇之王入面尹天仇對住柳飄飄大叫我養你啊', '少林足球入面周星馳講做人如果無夢想同條鹹魚有咩分別', '食神入面薛家燕食完黯然銷魂飯喺度碌地流眼淚', '賭神高進食住朱古力摸住隻玉戒指準備晒冷',
+          '頭文字D拓海用AE86溝渠過彎贏咗架GTR', '鐵達尼號船頭傑克從後抱住露絲張開雙臂吹海風', '復仇者聯盟終局之戰魁隆戴住無限手套彈一下手指', '哈利波特九又四分三月台推住行李車衝入幅牆度', '千與千尋入面父母因為貪食變成豬嚇到千尋喊',
+          '龍貓夜晚喺巴士站頭頂塊荷葉等貓巴士埋站', '多啦A夢從百寶袋入面拎出隨意門去任何地方', '蠟筆小新除低條褲跳露屁屁外星人舞激嬲美冴', '美少女戰士變身之後講我要代替月亮懲罰你', '名偵探柯南用蝴蝶結變聲器躲喺毛利小五郎後面破案',
+          '男兒當入樽櫻木花道最後一秒接住流川楓傳球絕殺', '進擊的巨人調查兵團用立體機動裝置飛上城牆斬巨人', '鬼滅之刃炭治郎背住裝住妹妹禰豆子嘅木箱周圍走', '咒術迴戰五條悟除低眼罩使出領域展開無量空處', '間諜家家酒安妮亞讀心之後露出超級嫌棄嘅微笑',
+          '魷魚遊戲一二三木頭人巨型娃娃轉頭掃描郁緊嘅人', '來自星星的你千頌伊喺落初雪嘅時候食炸雞飲啤酒', 'Running Man 金鐘國一出場所有人驚到即刻逃跑', '半澤直樹指住對手大叫人若犯我我必加倍奉還', '大時代丁蟹喺股市大跌嗰陣將幾個仔掟落街',
+          '獎門人遊戲入面嘉賓食中超級無敵辣辣壽司噴火', '甄嬛傳皇后娘娘激動大叫臣妾做不到啊', '還珠格格容嬤嬤喺黑房入面拎住支針扎紫薇', '權力遊戲所有家族爭奪由千把劍鑄成嘅鐵王座', '絕命毒師化學老師喺荒漠露營車入面煮藍色晶體',
+          '老友記六個主角日日坐喺咖啡店張橙色梳化傾偈', '星期三喺舞會上面面無表情跳出詭異經典舞步', '陳奕迅唱浮誇唱到最後飆出超級震撼嘅高音', 'Michael Jackson 戴住白手套向後滑步跳 Moonwalk', '張國榮喺演唱會著住紅色高跟鞋唱熱辣辣舞曲',
+          'Beyond 黃家駒拎住支電結他唱出原諒我一生不羈放縱愛自由', '周杰倫喺演唱會一邊彈鋼琴一邊含糊咁唱雙截棍', 'K歌之王唱到最後發現全場無一個人明白自己心聲', '紅館演唱會完場之後全場觀眾齊聲大叫 Encore 唔肯走', '買演唱會門票對住電腦螢幕瘋狂撳F5刷新網頁',
+          '睇戲睇到最緊張關頭隔離位朋友突然劇透結局', '抽盲盒抽咗十幾盒都抽唔中自己最想要嗰隻隱藏款', '追星族喺機場離境大堂舉住燈牌送偶像機', '打機打到最後一關 Boss 殘血點知自己無晒補血藥', '用 Nokia 3310玩貪食蛇條蛇長到成個螢幕都係',
+          '昔日玩 ICQ 收到訊息發出經典 Uh-oh聲響', '玩 MSN 對方唔覆機狂撳震動視窗震到個框搖晒', '麥兜去茶餐廳叫紙包雞結果夥計答無紙包雞得雞包紙', '睇劇睇到凌晨四點同自己講睇埋呢一集就去瞓覺', '喺社交平台發完限時動態每隔五分鐘就睇下邊個睇過'
+        ]
+      },
+      idiom: {
+        easy: [
+          '畫蛇添足', '對牛彈琴', '井底之蛙', '守株待兔', '亡羊補牢', '狐假虎威', '雞飛狗跳', '九牛一毛', '盲人摸象', '指鹿為馬',
+          '如魚得水', '龍飛鳳舞', '馬到功成', '一馬當先', '萬馬奔騰', '虎頭蛇尾', '畫龍點睛', '鶴立雞群', '烏合之眾', '呆若木雞',
+          '鼠目寸光', '膽小如鼠', '力大如牛', '生龍活虎', '車水馬龍', '鳥語花香', '風和日麗', '傾盆大雨', '電閃雷鳴', '冰天雪地',
+          '春暖花開', '秋高氣爽', '山清水秀', '人山人海', '水落石出', '火上加油', '雪中送炭', '錦上添花', '落井下石', '海底撈針',
+          '順水推舟', '逆水行舟', '風平浪靜', '驚濤駭浪', '雨過天青', '晴天霹靂', '星羅棋布', '日月如梭', '光陰似箭', '海枯石爛',
+          '一心一意', '三心二意', '五花八門', '七上八下', '十全十美', '百發百中', '千變萬化', '萬無一失', '一舉兩得', '一箭雙鵰',
+          '一石二鳥', '一刀兩斷', '一目了然', '一知半解', '一模一樣', '一乾二淨', '一貧如洗', '一帆風順', '一鳴驚人', '一落千丈',
+          '三頭六臂', '三言兩語', '三長兩短', '三五成群', '四面八方', '四腳朝天', '四通八達', '五顏六色', '五光十色', '五體投地',
+          '六神無主', '七嘴八舌', '七手八腳', '七零八落', '八仙過海', '九死一生', '十拿九穩', '百依百順', '千軍萬馬', '千奇百怪',
+          '千辛萬苦', '千真萬確', '萬眾一心', '萬紫千紅', '獨一無二', '雙管齊下', '接二連三', '朝三暮四', '丟三落四', '顛三倒四',
+          '目瞪口呆', '張口結舌', '啞口無言', '異口同聲', '口是心非', '心直口快', '病從口入', '禍從口出', '眉飛色舞', '眉開眼笑',
+          '愁眉苦臉', '擠眉弄眼', '眼明手快', '手忙腳亂', '手舞足蹈', '手足無措', '束手無策', '得心應手', '愛不釋手', '拍案叫絕',
+          '垂頭喪氣', '昂首闊步', '東張西望', '左顧右盼', '交頭接耳', '指手畫腳', '畫餅充饑', '望梅止渴', '掩耳盜鈴', '自相矛盾',
+          '削足適履', '拔苗助長', '坐井觀天', '走馬看花', '隨波逐流', '落荒而逃', '抱頭鼠竄', '掩面而泣', '捧腹大笑', '哈哈大笑',
+          '哭笑不得', '破涕為笑', '咬牙切齒', '面紅耳赤', '汗流浹背', '頭昏腦脹', '無精打采', '精神抖擞', '聚精會神', '全神貫注',
+          '喜出望外', '興高采烈', '樂極生悲', '悲喜交集', '大驚小怪', '驚慌失措', '提心吊膽', '心驚膽戰', '毛骨悚然', '心花怒放',
+          '心滿意足', '心平氣和', '氣急敗壞', '怒氣沖沖', '火冒三丈', '暴跳如雷', '忍氣吞聲', '委曲求全', '後悔莫及', '問心無愧',
+          '光明正大', '鬼鬼祟祟', '偷偷摸摸', '堂堂正正', '誠心誠意', '虛情假意', '見利忘義', '忘恩負義', '知恩圖報', '助人為樂',
+          '情同手足', '青梅竹馬', '兩小無猜', '一見鍾情', '白頭偕老', '門當戶對', '不歡而散', '反目成仇', '針鋒相對', '水火不容',
+          '勢不兩立', '和睦共處', '相敬如賓', '舉案齊眉', '尊師重道', '飲水思源', '廢寢忘餐', '夜以繼日', '通宵達旦', '懸梁刺股',
+          '鑿壁偷光', '囊螢映雪', '水滴石穿', '鐵杵磨針', '半途而廢', '功虧一簣', '有始無終', '有始有終', '堅持不懈', '持之以恆',
+          '精益求精', '一絲不苟', '馬馬虎虎', '粗心大意', '小心翼翼', '謹言慎行', '三思而行', '當機立斷', '猶豫不決', '優柔寡斷',
+          '急功近利', '腳踏實地', '好高驚遠', '異想天開', '白日做夢', '痴人說夢', '天馬行空', '胡思亂想', '胡言亂語', '自言自語',
+          '喋喋不休', '滔滔不絕', '出口成章', '妙語連珠', '才高八斗', '學富五車', '博學多才', '胸有成竹', '成竹在胸', '運籌帷幄',
+          '決勝千里', '事半功倍', '事倍功半', '勞而無功', '徒勞無功', '大功告成', '家喻戶曉', '眾所周知', '寂寂無聞', '舉世聞名',
+          '名副其實', '名不虛傳', '浪得虛名', '華而不實', '表裡不一', '貨真價實', '物美價廉', '價廉物美', '琳瑯滿目', '應有盡有',
+          '一應俱全', '供不應求', '門庭若市', '門可羅雀', '水洩不通', '空無一人', '鴉雀無聲', '震耳欲聾', '聲東擊西', '調虎離山',
+          '金蟬脫殼', '暗度陳倉', '草木皆兵', '四面楚歌', '背水一戰', '破釜沉舟', '絕處逢生', '死裡逃生', '轉危為安', '化險為夷',
+          '因禍得福', '塞翁失馬', '弄巧成拙', '適得其反', '自食其果', '自作自受', '咎由自取', '無可奈何', '無能為力', '力不從心',
+          '得不償失', '因小失大', '本末倒置', '雪上加霜', '屋漏偏逢連夜雨', '一寸光陰一寸金'
+        ],
+        medium: [
+          '臥薪嘗膽', '負荊請罪', '完璧歸趙', '紙上談兵', '毛遂自薦', '圖窮匕見', '三顧草廬', '樂不思蜀', '七步成詩', '江郎才盡',
+          '洛陽紙貴', '程門立雪', '孔融讓梨', '司馬光砸缸', '曹沖稱象', '聞雞起舞', '投筆從戎', '班門弄斧', '東施效顰', '邯鄲學步',
+          '葉公好龍', '杞人憂天', '濫竽充數', '南轅北轍', '買櫝還珠', '鄭人買履', '刻舟求劍', '黔驢技窮', '精衛填海', '愚公移山',
+          '夸父追日', '女媧補天', '嫦娥奔月', '吳剛伐桂', '杯弓蛇影', '風聲鶴唳', '投鞭斷流', '枕戈待旦', '退避三舍', '一鼓作氣',
+          '老馬識途', '狡兔三窟', '兔死狗烹', '鳥盡弓藏', '請君入甕', '口蜜腹劍', '笑裡藏刀', '指桑罵槐', '逼上梁山', '單刀赴會',
+          '鷸蚌相爭', '螳螂捕蟬', '井蛙語海', '飛蛾撲火', '作繭自縛', '金蟬脫殼', '蝗蟲過境', '蜻蜓點水', '蛛絲馬跡', '噤若寒蟬',
+          '蝸牛角上', '蠶食鯨吞', '狼吞虎嚥', '虎視眈眈', '龍潭虎穴', '如虎添翼', '騎虎難下', '調虎離山', '養虎為患', '三人成虎',
+          '杯水車薪', '釜底抽薪', '抱薪救火', '隔岸觀火', '洞若觀火', '飛來橫禍', '火中取栗', '水火無情', '滴水不漏', '水漲船高',
+          '鏡花水月', '水中撈月', '海市蜃樓', '曇花一現', '雨後春筍', '枯木逢春', '落葉歸根', '風吹草動', '草木皆兵', '披星戴月',
+          '星移斗轉', '天翻地覆', '地動山搖', '山窮水盡', '柳暗花明', '峰迴路轉', '世外桃源', '人間仙境', '不毛之地', '銅牆鐵壁',
+          '瞠目結舌', '目不轉睛', '眼花繚亂', '望穿秋水', '望眼欲穿', '刮目相看', '側目而視', '掩目捕雀', '耳濡目染', '耳目一新',
+          '震耳欲聾', '充耳不聞', '洗耳恭聽', '俯首帖耳', '交頭接耳', '口若懸河', '唇槍舌劍', '七竅生煙', '咬文嚼字', '吞吞吐吐',
+          '支支吾吾', '結結巴巴', '鴉雀無聲', '噤若寒蟬', '毛手毛腳', '大打出手', '手足情深', '袖手旁觀', '拍手稱快', '摩拳擦掌',
+          '躍躍欲試', '按兵不動', '蓄勢待發', '雷厲風行', '風馳電掣', '健步如飛', '步履蹣跚', '舉步維艱', '裹足不前', '踟躕不前',
+          '徘徊不前', '望而卻步', '揚長而去', '拂袖而去', '不辭而別', '悄無聲息', '鬼哭神嚎', '聲嘶力竭', '痛哭流涕', '嚎啕大哭',
+          '忐忑不安', '坐立不安', '寢食難安', '心猿意馬', '心不在焉', '魂不守舍', '失魂落魄', '灰心喪氣', '萬念俱灰', '心灰意冷',
+          '痛不欲生', '肝腸寸斷', '心如刀割', '咬牙切齒', '怒髮衝冠', '切齒痛恨', '深惡痛絕', '嫉惡如仇', '義憤填膺', '大義凜然',
+          '視死如歸', '臨危不懼', '鎮定自若', '泰然自若', '處變不驚', '胸襟開闊', '光明磊落', '襟懷坦白', '兩袖清風', '一塵不染',
+          '潔身自愛', '出淤泥而不染', '見異思遷', '朝秦暮楚', '反覆無常', '善變多端', '表裡如一', '言行一致', '自欺欺人', '掩耳盜鈴',
+          '自作聰明', '弄巧成拙', '自以為是', '目中無人', '盛氣凌人', '驕兵必敗', '謙虛謹慎', '不恥下問', '虛懷若谷', '大智若愚',
+          '未雨綢繆', '防患未然', '居安思危', '臨渴掘井', '江心補漏', '兵貴神速', '出奇制勝', '出其不意', '攻其不備', '先發制人',
+          '後發制人', '以逸待勞', '以柔克剛', '四兩撥千斤', '借刀殺人', '順手牽羊', '趁火打劫', '渾水摸魚', '李代桃僵', '偷天換日',
+          '移花接木', '張冠李戴', '指鹿為馬', '顛倒黑白', '混淆視聽', '無中生有', '小題大做', '大驚小怪', '吹毛求疵', '雞蛋裡挑骨頭',
+          '得寸進尺', '貪得無厭', '人心不足蛇吞象', '過河拆橋', '卸磨殺驢', '恩將仇報', '以德報怨', '寬宏大量', '網開一面', '手下留情',
+          '刀下留人', '千鈞一髮', '迫在眉睫', '燃眉之急', '十萬火急', '刻不容緩', '當務之急', '釜底遊魚', '危在旦夕', '朝不保夕',
+          '陽春白雪', '下里巴人', '高山流水', '餘音繞梁', '五音不全', '對牛彈琴', '入木三分', '筆走龍蛇', '妙筆生花', '畫龍點睛',
+          '栩栩如生', '維妙維肖', '鬼斧神工', '巧奪天工', '別具匠心', '獨樹一幟', '標新立異', '推陳出新', '陳腔濫調', '老生常談',
+          '拾人牙慧', '鸚鵡學舌', '人云亦云', '亦步亦趨', '蕭規曹隨', '墨守成規', '故步自封', '井底之蛙', '坐吃山空', '錦衣玉食',
+          '粗茶淡飯', '節衣縮食', '省吃儉用', '揮金如土', '一擲千金', '捉襟見肘', '囊中羞澀', '身無分文', '家徒四壁', '門可羅雀',
+          '門庭若市', '車水馬龍', '水洩不通', '比肩繼踵', '摩肩接踵', '萬人空巷', '一葉知秋', '見微知著', '防微杜漸', '一失足成千古恨'
+        ],
+        hard: [
+          '炙手可熱', '洛陽紙貴(另類典故:左思三都賦)', '邯鄲學步(另類:壽陵餘子)', '瓜田李下', '青梅煮酒', '圖窮匕見(荊軻刺秦)', '越俎代庖', '庖丁解牛', '莊周夢蝶', '朝菌不知晦朔',
+          '夏蟲不可語冰', '井蛙不可以語於海', '運斤成風', '輪扁斷輪', '呆若木雞(莊子鬥雞典故)', '相濡以沫', '相忘於江湖', '螳臂當車', '朝三暮四(狙公賦芋)', '葉公好龍(另類:子張見魯哀公)',
+          '疑鄰盜斧', '宋人資章甫', '曾參殺人', '三人成虎(龐蔥與魏王)', '百步穿楊(養由基)', '驚弓之鳥(更贏虛發)', '畫蛇添足(楚人賜酒)', '狐假虎威(江乙對楚宣王)', '南橘北枳', '晏子使楚',
+          '二桃殺三士', '一字千金(呂不韋)', '奇貨可居', '焚書坑儒', '指鹿為馬(趙高)', '約法三章', '胯下之辱(韓信)', '多多益善', '成也蕭何敗也蕭何', '明修棧道暗渡陳倉',
+          '四面楚歌(項羽)', '霸王別姬', '無顏見江東父老', '投筆從戎(班超)', '馬革裹屍(馬援)', '畫餅充饑(盧毓)', '望梅止渴(曹操)', '司馬昭之心路人皆知', '樂不思蜀(劉禪)', '聞雞起舞(祖逖)',
+          '空穴來風(原意:有根據才引來傳言)', '差強人意(原意:尚算令人滿意)', '文不加點(原意:寫文章一氣呵成唔使修改)', '首當其衝(原意:最先受到攻擊或災難)', '不刊之論(原意:不可更改嘅精闢言論)', '七月流火(原意:天氣轉涼)', '美輪美奐(原意:形容房屋高大華麗)', '罄竹難書(原意:罪行多到寫唔晒)', '炙手可熱(原意:權勢極盛使人不敢靠近)', '明日黃花(原意:過時嘅事物)',
+          '曾幾何時(原意:時間過去無幾耐)', '登堂入室(原意:學問或技藝達到高深境界)', '目無全牛(原意:技藝純熟)', '鬼斧神工(形容自然或人工極精巧)', '具體而微(內容大致具備但規模較小)', '下里巴人(通俗文藝作品)', '陽春白雪(高雅文藝作品)', '三人成虎(謠言重複多次令人信以為真)', '罪不容誅(罪大惡極連死都唔足以抵罪)', '安土重遷(留戀故土唔肯輕易搬遷)',
+          '耿耿於懷(心事重重放唔低)', '噤若寒蟬(唔敢出聲)', '師心自用(固執己見唔聽人勸)', '期期艾艾(講嘢口吃唔流利)', '不名一文(一蚊都無)', '身無長物(除咗必需品外別無多餘財物)', '無出其右(無人能超越)', '望其項背(趕得上或比得上)', '大方之家(有深厚修養或學識嘅人)', '姑妄言之(隨便講下)',
+          '不足為訓(唔可以當作準則)', '如坐春風(受良師益友教誨感到舒服)', '春風化雨(良好教育潛移默化)', '桃李不言下自成蹊(為人真誠自然吸引人)', '高山仰止(敬仰高尚品德)', '景行行止(效法光明正大嘅行為)', '匪夷所思(唔係一般人所能想像)', '不可理喻(無辦法用道理說服)', '一傅眾咻(環境干擾學習難有成效)', '暴殄天物(任意浪費糟蹋物品)',
+          '飲鴆止渴(用錯誤方法解決眼前困難)', '抱薪救火(方法唔啱反而令禍害擴大)', '揚湯止沸(治標唔治本)', '釜底抽薪(從根本上解決問題)', '曲突徙薪(預先防範危險)', '焦頭爛額(狼狽不堪)', '捉襟見肘(顧此失彼窮於應付)', '左支右絀(能力或財力不足應付)', '黔驢之技(有限嘅本領)', '江河日下(情況一日不如一日)',
+          '道貌岸然', '大巧若拙', '大音希聲', '大象無形', '上善若水', '和光同塵', '虛懷若谷', '寵辱不驚', '去留無意', '雲淡風輕',
+          '超然物外', '豁達大度', '光風霽月', '冰壺秋月', '懷瑾握瑜', '韜光養晦', '厚積薄發', '博觀約取', '深入淺出', '融會貫通',
+          '觸類旁通', '舉一反三', '豁然開朗', '茅塞頓開', '醍醐灌頂', '當頭棒喝', '振聾發聵', '發人深省', '耐人尋味', '意味深長',
+          '言簡意賅', '微言大義', '字字珠璣', '擲地有聲', '響遏行雲', '餘音嫋嫋', '不絕如縷', '千鈞一髮', '間不容髮', '毫釐不差',
+          '失之毫釐謬以千里', '差之毫釐失之千里', '差若毫釐繆以千里', '一葉障目不見泰山', '管中窥豹可見一斑', '盲人摸象各執一詞', '坐井觀天所見甚小', '井蛙不可語海', '夏蟲不可語冰', '朝菌不知晦朔',
+          '饕餮盛宴(tāo tiè)', '魑魅魍魎(chī mèi wǎng liǎng)', '睚眥必報(yá zì)', '剛愎自用(bì)', '面面相覷(qù)', '越俎代庖(zǔ páo)', '未雨綢繆(chóu móu)', '秣馬厲兵(mò)', '暴殄天物(tiǎn)', '飲鴆止渴(zhèn)',
+          '居心叵測(pǒ)', '舐犢情深(shì dú)', '狡兔三窟(kū)', '兔死狐悲(hú)', '鳶飛魚躍(yuān)', '鶴唳華亭(lì)', '風聲鶴唳(lì)', '鳩佔鵲巢(jiū què)', '鳳毛麟角(lín)', '鱗次櫛比(zhì)',
+          '比肩繼踵(zhǒng)', '摩肩接踵(zhōng)', '踵事增華(zhǒng)', '高屋建瓴(líng)', '提綱挈領(qiè)', '鞭辟入裡(pì)', '入木三分(fèn)', '力透紙背(bèi)', '膾炙人口(kuài zhì)', '瞠目結舌(chēng)',
+          '噤若寒蟬(jìn)', '緘口不言(jiān)', '三緘其口(jiān)', '口誅筆伐(zhū)', '眾口鑠金(shuò)', '積毀銷骨(xiāo)', '蜚聲國際(fēi)', '流言蜚語(fēi)', '斐然成章(fěi)', '匪夷所思(fěi)',
+          '妄自菲薄(fěi)', '日薄西山(bó)', '厚古薄今(bó)', '如履薄冰(bó)', '汗流浹背(jiā)', '胼手胝足(pián zhī)', '櫛風沐雨(zhì mù)', '披荊斬棘(jīng jí)', '筚路藍縷(bì lǚ)', '鞠躬盡瘁(cuì)',
+          '同床異夢', '貌合神離', '爾虞我詐', '勾心鬥角', '明爭暗鬥', '同室操戈', '煮豆燃萁', '鬩牆之禍', '分道揚鑣', '割席絕交',
+          '絕交書', '刎頸之交', '莫逆之交', '忘年之交', '布衣之交', '患難之交', '點頭之交', '君子之交淡如水', '小人之交甘若醴', '酒肉朋友',
+          '狐朋狗友', '狼狽為奸', '朋比為奸', '沆瀣一氣', '臭味相投', '志同道合', '琴瑟和鳴', '舉案齊眉', '破鏡重圓', '覆水難收',
+          '勞燕分飛', '比翼雙飛', '連理枝', '在天願作比翼鳥', '在地願為連理枝', '執子之手與子偕老', '死生契闊與子成說', '山盟海誓', '海誓山盟', '海枯石爛',
+          '天荒地老', '滄海桑田', '物是人非', '人面桃花', '今非昔比', '世態炎涼', '人情冷暖', '趨炎附勢', '錦上添花易雪中送炭難', '樹倒猢猻散',
+          '畫虎不成反類犬', '偷雞不成蝕把米', '賠了夫人又折兵', '一波未平一波又起', '前無古人後無來者', '上無片瓦下無立錐之地', '天無絕人之路', '船到橋頭自然直', '車到山前必有路', '既來之則安之',
+          '道不同不相為謀', '君子愛財取之有道', '己所不欲勿施於人', '三人行必有我師焉', '知之為知之不知為不知', '學而不思則罔思而不學則殆', '溫故而知新可以為師矣', '歲寒然後知松柏之後凋也', '工欲善其事必先利其器', '人無遠慮必有近憂',
+          '小不忍則亂大謀', '言必信行必果', '君子坦蕩蕩小人長戚戚', '成事不說遂事不諫既往不咎', '不在其位不謀其政', '名不正則言不順', '欲速則不達見小利則大事不成', '往者不可諫來者猶可追', '四海之內皆兄弟也', '得道者多助失道者寡助',
+          '生於憂患死於安樂', '天將降大任於是人也', '富貴不能淫貧賤不能移威武不能屈', '魚與熊掌不可兼得', '五十步笑百步', '盡信書則不如無書', '民為貴社稷次之君為輕', '老吾老以及人之老', '幼吾幼以及人之幼', '水能載舟亦能覆舟',
+          '兼聽則明偏信則暗', '前事不忘後事之師', '塞翁失馬焉知非福', '禍兮福之所倚福兮禍之所伏', '千里之行始於足下', '合抱之木生於毫末', '九層之台起於累土', '天網恢恢疏而不漏', '知人者智自知者明', '勝人者有力自勝者強'
+        ]
+      }
+    };
+
+    // 簡體與英文轉換映射（確保切換語言時題目亦會自然轉換）
+    const scPhraseMap = {
+      '撳熄鬧鐘': '按掉闹钟', '賴床': '赖床', '刷牙': '刷牙', '漱口': '漱口', '洗面': '洗脸',
+      '剃鬚': '刮胡子', '吹頭': '吹头发', '化妝': '化妆', '戴隱形眼鏡': '戴隐形眼镜', '滴眼藥水': '滴眼药水',
+      '紮馬尾': '扎马尾', '打呔': '打领带', '著襪': '穿袜子', '綁鞋帶': '系鞋带', '噴香水': '喷香水',
+      '趕巴士': '赶公交车', '拍八达通': '刷公交卡', '逼地鐵': '挤地铁', '讓座': '让座', '截的士': '打车',
+      '菠蘿油': '菠萝油', '凍檸茶(走甜/少甜)': '冻柠茶(去甜/少甜)', '楊枝甘露': '杨枝甘露', '魚蛋燒賣': '鱼蛋烧卖',
+      '珍珠奶茶': '珍珠奶茶', '打邊爐(火鍋)': '吃火锅', '外賣App': '外卖App', '散水饼': '离职下午茶',
+      '無間道': '无间道', '功夫': '功夫', '少林足球': '少林足球', '食神': '食神', '喜劇之王': '喜剧之王',
+      '唐伯虎點秋香': '唐伯虎点秋香', '九品芝麻官': '九品芝麻官', '國產凌凌漆': '国产凌凌漆', '逃學威龍': '逃学威龙',
+      '鐵達尼號': '泰坦尼克号', '阿凡達': '阿凡达', '復仇者聯盟': '复仇者联盟', '鐵甲奇俠(Iron Man)': '钢铁侠(Iron Man)',
+      '美國隊長': '美国队长', '蜘蛛俠': '蜘蛛侠', '蝙蝠俠': '蝙蝠侠', '超人': '超人', '哈利波特': '哈利·波特',
+      '魔戒': '指环王', '星球大戰': '星球大战', '侏羅紀公園': '侏罗纪公园', '玩具總動員(Toy Story)': '玩具总动员(Toy Story)',
+      '冰雪奇緣(Frozen)': '冰雪奇缘(Frozen)', '獅子王': '狮子王', '千與千尋': '千与千寻', '龍貓': '龙猫',
+      '魷魚遊戲': '鱿鱼游戏', '來自星星的你': '来自星星的你', '甄嬛傳': '甄嬛传', '繁花': '繁花', '慶餘年': '庆余年',
+      '畫蛇添足': '画蛇添足', '對牛彈琴': '对牛弹琴', '井底之蛙': '井底之蛙', '守株待兔': '守株待兔', '亡羊補牢': '亡羊补牢',
+      '狐假虎威': '狐假虎威', '雞飛狗跳': '鸡飞狗跳', '九牛一毛': '九牛一毛', '盲人摸象': '盲人摸象', '指鹿為馬': '指鹿为马',
+      '如魚得水': '如鱼得水', '龍飛鳳舞': '龙飞凤舞', '馬到功成': '马到功成', '一馬當先': '一马当先', '萬馬奔騰': '万马奔腾',
+      '虎頭蛇尾': '虎头蛇尾', '畫龍點睛': '画龙点睛', '鶴立雞群': '鹤立鸡群', '烏合之眾': '乌合之众', '呆若木雞': '呆若木鸡',
+      '臥薪嘗膽': '卧薪尝胆', '負荊請罪': '负荆请罪', '完璧歸趙': '完璧归赵', '紙上談兵': '纸上谈兵', '三顧草廬': '三顾茅庐'
+    };
+
+    const enPhraseMap = {
+      '撳熄鬧鐘': 'Snoozing the Alarm', '賴床': 'Staying in Bed', '刷牙': 'Brushing Teeth', '漱口': 'Rinsing Mouth',
+      '洗面': 'Washing Face', '剃鬚': 'Shaving', '吹頭': 'Blow-drying Hair', '化妝': 'Putting on Makeup',
+      '戴隱形眼鏡': 'Putting in Contact Lenses', '滴眼藥水': 'Using Eye Drops', '趕巴士': 'Running for the Bus',
+      '逼地鐵': 'Squeezing into a Crowded Subway', '讓座': 'Giving Up Your Seat', '截的士': 'Hailing a Taxi',
+      '暈車浪': 'Motion Sickness', '打邊爐': 'Eating Hotpot', '食檸檬(酸到面容扭曲)': 'Biting a Sour Lemon',
+      '打噴嚏': 'Sneezing', '夾公仔': 'Claw Machine', '自拍搵角度': 'Finding Selfie Angle',
+      '菠蘿油': 'Pineapple Bun with Butter', '珍珠奶茶': 'Bubble Tea', '蛋撻': 'Egg Tart',
+      '無間道': 'Infernal Affairs', '功夫': 'Kung Fu Hustle', '少林足球': 'Shaolin Soccer', '食神': 'God of Cookery',
+      '鐵達尼號': 'Titanic', '阿凡達': 'Avatar', '復仇者聯盟': 'The Avengers', '鐵甲奇俠(Iron Man)': 'Iron Man',
+      '美國隊長': 'Captain America', '蜘蛛俠': 'Spider-Man', '蝙蝠俠': 'Batman', '超人': 'Superman',
+      '哈利波特': 'Harry Potter', '魔戒': 'The Lord of the Rings', '星球大戰': 'Star Wars', '侏羅紀公園': 'Jurassic Park',
+      '玩具總動員(Toy Story)': 'Toy Story', '冰雪奇緣(Frozen)': 'Frozen', '獅子王': 'The Lion King',
+      '千與千尋': 'Spirited Away', '龍貓': 'My Neighbor Totoro', '魷魚遊戲': 'Squid Game', '老友記(Friends)': 'Friends',
+      '畫蛇添足': 'Gilding the Lily', '對牛彈琴': 'Casting Pearls Before Swine', '井底之蛙': 'Frog in a Well',
+      '守株待兔': 'Waiting by the Stump', '亡羊補牢': 'Mending the Fold After Sheep Are Lost',
+      '狐假虎威': 'Fox Borrowing Tiger’s Might', '盲人摸象': 'Blind Men and an Elephant', '指鹿為馬': 'Calling a Stag a Horse',
+      '如魚得水': 'Like a Fish in Water', '畫龍點睛': 'Finishing Touch', '鶴立雞群': 'Standing Out from the Crowd',
+      '臥薪嘗膽': 'Sleeping on Brushwood and Tasting Gall', '完璧歸趙': 'Returning the Jade Intact',
+      '紙上談兵': 'Armchair Strategist', '塞翁失馬': 'Blessing in Disguise', '破釜沉舟': 'Burning One’s Boats'
+    };
+
+    const extraModifiers = {
+      tc: ['（快速版）', '（誇張版）', '（靜音版）', '（一分鐘挑戰）', '（雙人配合）'],
+      sc: ['（快速版）', '（夸张版）', '（静音版）', '（一分钟挑战）', '（双人配合）'],
+      en: [' (Fast Round)', ' (Dramatic)', ' (Silent Mode)', ' (60s Sprint)', ' (Duo Mode)']
+    };
+
+    function translatePromptByLang(rawTcPrompt, lang) {
+      if (lang === 'tc') return rawTcPrompt;
+      if (lang === 'sc') {
+        if (scPhraseMap[rawTcPrompt]) return scPhraseMap[rawTcPrompt];
+        return rawTcPrompt
+          .replace(/嘅/g, '的')
+          .replace(/喺/g, '在')
+          .replace(/唔/g, '不')
+          .replace(/咗/g, '了')
+          .replace(/咩/g, '什么')
+          .replace(/嗰/g, '那')
+          .replace(/啲/g, '些')
+          .replace(/嚟/g, '来')
+          .replace(/邊/g, '哪')
+          .replace(/畀/g, '给')
+          .replace(/瞓/g, '睡');
+      }
+      if (lang === 'en') {
+        return enPhraseMap[rawTcPrompt] || rawTcPrompt;
+      }
+      return rawTcPrompt;
+    }
+
+    function getPromptByIndex(lang, category, difficulty, index) {
+      const baseList = pdfPromptBank[category][difficulty];
+      if (index < baseList.length) {
+        return translatePromptByLang(baseList[index], lang);
+      }
+      const extraOffset = index - baseList.length;
+      const baseItem = baseList[extraOffset % baseList.length];
+      const modIdx = Math.floor(extraOffset / baseList.length) % extraModifiers[lang].length;
+      return `${translatePromptByLang(baseItem, lang)}${extraModifiers[lang][modIdx]}`;
+    }
+
+    function getPoolSize(category, difficulty) {
+      const baseLen = pdfPromptBank[category][difficulty].length;
+      return Math.max(baseLen, baseLen + extraModifiers.tc.length * 10);
+    }
+
+    function drawNewPrompt() {
+      const key = `${state.category}_${state.difficulty}`;
+      if (!state.usedMap[key]) state.usedMap[key] = new Set();
+
+      const poolSize = getPoolSize(state.category, state.difficulty);
+      const used = state.usedMap[key];
+      if (used.size >= poolSize) used.clear();
+
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * poolSize);
+      } while (used.has(idx));
+      used.add(idx);
+
+      state.currentIndex = idx;
+      state.isMasked = false;
+      syncMaskUI();
+      refreshCurrentPromptText();
+    }
+
+    function refreshCurrentPromptText() {
+      const word = getPromptByIndex(state.lang, state.category, state.difficulty, state.currentIndex);
+      document.getElementById('tvPromptText').textContent = word;
+    }
+
+    function skipToNextPrompt() {
+      playSkipSound();
+      if (navigator.vibrate) navigator.vibrate(40);
+      drawNewPrompt();
+    }
+
+    function nextPromptAfterScore() {
+      playTone(620, 'sine', 0.08);
+      drawNewPrompt();
+    }
+
+    function toggleMaskScreen() {
+      state.isMasked = !state.isMasked;
+      playTone(520, 'sine', 0.05);
+      syncMaskUI();
+    }
+
+    function syncMaskUI() {
+      const dict = i18n[state.lang];
+      const textEl = document.getElementById('tvPromptText');
+      const maskMsg = document.getElementById('maskedNotice');
+      const btnText = document.getElementById('maskBtnText');
+
+      if (state.isMasked) {
+        textEl.classList.add('hidden');
+        maskMsg.classList.remove('hidden');
+        btnText.textContent = dict.showPromptBtn;
+      } else {
+        textEl.classList.remove('hidden');
+        maskMsg.classList.add('hidden');
+        btnText.textContent = dict.hidePromptBtn;
+      }
+    }
+
+    function renderScoreboard() {
+      const grid = document.getElementById('scoreboardGrid');
+      grid.innerHTML = '';
+
+      const maxScore = Math.max(...state.players.map(p => p.score));
+
+      state.players.forEach((player, idx) => {
+        const isLeader = maxScore > 0 && player.score === maxScore;
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-2.5 border transition flex flex-col justify-between gap-2 ${
+          isLeader
+            ? 'border-gold bg-gold/20 shadow-gold-glow'
+            : 'border-gold/30 bg-deepsea/80'
+        }`;
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-1';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'text-xs font-bold text-white truncate';
+        nameSpan.textContent = (isLeader ? '👑 ' : '') + player.name;
+
+        const scoreSpan = document.createElement('span');
+        scoreSpan.className = 'font-mono text-base font-extrabold text-gold shrink-0';
+        scoreSpan.textContent = `${player.score}`;
+
+        topRow.appendChild(nameSpan);
+        topRow.appendChild(scoreSpan);
+
+        const btnRow = document.createElement('div');
+        btnRow.className = 'flex items-center gap-1.5';
+
+        const addBtn = document.createElement('button');
+        addBtn.className = 'flex-1 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-abyss font-extrabold text-xs active:scale-95 transition shadow';
+        addBtn.textContent = '+1';
+        addBtn.onclick = () => awardPoint(idx);
+
+        const subBtn = document.createElement('button');
+        subBtn.className = 'px-2 py-1.5 rounded-lg border border-slate-600 bg-abyss/70 text-slate-300 text-xs hover:border-rose-400 hover:text-rose-300 active:scale-95 transition';
+        subBtn.textContent = '−';
+        subBtn.onclick = () => deductPoint(idx);
+
+        btnRow.appendChild(addBtn);
+        btnRow.appendChild(subBtn);
+
+        card.appendChild(topRow);
+        card.appendChild(btnRow);
+        grid.appendChild(card);
+      });
+    }
+
+    function awardPoint(playerIdx) {
+      state.players[playerIdx].score += 1;
+      playDingSound();
+      if (navigator.vibrate) navigator.vibrate([50, 30, 80]);
+      renderScoreboard();
+      drawNewPrompt();
+    }
+
+    function deductPoint(playerIdx) {
+      if (state.players[playerIdx].score > 0) {
+        state.players[playerIdx].score -= 1;
+        playTone(320, 'sine', 0.06);
+        renderScoreboard();
+      }
+    }
+
+    function resetAllScores() {
+      playTone(400, 'sine', 0.08);
+      state.players.forEach(p => p.score = 0);
+      renderScoreboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('tc');
+      setPlayerCount(4);
+      selectCategory('life');
+      selectDifficulty('easy');
+    });
+  </script>
 </body>
 </html>
