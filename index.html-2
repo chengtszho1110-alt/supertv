@@ -87,20 +87,15 @@
 </head>
 
 <body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
-  <!-- NFC Token 驗證門禁畫面 -->
+  <!-- 設備驗證畫面 -->
   <div id="authGate" class="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-abyss">
     <div class="glass-gold-card rounded-3xl w-full max-w-md p-6 space-y-4 fade-slide-up">
       <h2 class="font-serifDisplay text-xl text-gold-light text-center">🔐 AQUA BARK 設備驗證</h2>
-      <p class="text-sm text-slate-300 text-center">本遊戲需要合法 NFC 晶片啟用<br>請刷 NFC 卡片，或是手動輸入存取 Token</p>
-      <input id="tokenInput" type="text" placeholder="輸入存取 Token（例如：aqua-bark-001）"
+      <input id="tokenInput" type="password" placeholder="輸入密碼"
              onkeydown="if(event.key==='Enter') checkToken()"
-             class="w-full bg-deepsea border border-gold/40 rounded-lg px-3 py-2 text-white outline-none focus:border-gold">
-      <div id="authError" class="text-rose-400 text-xs hidden text-center">Token 無效，請重新確認輸入內容或 NFC 卡片</div>
+             class="w-full bg-deepsea border border-gold/40 rounded-lg px-3 py-2.5 text-white outline-none focus:border-gold">
+      <div id="authError" class="text-rose-400 text-xs hidden text-center">密碼無效，請重新輸入</div>
       <button type="button" onclick="checkToken()" class="btn-champagne w-full py-3 rounded-xl">確認進入遊戲</button>
-      <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-        NFC 寫卡格式範例：<br>
-        <span class="font-mono text-gold-light/80 break-all">網址?token=你的密碼</span>
-      </p>
     </div>
   </div>
 
@@ -368,8 +363,8 @@
   </main>
 
 <script>
-// ---------------- NFC TOKEN 門禁設定（關閉分頁或重新開啟一律需重新驗證） ----------------
-const VALID_TOKENS = ["aqua-bark=001", "aqua-bark-001", "aqua-001", "aqua-002", "aqua-003"];
+// ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
+const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
 const AUTH_STORAGE_KEY = "aquabark_token";
 
 function getUrlParam(name) {
@@ -409,7 +404,6 @@ function unlockAuthGate() {
   const errDom = document.getElementById("authError");
   if (gate) gate.classList.add("hidden");
   if (errDom) errDom.classList.add("hidden");
-  // 移除網址上的 ?token=，避免重新整理或重新開啟分頁時再次自動帶入
   stripTokenFromUrl();
 }
 
@@ -428,7 +422,6 @@ function checkToken() {
 }
 
 function initAuth() {
-  // 每次載入都先清除可能殘留的 storage，確保關閉分頁或重開網頁不會自動放行
   lockAuthGate(true);
 
   const urlTk = (getUrlParam("token") || "").trim();
@@ -442,7 +435,6 @@ function initAuth() {
   }
 }
 
-// 處理瀏覽器上一頁/下一頁快取（bfcache）與分頁離開事件
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) {
     initAuth();
