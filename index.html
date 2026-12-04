@@ -102,6 +102,28 @@
 
 <body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
 
+  <!-- ==================== 設備驗證密碼遮罩 ==================== -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-abyss/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-gold-card rounded-3xl w-full max-w-md p-6 space-y-4 border-gold/60 shadow-gold-strong fade-slide-up">
+      <div class="text-center space-y-1">
+        <p class="font-serifDisplay text-xs tracking-[0.2em] text-gold font-bold">AQUA BARK 海櫞</p>
+        <h2 class="font-serifDisplay text-xl font-bold text-gold-light">設備驗證 • ACCESS VERIFICATION</h2>
+        <p class="text-xs text-slate-300">請輸入驗證密碼以開啟超級大電視（關閉或重新開啟分頁需重新驗證）</p>
+      </div>
+
+      <div class="space-y-2">
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="請輸入設備驗證密碼..."
+               onkeydown="if(event.key==='Enter') checkToken()"
+               class="w-full px-4 py-3 rounded-xl bg-abyss/90 border border-gold/40 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold transition" />
+        <p id="authError" class="hidden text-xs text-rose-400">驗證密碼錯誤，請重新輸入或檢查連結參數。</p>
+      </div>
+
+      <button onclick="checkToken()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider">
+        確認驗證並進入
+      </button>
+    </div>
+  </div>
+
   <!-- 背景裝飾水波紋 SVG -->
   <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
     <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -427,6 +449,86 @@
 
   <!-- ==================== 核心邏輯與 PDF 題庫引擎 ==================== -->
   <script>
+    // ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
+    const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
+    const AUTH_STORAGE_KEY = "aquabark_token";
+
+    function getUrlParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function lockAuthGate(clearError = true) {
+      try {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) {}
+
+      const gate = document.getElementById("authGate");
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+
+      if (gate) gate.classList.remove("hidden");
+      if (inputDom) inputDom.value = "";
+      if (errDom && clearError) errDom.classList.add("hidden");
+    }
+
+    function stripTokenFromUrl() {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("token")) {
+          url.searchParams.delete("token");
+          const nextSearch = url.searchParams.toString();
+          const nextUrl = url.pathname + (nextSearch ? "?" + nextSearch : "") + url.hash;
+          window.history.replaceState({}, document.title, nextUrl);
+        }
+      } catch (e) {}
+    }
+
+    function unlockAuthGate() {
+      const gate = document.getElementById("authGate");
+      const errDom = document.getElementById("authError");
+      if (gate) gate.classList.add("hidden");
+      if (errDom) errDom.classList.add("hidden");
+      stripTokenFromUrl();
+    }
+
+    function checkToken() {
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+      const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
+      const urlToken = (getUrlParam("token") || "").trim();
+      const candidateToken = typedToken || urlToken;
+
+      if (VALID_TOKENS.includes(candidateToken)) {
+        unlockAuthGate();
+      } else {
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    function initAuth() {
+      lockAuthGate(true);
+
+      const urlTk = (getUrlParam("token") || "").trim();
+      if (!urlTk) return;
+
+      if (VALID_TOKENS.includes(urlTk)) {
+        unlockAuthGate();
+      } else {
+        const errDom = document.getElementById("authError");
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        initAuth();
+      }
+    });
+    window.addEventListener("pagehide", () => lockAuthGate(true));
+    window.addEventListener("beforeunload", () => lockAuthGate(true));
+
     (function initRouteDisplay() {
       const path = window.location.pathname;
       const badge = document.getElementById('routeBadge');
@@ -1002,7 +1104,7 @@
           '一心一意', '三心二意', '五花八門', '七上八下', '十全十美', '百發百中', '千變萬化', '萬無一失', '一舉兩得', '一箭雙鵰',
           '一石二鳥', '一刀兩斷', '一目了然', '一知半解', '一模一樣', '一乾二淨', '一貧如洗', '一帆風順', '一鳴驚人', '一落千丈',
           '三頭六臂', '三言兩語', '三長兩短', '三五成群', '四面八方', '四腳朝天', '四通八達', '五顏六色', '五光十色', '五體投地',
-          '六神無主', '七嘴八舌', '七手八腳', '七零八落', '八仙過海', '九死一生', '十拿九穩', '百依百順', '千軍萬馬', '千奇百怪',
+          '六神無主', '七嘴八舌', '七手八腳', '七零八落', '八仙過海', '九死一生', '十拿九穩', '百依百順', '千軍萬馬', '千奇萬怪',
           '千辛萬苦', '千真萬確', '萬眾一心', '萬紫千紅', '獨一無二', '雙管齊下', '接二連三', '朝三暮四', '丟三落四', '顛三倒四',
           '目瞪口呆', '張口結舌', '啞口無言', '異口同聲', '口是心非', '心直口快', '病從口入', '禍從口出', '眉飛色舞', '眉開眼笑',
           '愁眉苦臉', '擠眉弄眼', '眼明手快', '手忙腳亂', '手舞足蹈', '手足無措', '束手無策', '得心應手', '愛不釋手', '拍案叫絕',
@@ -1314,6 +1416,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initAuth();
       setLanguage('tc');
       setPlayerCount(4);
       selectCategory('life');
