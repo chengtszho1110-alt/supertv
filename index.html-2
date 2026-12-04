@@ -537,28 +537,268 @@ const i18n = {
   }
 };
 
-// 簡化示範題庫
+// 擴充版大電視題庫（每類別 × 每難度 15 題）
 const promptDb = {
   tc: {
-    action: { easy: ["飲早茶一盅兩件", "打籃球", "游泳", "煮飯", "騎單車"], medium: ["耍太極", "釣魚", "舞獅子", "彈吉他", "划龍舟"], hard: ["耍劍術", "變魔術", "粵劇做功", "耍詠春", "雜技表演"] },
-    voice: { easy: ["狗吠", "電話鈴聲", "打噴嚏", "鬧鐘", "貓叫"], medium: ["電鋸聲", "打雷下雨", "寶寶哭", "汽車喇叭", "唱歌"], hard: ["粵曲唱腔", "火車行駛", "廣播報新聞", "風扇轉動", "敲鑼打鼓"] },
-    entertainment: { easy: ["周星馳", "黃飛鴻", "TVB劇集", "港樂金曲", "電影票房"], medium: ["古天樂", "梅艷芳", "無間道", "喜劇之王", "叱咤樂壇"], hard: ["杜琪峰", "張國榮", "重慶森林", "金紫荊獎", "東方之珠演唱會"] },
-    life: { easy: ["蛋撻", "菠蘿油", "魚蛋", "奶茶", "燒臘"], medium: ["缽仔糕", "車仔麵", "凍檸茶", "雲吞麵", "蘿蔔糕"], hard: ["牛什", "格仔餅", "西多士", "豬潤麵", "缽仔魚蛋"] },
-    idiom: { easy: ["開門見山", "一心一意", "三心二意", "風和日麗", "開開心心"], medium: ["畫蛇添足", "守株待兔", "臥虎藏龍", "杯弓蛇影", "鷸蚌相爭"], hard: ["韋編三絕", "望洋興嘆", "膠柱鼓瑟", "厝火積薪", "管中窺豹"] }
+    action: {
+      easy: [
+        "飲早茶一盅兩件", "打籃球", "游泳", "煮飯", "騎單車",
+        "刷牙洗臉", "跑步趕巴士", "食火鍋", "影相打卡", "睇戲爆谷",
+        "切西瓜", "掃地拖地", "戴口罩", "吹氣球", "搭地鐵扶手"
+      ],
+      medium: [
+        "耍太極", "釣魚", "舞獅子", "彈吉他", "划龍舟",
+        "打麻雀食糊", "唱K搶咪", "行山睇日落", "溜冰跌親", "夾公仔",
+        "沖凍檸茶", "幫BB換片", "洗車抹窗", "搭帳篷露營", "打保齡球"
+      ],
+      hard: [
+        "耍劍術", "變魔術", "粵劇做功", "耍詠春", "雜技表演",
+        "拆炸彈剪線", "走鋼線平衡", "忍者潛行", "調酒拋樽", "芭蕾舞轉圈",
+        "拍賣官舉槌", "潛水餵魚", "盲人摸象", "太空無重力", "特務跳傘"
+      ]
+    },
+    voice: {
+      easy: [
+        "狗吠", "電話鈴聲", "打噴嚏", "鬧鐘", "貓叫",
+        "拍手掌", "吹口哨", "笑聲", "鼻鼾聲", "開門關門",
+        "喝水吞嚥", "敲門聲", "歎氣聲", "拍波聲", "咀嚼聲"
+      ],
+      medium: [
+        "電鋸聲", "打雷下雨", "寶寶哭", "汽車喇叭", "唱歌",
+        "警車響號", "救護車聲", "沖廁聲", "打字聲", "風筒吹頭",
+        "微波爐叮一聲", "海浪拍岸", "馬蹄聲", "狼嚎", "公雞打鳴"
+      ],
+      hard: [
+        "粵曲唱腔", "火車行駛", "廣播報新聞", "風扇轉動", "敲鑼打鼓",
+        "地鐵廣播提示", "拍賣會叫價", "老式撥號上網", "拳賽鐘聲", "教堂鐘聲",
+        "飛機起飛引擎", "足球旁述入球", "魔術師變出鴿子", "恐怖片配樂", "廣東話Rap"
+      ]
+    },
+    entertainment: {
+      easy: [
+        "周星馳", "黃飛鴻", "TVB劇集", "港樂金曲", "電影票房",
+        "獎門人", "超級巨聲", "劉德華", "鄭秀文", "容祖兒",
+        "卡通片", "奧斯卡", "演唱會", "綜藝節目", "男團女團"
+      ],
+      medium: [
+        "古天樂", "梅艷芳", "無間道", "喜劇之王", "叱咤樂壇",
+        "MIRROR", "陳奕迅", "張家輝", "食神", "九龍城寨之圍城",
+        "勁歌金曲", "TVB台慶", "香港電影金像獎", "古惑仔", "家有囍事"
+      ],
+      hard: [
+        "杜琪峰", "張國榮", "重慶森林", "金紫荊獎", "東方之珠演唱會",
+        "王家衛", "春光乍洩", "花樣年華", "秋官鄭少秋", "四大天王",
+        "香港國際電影節", "黃霑", "顧嘉煇", "無間道天台", "賭神朱古力"
+      ]
+    },
+    life: {
+      easy: [
+        "蛋撻", "菠蘿油", "魚蛋", "奶茶", "燒臘",
+        "叉燒飯", "凍奶茶", "雞蛋仔", "紙包飲品", "八達通",
+        "雨遮", "拖鞋", "牙刷", "水樽", "紙巾"
+      ],
+      medium: [
+        "缽仔糕", "車仔麵", "凍檸茶", "雲吞麵", "蘿蔔糕",
+        "豉油雞", "燒味雙拼", "沙嗲牛肉麵", "紅豆冰", "咖喱魚蛋",
+        "叮叮車", "天星小輪", "街市買餸", "冷氣機", "風扇"
+      ],
+      hard: [
+        "牛什", "格仔餅", "西多士", "豬潤麵", "缽仔魚蛋",
+        "鴛鴦", "鹹檸七", "碗仔翅", "糯米糍", "合桃酥",
+        "龍鳳禮餅", "避風塘炒蟹", "臘味煲仔飯", "涼茶鋪龜苓膏", "茶餐廳飛沙走奶"
+      ]
+    },
+    idiom: {
+      easy: [
+        "開門見山", "一心一意", "三心二意", "風和日麗", "開開心心",
+        "一舉兩得", "半途而廢", "自言自語", "笨鳥先飛", "亡羊補牢",
+        "井底之蛙", "狐假虎威", "對牛彈琴", "馬馬虎虎", "心花怒放"
+      ],
+      medium: [
+        "畫蛇添足", "守株待兔", "臥虎藏龍", "杯弓蛇影", "鷸蚌相爭",
+        "掩耳盜鈴", "刻舟求劍", "盲人摸象", "杞人憂天", "塞翁失馬",
+        "雪中送炭", "錦上添花", "破釜沉舟", "聲東擊西", "指鹿為馬"
+      ],
+      hard: [
+        "韋編三絕", "望洋興嘆", "膠柱鼓瑟", "厝火積薪", "管中窺豹",
+        "洛陽紙貴", "陽春白雪", "下里巴人", "庖丁解牛", "東施效顰",
+        "邯鄲學步", "買櫝還珠", "南轅北轍", "投鼠忌器", "削足適履"
+      ]
+    }
   },
   sc: {
-    action: { easy: ["喝早茶", "打籃球", "游泳", "做飯", "騎自行車"], medium: ["打太極", "釣魚", "舞獅", "彈吉他", "賽龍舟"], hard: ["舞劍", "魔術表演", "京劇身段", "詠春拳", "雜技"] },
-    voice: { easy: ["狗叫", "電話鈴聲", "打噴嚏", "鬧鐘", "貓叫"], medium: ["電鋸聲", "打雷下雨", "嬰兒哭", "汽車喇叭", "唱歌"], hard: ["戲曲唱腔", "火車行駛", "新聞播報", "風扇轉動", "鑼鼓聲"] },
-    entertainment: { easy: ["周星馳", "黃飛鴻", "電視劇", "流行歌曲", "電影票房"], medium: ["古天樂", "梅艷芳", "無間道", "喜劇之王", "音樂頒獎禮"], hard: ["杜琪峰", "張國榮", "重慶森林", "電影獎項", "大型演唱會"] },
-    life: { easy: ["蛋撻", "菠蘿油", "魚丸", "奶茶", "燒臘"], medium: ["缽仔糕", "車仔麵", "凍檸茶", "餛飩麵", "蘿蔔糕"], hard: ["牛雜", "格仔餅", "西多士", "豬肝麵", "缽仔魚丸"] },
-    idiom: { easy: ["開門見山", "一心一意", "三心二意", "風和日麗", "高高興興"], medium: ["畫蛇添足", "守株待兔", "臥虎藏龍", "杯弓蛇影", "鷸蚌相爭"], hard: ["韋編三絕", "望洋興嘆", "膠柱鼓瑟", "厝火積薪", "管中窺豹"] }
+    action: {
+      easy: [
+        "喝早茶", "打篮球", "游泳", "做饭", "骑自行车",
+        "刷牙洗脸", "跑步赶公交", "吃火锅", "拍照打卡", "看电影吃爆米花",
+        "切西瓜", "扫地拖地", "戴口罩", "吹气球", "坐地铁扶扶手"
+      ],
+      medium: [
+        "打太极", "钓鱼", "舞狮", "弹吉他", "赛龙舟",
+        "打麻将胡牌", "唱K抢麦", "爬山看日落", "溜冰摔跤", "夹娃娃",
+        "冲冻柠茶", "给宝宝换尿布", "洗车擦玻璃", "搭帐篷露营", "打保龄球"
+      ],
+      hard: [
+        "舞剑", "魔术表演", "京剧身段", "咏春拳", "杂技",
+        "拆炸弹剪线", "走钢丝平衡", "忍者潜行", "调酒抛瓶", "芭蕾舞转圈",
+        "拍卖师举槌", "潜水喂鱼", "盲人摸象", "太空失重", "特工跳伞"
+      ]
+    },
+    voice: {
+      easy: [
+        "狗叫", "电话铃声", "打喷嚏", "闹钟", "猫叫",
+        "拍手掌", "吹口哨", "笑声", "打鼾声", "开门关门",
+        "喝水吞咽", "敲门声", "叹气声", "拍球声", "咀嚼声"
+      ],
+      medium: [
+        "电锯声", "打雷下雨", "婴儿哭", "汽车喇叭", "唱歌",
+        "警车鸣笛", "救护车声", "冲马桶声", "打字声", "吹风机吹头",
+        "微波炉叮一声", "海浪拍岸", "马蹄声", "狼嚎", "公鸡打鸣"
+      ],
+      hard: [
+        "戏曲唱腔", "火车行驶", "新闻播报", "风扇转动", "锣鼓声",
+        "地铁报站提示", "拍卖会叫价", "老式拨号上网", "拳击赛铃声", "教堂钟声",
+        "飞机起飞引擎", "足球解说进球", "魔术师变出鸽子", "恐怖片配乐", "说唱Rap"
+      ]
+    },
+    entertainment: {
+      easy: [
+        "周星驰", "黄飞鸿", "电视剧", "流行歌曲", "电影票房",
+        "综艺游戏", "歌唱比赛", "刘德华", "周杰伦", "王菲",
+        "动画片", "奥斯卡", "演唱会", "真人秀", "偶像团体"
+      ],
+      medium: [
+        "古天乐", "梅艳芳", "无间道", "喜剧之王", "音乐颁奖礼",
+        "沈腾", "贾玲", "陈奕迅", "张家辉", "食神",
+        "热辣滚烫", "春晚小品", "电影金像奖", "古惑仔", "家有喜事"
+      ],
+      hard: [
+        "杜琪峰", "张国荣", "重庆森林", "电影奖项", "大型演唱会",
+        "王家卫", "春光乍泄", "花样年华", "郑少秋", "四大天王",
+        "国际电影节", "黄霑", "顾嘉辉", "无间道天台", "赌神巧克力"
+      ]
+    },
+    life: {
+      easy: [
+        "蛋挞", "菠萝油", "鱼丸", "奶茶", "烧腊",
+        "叉烧饭", "冰奶茶", "鸡蛋仔", "盒装饮料", "交通卡",
+        "雨伞", "拖鞋", "牙刷", "水杯", "纸巾"
+      ],
+      medium: [
+        "钵仔糕", "车仔面", "冻柠茶", "馄饨面", "萝卜糕",
+        "豉油鸡", "烧味双拼", "沙爹牛肉面", "红豆冰", "咖喱鱼丸",
+        "有轨电车", "轮渡", "菜市场买菜", "空调", "电风扇"
+      ],
+      hard: [
+        "牛杂", "格仔饼", "西多士", "猪肝面", "钵仔鱼丸",
+        "鸳鸯奶茶", "咸柠七", "碗仔翅", "糯米糍", "核桃酥",
+        "中式喜饼", "避风塘炒蟹", "腊味煲仔饭", "龟苓膏", "茶餐厅暗语"
+      ]
+    },
+    idiom: {
+      easy: [
+        "开门见山", "一心一意", "三心二意", "风和日丽", "高高兴兴",
+        "一举两得", "半途而废", "自言自语", "笨鸟先飞", "亡羊补牢",
+        "井底之蛙", "狐假虎威", "对牛弹琴", "马马虎虎", "心花怒放"
+      ],
+      medium: [
+        "画蛇添足", "守株待兔", "卧虎藏龙", "杯弓蛇影", "鹬蚌相争",
+        "掩耳盗铃", "刻舟求剑", "盲人摸象", "杞人忧天", "塞翁失马",
+        "雪中送炭", "锦上添花", "破釜沉舟", "声东击西", "指鹿为马"
+      ],
+      hard: [
+        "韦编三绝", "望洋兴叹", "胶柱鼓瑟", "厝火积薪", "管中窥豹",
+        "洛阳纸贵", "阳春白雪", "下里巴人", "庖丁解牛", "东施效颦",
+        "邯郸学步", "买椟还珠", "南辕北辙", "投鼠忌器", "削足适履"
+      ]
+    }
   },
   en: {
-    action: { easy: ["play basketball", "swim", "cook", "ride bicycle", "dance"], medium: ["fishing", "play guitar", "boxing", "skateboard", "jogging"], hard: ["magic show", "martial arts", "ballet", "acrobatics", "sword fight"] },
-    voice: { easy: ["dog bark", "phone ring", "sneeze", "alarm clock", "cat meow"], medium: ["thunderstorm", "baby crying", "car horn", "bird song", "sing"], hard: ["train noise", "radio news", "drums", "wind blow", "church bell"] },
-    entertainment: { easy: ["superman", "movie star", "pop song", "hollywood", "concert"], medium: ["spiderman", "oscar award", "rock music", "comedy movie", "pop idol"], hard: ["cinematographer", "film festival", "broadway musical", "legend singer", "blockbuster movie"] },
-    life: { easy: ["hamburger", "coffee", "pizza", "bread", "milk"], medium: ["steak", "noodles", "salad", "sandwich", "soup"], hard: ["oyster", "caviar", "tiramisu", "paella", "sushi"] },
-    idiom: { easy: ["break a leg", "piece of cake", "once in a blue moon", "kill two birds with one stone", "early bird"], medium: ["burn the midnight oil", "cost an arm and a leg", "break the ice", "spill the beans", "under the weather"], hard: ["bite the bullet", "burn one's bridges", "cut to the chase", "the ball is in your court", "once bitten twice shy"] }
+    action: {
+      easy: [
+        "play basketball", "swim", "cook", "ride bicycle", "dance",
+        "brush teeth", "run for bus", "take a selfie", "eat popcorn", "clap hands",
+        "blow a balloon", "wave goodbye", "drink coffee", "read a book", "jump rope"
+      ],
+      medium: [
+        "fishing", "play guitar", "boxing", "skateboard", "jogging",
+        "yoga stretch", "take a photo", "ice skating", "play ping pong", "iron clothes",
+        "walk a dog", "wash dishes", "pack a suitcase", "play darts", "hula hoop"
+      ],
+      hard: [
+        "magic show", "martial arts", "ballet", "acrobatics", "sword fight",
+        "defuse a bomb", "tightrope walk", "sneak like a ninja", "bartender flair", "moonwalk",
+        "scuba diving", "mime trapped in box", "auctioneer bidding", "zero gravity", "skydiving"
+      ]
+    },
+    voice: {
+      easy: [
+        "dog bark", "phone ring", "sneeze", "alarm clock", "cat meow",
+        "clap", "whistle", "laughter", "snoring", "knock on door",
+        "yawn", "hiccup", "sipping drink", "ball bounce", "chewing"
+      ],
+      medium: [
+        "thunderstorm", "baby crying", "car horn", "bird song", "sing",
+        "police siren", "ambulance siren", "doorbell", "typing on keyboard", "hair dryer",
+        "microwave beep", "ocean waves", "galloping horse", "wolf howl", "rooster crow"
+      ],
+      hard: [
+        "train noise", "radio news", "drums", "wind blow", "church bell",
+        "subway announcement", "auction chant", "dial-up modem", "boxing bell", "airplane takeoff",
+        "sports commentator", "opera singing", "beatboxing", "creepy horror tune", "vinyl scratch"
+      ]
+    },
+    entertainment: {
+      easy: [
+        "superman", "movie star", "pop song", "hollywood", "concert",
+        "batman", "cartoon", "rock band", "tv show", "red carpet",
+        "dj", "music video", "award show", "action movie", "stand-up comedy"
+      ],
+      medium: [
+        "spiderman", "oscar award", "rock music", "comedy movie", "pop idol",
+        "harry potter", "star wars", "grammy award", "horror movie", "theme park",
+        "superhero", "soundtrack", "talk show", "reality tv", "box office"
+      ],
+      hard: [
+        "cinematographer", "film festival", "broadway musical", "legend singer", "blockbuster movie",
+        "director's cut", "method acting", "cliffhanger", "plot twist", "cameo appearance",
+        "standing ovation", "stunt double", "indie film", "sitcom", "after-credits scene"
+      ]
+    },
+    life: {
+      easy: [
+        "hamburger", "coffee", "pizza", "bread", "milk",
+        "ice cream", "french fries", "apple", "tea", "water bottle",
+        "umbrella", "toothbrush", "backpack", "sunglasses", "key"
+      ],
+      medium: [
+        "steak", "noodles", "salad", "sandwich", "soup",
+        "pancake", "donut", "ramen", "smoothie", "croissant",
+        "laundry", "grocery shopping", "traffic jam", "alarm", "receipt"
+      ],
+      hard: [
+        "oyster", "caviar", "tiramisu", "paella", "sushi",
+        "espresso martini", "truffle", "sourdough", "dim sum", "fondue",
+        "jet lag", "housewarming", "roommate", "thrift store", "rush hour"
+      ]
+    },
+    idiom: {
+      easy: [
+        "break a leg", "piece of cake", "once in a blue moon", "kill two birds with one stone", "early bird",
+        "cup of tea", "hit the sack", "on cloud nine", "cold feet", "couch potato",
+        "no pain no gain", "time flies", "sweet tooth", "underdog", "win-win"
+      ],
+      medium: [
+        "burn the midnight oil", "cost an arm and a leg", "break the ice", "spill the beans", "under the weather",
+        "bite the bullet", "let the cat out of the bag", "barking up the wrong tree", "call it a day", "steal someone's thunder",
+        "through thick and thin", "face the music", "out of the blue", "on the fence", "give it a shot"
+      ],
+      hard: [
+        "bite the bullet", "burn one's bridges", "cut to the chase", "the ball is in your court", "once bitten twice shy",
+        "blessing in disguise", "devil's advocate", "elephant in the room", "jump on the bandwagon", "skeleton in the closet",
+        "throw caution to the wind", "wild goose chase", "back to square one", "penny for your thoughts", "read between the lines"
+      ]
+    }
   }
 };
 
